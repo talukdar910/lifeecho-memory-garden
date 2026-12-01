@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PrivacyMenu } from "./privacy";
 import { ReportButton, TranslateButton, type Translation } from "./memory-tools";
 import { useAuth } from "@/lib/auth-context";
+import type { TranslationSource } from "@/lib/translation-input";
 import {
   EMOTION_LABEL,
   KIND_LABEL,
@@ -42,6 +43,7 @@ export function MemoryCard({
   showPrivacy = false,
   reportable = false,
   translatable = true,
+  translationSource = "life",
 }: {
   memory: MemoryLike;
   url?: string | undefined;
@@ -51,6 +53,7 @@ export function MemoryCard({
   /** Lets signed-in readers flag someone else's memory for review. */
   reportable?: boolean;
   translatable?: boolean;
+  translationSource?: TranslationSource;
 }) {
   const { user } = useAuth();
   const [translation, setTranslation] = useState<Translation | null>(null);
@@ -102,7 +105,7 @@ export function MemoryCard({
               </span>
             )}
             {showPrivacy && privacy && <PrivacyMenu value={privacy} onChange={onPrivacyChange} />}
-             {user && translatable && <TranslateButton memoryId={memory.id} translation={translation} onChange={setTranslation} />}
+             {user && translatable && <TranslateButton memoryId={memory.id} source={translationSource} translation={translation} onChange={setTranslation} />}
           </div>
         )}
       </div>

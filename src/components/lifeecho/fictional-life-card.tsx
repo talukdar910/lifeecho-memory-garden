@@ -1,11 +1,14 @@
 import { BookOpen } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { FICTIONAL_LANGUAGE_LABEL, type FictionalLife } from "@/lib/fictional-lives";
+import { TranslateButton, type Translation } from "./memory-tools";
 
 export function FictionalLifeCard({ life }: { life: FictionalLife }) {
+  const [translation, setTranslation] = useState<Translation | null>(null);
   return (
-    <article lang={life.language} className="glass-panel overflow-hidden rounded-lg p-5">
+    <article lang={translation?.language ?? life.language} className="glass-panel overflow-hidden rounded-lg p-5">
       <header className="flex items-start gap-3">
         <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-primary"><BookOpen className="size-5" /></span>
         <div className="min-w-0">
@@ -22,8 +25,9 @@ export function FictionalLifeCard({ life }: { life: FictionalLife }) {
         <span className="ml-auto shrink-0 text-xs text-primary">Fictional story</span>
       </header>
       <p className="mt-4 text-xs text-muted-foreground">{new Date(`${life.date}T12:00:00Z`).toLocaleDateString(life.language, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
-      <h3 className="mt-2 break-words text-2xl">{life.title}</h3>
-      <p className="mt-3 whitespace-pre-line leading-relaxed text-foreground">{life.body}</p>
+      <h3 className="mt-2 break-words text-2xl">{translation?.title ?? life.title}</h3>
+      <p className="mt-3 whitespace-pre-line leading-relaxed text-foreground">{translation ? translation.body : life.body}</p>
+      <div className="mt-4 text-xs"><TranslateButton memoryId={life.id} source="fictional" translation={translation} onChange={setTranslation} /></div>
     </article>
   );
 }

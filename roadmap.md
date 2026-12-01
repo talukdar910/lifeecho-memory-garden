@@ -28,3 +28,5 @@
 - [ ] Later: full interface translation, mobile apps, AI-assisted search
 - [x] Confine deceased members' posts to Archive and verify Community filtering
 - [x] Add clearly fictional living profiles with English, French and Japanese stories
+- [x] Restore Community translation and check all memory displays
+- [x] Verify Bengali translation, original-text toggle, and translation caching

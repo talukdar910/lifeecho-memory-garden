@@ -39,7 +39,7 @@ use the editor.
 - Member pages call `ensureCompleteProfile` in their loader so incomplete registrations are sent to `/profile?setup=true`; why: profile picture and other required fields are collected after first sign-in (including Google/Lovable sign-ins).
 
 - Memory visibility (private / legacy / public) is enforced by RLS and the `can_view_media` storage check; `canViewMemory` in `memory-rules.ts` mirrors it for tests; why: one rule, enforced in the database.
-- AI translation runs only in `translateMemory` (`src/lib/translate.functions.ts`, signed-in readers); it re-reads the memory under the reader's RLS before calling Lovable AI and caches results in `memory_translations` (server-only table); why: never translate what the reader can't see, and never pay twice.
+- AI translation runs through `translateMemory` for signed-in readers; life/archive sources are re-read under RLS and fictional sources resolve from authored content, with server-only revision-aware caches; why: preserve privacy and reuse translations. Source validation lives in `translation-input.ts`.
 - Admin panel data comes from `src/lib/admin.ts` via admin-only RLS policies, and admin writes go through security-definer RPCs that log to `audit_log`; why: the security log stays complete.
 - The post-sign-in opening plays from `OpeningIntro` in `__root` via `playIntro()` / `armIntro()` (`src/lib/intro.ts`); why: one overlay works for email and redirecting OAuth sign-ins.
 
@@ -51,6 +51,6 @@ use the editor.
 - Home-screen support is manifest-only with browser installation prompts and platform guidance in `InstallApp`; do not register an app-shell service worker because offline caching was not requested and can break previews.
 - Community retains Archive access and My memories directly below Add memory; its feed contains living-member posts and clearly disclosed authored fiction, never memorial content.
 - Scope landing brightness and engraving treatments through landing-specific CSS utilities so member and memorial screens retain their existing themes.
-- Memorial timelines combine RLS-filtered original life_memories with archive_memories contributions; contributions retain their author's ownership and private/public visibility, never mutate the archived account, and do not use life-memory translation/report RPCs because those target a different table.
+- Memorial timelines combine RLS-filtered original life_memories with archive_memories contributions; contributions retain their author's ownership and private/public visibility, never mutate the archived account, use the archive translation source, and never use life-memory report RPCs.
 - Headings app-wide use bold Manrope with tight tracking and bright foreground tokens; memorial scope keeps serif headings; why: modern high-contrast legibility while keeping the Archive dignified.
 - Community RPCs exclude deceased/dated-passing/archived profiles and Archive owners; `weaveTimeline` additionally removes cached Archive-owner posts, while fictional lives stay in a separate authored collection rather than impersonating member accounts; why: Archive isolation and transparent storytelling.

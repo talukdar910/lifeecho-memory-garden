@@ -198,6 +198,36 @@ export type Database = {
           },
         ]
       }
+      content_translations: {
+        Row: {
+          body: string | null
+          created_at: string
+          language: string
+          memory_id: string
+          memory_source: string
+          source_revision: string
+          title: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          language: string
+          memory_id: string
+          memory_source: string
+          source_revision: string
+          title: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          language?: string
+          memory_id?: string
+          memory_source?: string
+          source_revision?: string
+          title?: string
+        }
+        Relationships: []
+      }
       death_reports: {
         Row: {
           created_at: string

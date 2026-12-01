@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseInfiniteQuery } from "@tanstack/react-query";
 import { Heart, MessageCircle, Sparkles } from "lucide-react";
@@ -9,6 +9,7 @@ import { archiveListQuery, ensureCompleteProfile, useMediaUrls } from "@/lib/arc
 import { communityFeedQuery, communityPosts, livingMembersQuery, weaveTimeline, type FeedPost, type LivingMember } from "@/lib/community";
 import { FICTIONAL_LIVES } from "@/lib/fictional-lives";
 import { FictionalLifeCard } from "@/components/lifeecho/fictional-life-card";
+import { TranslateButton, type Translation } from "@/components/lifeecho/memory-tools";
 
 export const Route = createFileRoute("/_authenticated/community")({
   head: () => ({
@@ -127,7 +128,10 @@ function LivingStrip({ members, urls }: { members: LivingMember[]; urls: Record<
 }
 
 function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Record<string, string> }) {
+  const [translation, setTranslation] = useState<Translation | null>(null);
   if (!post) return null;
+  const title = translation?.title ?? post.title;
+  const body = translation ? translation.body : post.body;
   const src = post.media_path ? urls[post.media_path] : undefined;
   const avatar = post.author_avatar ? urls[post.author_avatar] : undefined;
   return (
@@ -145,12 +149,15 @@ function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Rec
           </p>
         </div>
       </header>
-      {src && post.kind === "photo" && <img src={src} alt={post.title} loading="lazy" className="max-h-[32rem] w-full object-cover" />}
+      {src && post.kind === "photo" && <img src={src} alt={title} loading="lazy" className="max-h-[32rem] w-full object-cover" />}
       {src && post.kind === "video" && <video src={src} controls preload="none" className="max-h-[32rem] w-full bg-background" />}
       {src && post.kind === "audio" && <audio src={src} controls preload="none" className="mx-4 w-[calc(100%-2rem)]" />}
       <div className="p-4">
-        <h3 className="text-2xl">{post.title}</h3>
-        {post.body && <p className="mt-2 line-clamp-5 whitespace-pre-line text-muted-foreground">{post.body}</p>}
+        <h3 className="text-2xl">{title}</h3>
+        {body && <p lang={translation?.language} className="mt-2 whitespace-pre-line text-muted-foreground">{body}</p>}
+        <div className="mt-3 text-xs">
+          <TranslateButton memoryId={post.id} translation={translation} onChange={setTranslation} />
+        </div>
         <div className="mt-4 flex gap-5 text-sm text-muted-foreground">
           <span className="flex items-center gap-1.5"><Heart className="size-4" /> {post.like_count}</span>
           <span className="flex items-center gap-1.5"><MessageCircle className="size-4" /> {post.comment_count}</span>

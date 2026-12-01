@@ -12,6 +12,7 @@ import { profileQuery } from "@/lib/archive";
 import { languageName } from "@/lib/locales";
 import { resolveReaderLanguage, validateReportReason } from "@/lib/memory-rules";
 import { translateMemory } from "@/lib/translate.functions";
+import type { TranslationSource } from "@/lib/translation-input";
 
 /** The reader's language: their profile choice, else the browser's, else English. */
 export function useReaderLanguage(): string {
@@ -30,36 +31,45 @@ export interface Translation {
 
 export function TranslateButton({
   memoryId,
+  source = "life",
   translation,
   onChange,
 }: {
   memoryId: string;
+  source?: TranslationSource;
   translation: Translation | null;
   onChange: (t: Translation | null) => void;
 }) {
   const language = useReaderLanguage();
   const translate = useServerFn(translateMemory);
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (translation && translation.language !== language) onChange(null);
+  }, [language, translation, onChange]);
 
   if (translation) {
     return (
-      <button
+      <Button
+        variant="outline"
+        size="sm"
         type="button"
         onClick={() => onChange(null)}
         className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
         <Undo2 className="size-3.5" /> Show original
-      </button>
+      </Button>
     );
   }
   return (
-    <button
+    <Button
+      variant="outline"
+      size="sm"
       type="button"
       disabled={busy}
       onClick={async () => {
         setBusy(true);
         try {
-          const res = await translate({ data: { memoryId, language } });
+          const res = await translate({ data: { memoryId, language, source } });
           onChange({ title: res.title, body: res.body, language: res.language });
         } catch (err) {
           toast.error(err instanceof Error ? err.message : "Could not translate this memory.");
@@ -71,7 +81,7 @@ export function TranslateButton({
     >
       {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Languages className="size-3.5" />}
       {busy ? "Translating…" : `Translate to ${languageName(language)}`}
-    </button>
+    </Button>
   );
 }
 

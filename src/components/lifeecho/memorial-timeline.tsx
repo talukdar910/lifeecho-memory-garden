@@ -77,7 +77,7 @@ export function MemorialTimeline({ entry }: { entry: ArchiveEntry }) {
                   {m.memory_date && <time dateTime={m.memory_date}>{format(new Date(`${m.memory_date}T12:00:00`), "d MMMM yyyy")}</time>}
                   <span>{m.contribution ? own ? "Your remembrance" : "Shared remembrance" : `From ${entry.full_name}'s memories`}</span>
                 </div>
-                <MemoryCard memory={m} url={m.media_path ? urls?.[m.media_path] : undefined} showPrivacy={!m.contribution} reportable={!m.contribution} translatable={!m.contribution} onDelete={own ? () => setDeleting(m.id) : undefined} />
+                <MemoryCard memory={m} url={m.media_path ? urls?.[m.media_path] : undefined} showPrivacy={!m.contribution} reportable={!m.contribution} translationSource={m.contribution ? "archive" : "life"} onDelete={own ? () => setDeleting(m.id) : undefined} />
                 {own && <div className="mt-3 flex gap-2" role="group" aria-label={`Visibility of ${m.title}`}>
                   <Button variant={m.privacy === "private" ? "secondary" : "ghost"} size="sm" disabled={busy} aria-pressed={m.privacy === "private"} onClick={() => changeVisibility(m.id, "private")}><Lock /> Only me</Button>
                   <Button variant={m.privacy === "public" ? "secondary" : "ghost"} size="sm" disabled={busy} aria-pressed={m.privacy === "public"} onClick={() => changeVisibility(m.id, "public")}><Globe2 /> Public</Button>
