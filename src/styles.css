@@ -446,3 +446,8 @@
 @utility pb-safe {
   padding-bottom: calc(env(safe-area-inset-bottom) + 4.5rem);
 }
+
+/* Community timeline: serif display headings like the published sign-in page */
+@utility timeline-serif {
+  & h1, & h2, & h3, & .serif { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+}

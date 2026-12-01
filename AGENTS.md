@@ -53,3 +53,4 @@ use the editor.
 - Scope landing brightness and engraving treatments through landing-specific CSS utilities so member and memorial screens retain their existing themes.
 - Memorial timelines combine RLS-filtered original life_memories with archive_memories contributions; contributions retain their author's ownership and private/public visibility, never mutate the archived account, and do not use life-memory translation/report RPCs because those target a different table.
 - Headings app-wide use bold Manrope with tight tracking and bright foreground tokens; memorial scope keeps serif headings; why: modern high-contrast legibility while keeping the Archive dignified.
+- Community timeline weaves Archive memorial cards between public posts via `weaveTimeline` (`src/lib/community.ts`), with a living-members strip from `living_lives`; headings there use the serif `timeline-serif` scope; why: the user wants living lives and memorials in one engaging scroll.
