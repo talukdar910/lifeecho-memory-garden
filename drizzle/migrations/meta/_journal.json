@@ -57,6 +57,13 @@
       "when": 1796088872977,
       "tag": "0007_living_lives_directory",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796094355519,
+      "tag": "0008_living_only_community",
+      "breakpoints": true
     }
   ]
 }

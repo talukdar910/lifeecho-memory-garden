@@ -26,3 +26,5 @@
 - [x] Sign-in redirect loop fix
 - [x] 100 archive profiles, no visible demo labels
 - [ ] Later: full interface translation, mobile apps, AI-assisted search
+- [x] Confine deceased members' posts to Archive and verify Community filtering
+- [x] Add clearly fictional living profiles with English, French and Japanese stories

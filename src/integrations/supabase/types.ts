@@ -612,6 +612,10 @@ export type Database = {
       }
       is_active_member: { Args: { _user_id: string }; Returns: boolean }
       is_legacy_contact: { Args: { _owner: string }; Returns: boolean }
+      is_living_community_profile: {
+        Args: { _archived: string; _death: string; _status: string }
+        Returns: boolean
+      }
       is_public_memory: { Args: { _id: string }; Returns: boolean }
       is_verified_archived: { Args: { _person: string }; Returns: boolean }
       living_lives: {

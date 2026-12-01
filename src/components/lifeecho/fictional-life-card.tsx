@@ -1,0 +1,29 @@
+import { BookOpen } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { FICTIONAL_LANGUAGE_LABEL, type FictionalLife } from "@/lib/fictional-lives";
+
+export function FictionalLifeCard({ life }: { life: FictionalLife }) {
+  return (
+    <article lang={life.language} className="glass-panel overflow-hidden rounded-lg p-5">
+      <header className="flex items-start gap-3">
+        <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-primary"><BookOpen className="size-5" /></span>
+        <div className="min-w-0">
+          <Dialog>
+            <DialogTrigger asChild><Button variant="link" className="h-auto max-w-full whitespace-normal p-0 text-left font-semibold text-foreground">{life.name}</Button></DialogTrigger>
+            <DialogContent className="max-h-[85dvh] overflow-y-auto">
+              <DialogTitle>{life.name}</DialogTitle>
+              <DialogDescription>Fictional profile · {life.country} · {FICTIONAL_LANGUAGE_LABEL[life.language]}</DialogDescription>
+              <p lang={life.language} className="leading-relaxed">{life.bio}</p>
+            </DialogContent>
+          </Dialog>
+          <p className="mt-1 text-xs text-muted-foreground">{life.country} · {FICTIONAL_LANGUAGE_LABEL[life.language]}</p>
+        </div>
+        <span className="ml-auto shrink-0 text-xs text-primary">Fictional story</span>
+      </header>
+      <p className="mt-4 text-xs text-muted-foreground">{new Date(`${life.date}T12:00:00Z`).toLocaleDateString(life.language, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
+      <h3 className="mt-2 break-words text-2xl">{life.title}</h3>
+      <p className="mt-3 whitespace-pre-line leading-relaxed text-foreground">{life.body}</p>
+    </article>
+  );
+}

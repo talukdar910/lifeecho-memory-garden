@@ -1,22 +1,22 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseInfiniteQuery } from "@tanstack/react-query";
-import { Heart, Landmark, MessageCircle, Sparkles } from "lucide-react";
+import { Heart, MessageCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AddMemoryDialog } from "@/components/lifeecho/add-memory-dialog";
 import { ArchiveSpotlight } from "@/components/lifeecho/archive-spotlight";
-import { archiveListQuery, ensureCompleteProfile, useMediaUrls, type ArchiveEntry } from "@/lib/archive";
+import { archiveListQuery, ensureCompleteProfile, useMediaUrls } from "@/lib/archive";
 import { communityFeedQuery, livingMembersQuery, weaveTimeline, type FeedPost, type LivingMember } from "@/lib/community";
-import { formatProfileNumber, lifespan, profileSlug } from "@/lib/memory-rules";
-import marble from "@/assets/memorial-marble.asset.json";
+import { FICTIONAL_LIVES } from "@/lib/fictional-lives";
+import { FictionalLifeCard } from "@/components/lifeecho/fictional-life-card";
 
 export const Route = createFileRoute("/_authenticated/community")({
   head: () => ({
     meta: [
       { title: "Community — LifeEcho" },
-      { name: "description", content: "Scroll through living members' shared moments and memorial art from the LifeEcho Archive." },
+      { name: "description", content: "Discover living members' public moments and clearly identified fictional stories in English, French and Japanese." },
       { property: "og:title", content: "Community — LifeEcho" },
-      { property: "og:description", content: "Living stories and memorials, woven into one timeline." },
+      { property: "og:description", content: "Living members' public memories and a multilingual fictional story collection." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -81,16 +81,19 @@ function CommunityPage() {
         <LivingStrip members={members.data ?? []} urls={urls} />
 
         <div className="mt-8 space-y-6">
-          {items.map((item) =>
-            item.type === "post" ? (
-              <PostCard key={item.key} post={item.post} urls={urls} />
-            ) : (
-              <MemorialArt key={item.key} entry={item.entry} url={item.entry.avatar_path ? urls[item.entry.avatar_path] : undefined} />
-            ),
-          )}
-          {!items.length && <p className="py-12 text-center text-muted-foreground">Be the first to share a public memory.</p>}
+          {items.slice(0, 2).map((item) => <PostCard key={item.key} post={item.post} urls={urls} />)}
+          {FICTIONAL_LIVES.map((life, index) => {
+            const item = items[index + 2];
+            return (
+            <div key={life.id} className="space-y-6">
+              <FictionalLifeCard life={life} />
+              {item && <PostCard post={item.post} urls={urls} />}
+            </div>
+            );
+          })}
+          {items.slice(FICTIONAL_LIVES.length + 2).map((item) => <PostCard key={item.key} post={item.post} urls={urls} />)}
           <div ref={sentinel} className="py-6 text-center text-sm text-muted-foreground">
-            {isFetchingNextPage ? "Loading more moments…" : hasNextPage ? "" : items.length ? "You've reached the beginning of our shared story." : ""}
+              {isFetchingNextPage ? "Loading more moments…" : hasNextPage ? "" : "You're all caught up."}
           </div>
         </div>
       </div>
@@ -156,20 +159,3 @@ function PostCard({ post, urls }: { post: FeedPost; urls: Record<string, string>
   );
 }
 
-function MemorialArt({ entry, url }: { entry: ArchiveEntry; url: string | undefined }) {
-  return (
-    <Link to="/archive/$number" params={{ number: profileSlug(entry.profile_number) }}
-      className="memorial memorial-stone relative isolate block overflow-hidden rounded-t-[10rem] rounded-b-3xl px-6 pb-8 pt-10 text-center transition hover:-translate-y-0.5">
-      <img src={marble.url} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-40" />
-      <p className="flex items-center justify-center gap-2 text-xs uppercase tracking-[0.25em] text-memorial-gold"><Landmark className="size-3.5" /> In loving memory</p>
-      <div className="mx-auto mt-5 size-28 overflow-hidden rounded-full border-2 border-memorial-gold/60 bg-memorial">
-        {url ? <img src={url} alt={entry.full_name} loading="lazy" className="size-full object-cover sepia-[.25]" />
-          : <span className="flex size-full items-center justify-center text-3xl text-memorial-gold">{initials(entry.full_name)}</span>}
-      </div>
-      <h3 className="memorial-inscription mt-4 text-3xl">{entry.full_name}</h3>
-      <p className="mt-1 text-memorial-gold">{lifespan(entry.date_of_birth, entry.date_of_death)}</p>
-      {entry.biography && <p className="mx-auto mt-3 line-clamp-3 max-w-md italic text-memorial-muted">{entry.biography}</p>}
-      <p className="mt-4 text-xs text-memorial-muted">{formatProfileNumber(entry.profile_number)} · Visit memorial →</p>
-    </Link>
-  );
-}
