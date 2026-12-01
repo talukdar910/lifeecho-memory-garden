@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { AddMemoryDialog } from "@/components/lifeecho/add-memory-dialog";
 import { ArchiveSpotlight } from "@/components/lifeecho/archive-spotlight";
 import { archiveListQuery, ensureCompleteProfile, useMediaUrls } from "@/lib/archive";
-import { communityFeedQuery, livingMembersQuery, weaveTimeline, type FeedPost, type LivingMember } from "@/lib/community";
+import { communityFeedQuery, communityPosts, livingMembersQuery, weaveTimeline, type FeedPost, type LivingMember } from "@/lib/community";
 import { FICTIONAL_LIVES } from "@/lib/fictional-lives";
 import { FictionalLifeCard } from "@/components/lifeecho/fictional-life-card";
 
@@ -41,9 +41,9 @@ function CommunityPage() {
   const members = useQuery(livingMembersQuery());
   const posts = feed.data.pages.flat();
   const memorials = archive.data ?? [];
-  const items = weaveTimeline(posts, memorials);
+  const visiblePosts = communityPosts(weaveTimeline(posts, memorials));
   const media = useMediaUrls([
-    ...posts.flatMap((p) => [p.media_path, p.author_avatar]),
+    ...visiblePosts.flatMap((p) => [p.media_path, p.author_avatar]),
     ...memorials.map((m) => m.avatar_path),
     ...(members.data ?? []).map((m) => m.avatar_path),
   ]);
@@ -81,17 +81,17 @@ function CommunityPage() {
         <LivingStrip members={members.data ?? []} urls={urls} />
 
         <div className="mt-8 space-y-6">
-          {items.slice(0, 2).map((item) => <PostCard key={item.key} post={item.post} urls={urls} />)}
+          {visiblePosts.slice(0, 2).map((post) => <PostCard key={post.id} post={post} urls={urls} />)}
           {FICTIONAL_LIVES.map((life, index) => {
-            const item = items[index + 2];
+            const post = visiblePosts[index + 2];
             return (
             <div key={life.id} className="space-y-6">
               <FictionalLifeCard life={life} />
-              {item && <PostCard post={item.post} urls={urls} />}
+              {post && <PostCard post={post} urls={urls} />}
             </div>
             );
           })}
-          {items.slice(FICTIONAL_LIVES.length + 2).map((item) => <PostCard key={item.key} post={item.post} urls={urls} />)}
+          {visiblePosts.slice(FICTIONAL_LIVES.length + 2).map((post) => <PostCard key={post.id} post={post} urls={urls} />)}
           <div ref={sentinel} className="py-6 text-center text-sm text-muted-foreground">
               {isFetchingNextPage ? "Loading more moments…" : hasNextPage ? "" : "You're all caught up."}
           </div>
@@ -126,7 +126,8 @@ function LivingStrip({ members, urls }: { members: LivingMember[]; urls: Record<
   );
 }
 
-function PostCard({ post, urls }: { post: FeedPost; urls: Record<string, string> }) {
+function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Record<string, string> }) {
+  if (!post) return null;
   const src = post.media_path ? urls[post.media_path] : undefined;
   const avatar = post.author_avatar ? urls[post.author_avatar] : undefined;
   return (

@@ -9,6 +9,19 @@ export type TimelineItem =
   { type: "post"; key: string; post: FeedPost };
 
 export const FEED_PAGE_SIZE = 12;
+
+/** Older preview modules may still return mixed post/memorial items during a refresh. */
+export function communityPosts(items: readonly unknown[]): FeedPost[] {
+  return items.flatMap((item) => {
+    if (!item || typeof item !== "object" || !("type" in item) || item.type !== "post"
+      || !("post" in item) || !item.post || typeof item.post !== "object") return [];
+    const post = item.post;
+    if (!("id" in post) || typeof post.id !== "string"
+      || !("owner_id" in post) || typeof post.owner_id !== "string") return [];
+    return [post as FeedPost];
+  });
+}
+
 /** Archive content never enters Community, even if a cached post remains after verification. */
 export function weaveTimeline(posts: FeedPost[], memorials: ArchiveEntry[]): TimelineItem[] {
   const archived = new Set(memorials.map((entry) => entry.person_id));
