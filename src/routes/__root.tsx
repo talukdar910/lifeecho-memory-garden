@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/lifeecho/site-header";
 import { SiteFooter } from "@/components/lifeecho/site-footer";
 import { OpeningIntro } from "@/components/lifeecho/opening-intro";
 import { MobileTabBar } from "@/components/lifeecho/mobile-tab-bar";
+import { UpdateWatcher } from "@/components/lifeecho/update-watcher";
 
 function NotFoundComponent() {
   return (
@@ -157,6 +158,7 @@ function RootComponent() {
         <MobileTabBar />
         <Toaster theme="dark" position="top-center" />
         <OpeningIntro />
+        <UpdateWatcher />
       </AuthProvider>
     </QueryClientProvider>
   );
