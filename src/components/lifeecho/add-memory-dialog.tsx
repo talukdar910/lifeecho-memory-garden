@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Globe2, Loader2, Lock, Plus, Upload } from "lucide-react";
+import { Camera, Globe2, Loader2, Lock, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -99,8 +99,9 @@ export function AddMemoryDialog({ archiveEntryId, memorialName }: { archiveEntry
       }}
     >
       <DialogTrigger asChild>
-        <Button variant="secondary" size="lg" className="h-11 rounded-lg border border-border px-5">
-          <Plus /> Add memory
+        <Button variant="memory" size="lg" className="h-20 w-40 max-w-full flex-col gap-1.5 rounded-lg px-3 py-3 text-lg">
+          <Camera aria-hidden="true" strokeWidth={1.5} className="size-6! text-post-category" />
+          <span>Create a Memory</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[92vh] overflow-y-auto border-border bg-card sm:max-w-lg">
