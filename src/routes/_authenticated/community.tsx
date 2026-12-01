@@ -36,6 +36,9 @@ function CommunityPage() {
             <Button asChild variant="ghost" className="font-sans text-sm font-normal text-muted-foreground">
               <Link to="/dashboard">My memories</Link>
             </Button>
+            <Button asChild variant="ghost" className="font-sans text-sm font-normal text-muted-foreground">
+              <Link to="/lives">Living timelines</Link>
+            </Button>
           </div>
         </div>
       </div>

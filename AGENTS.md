@@ -53,3 +53,4 @@ use the editor.
 - Scope landing brightness and engraving treatments through landing-specific CSS utilities so member and memorial screens retain their existing themes.
 - Memorial timelines combine RLS-filtered original life_memories with archive_memories contributions; contributions retain their author's ownership and private/public visibility, never mutate the archived account, and do not use life-memory translation/report RPCs because those target a different table.
 - Headings app-wide use bold Manrope with tight tracking and bright foreground tokens; memorial scope keeps serif headings; why: modern high-contrast legibility while keeping the Archive dignified.
+- Living timelines (`/lives`) list only members with Public, non-hidden memories who aren't archived, via the signed-in-only `living_lives` RPC; `/echo/$memberId` shows those memories as a chronological timeline; why: members connect with real lives without exposing anything not shared Public.

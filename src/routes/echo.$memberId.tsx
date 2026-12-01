@@ -7,6 +7,7 @@ import { StatusBadge } from "@/components/lifeecho/status-badge";
 import { useAuth } from "@/lib/auth-context";
 import { useMediaUrls } from "@/lib/archive";
 import { countryName } from "@/lib/locales";
+import { sortMemoryTimeline } from "@/lib/memory-rules";
 import { getPublicEcho } from "@/lib/public-echo.functions";
 
 export const Route = createFileRoute("/echo/$memberId")({
@@ -49,6 +50,7 @@ function PublicEcho() {
   const { member, memories } = Route.useLoaderData();
   const m = member!;
   const { user } = useAuth();
+  const timeline = sortMemoryTimeline(memories);
   const { data: urls } = useMediaUrls([m.avatar_path, ...memories.map((x) => x.media_path)]);
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
@@ -74,16 +76,24 @@ function PublicEcho() {
         </div>
       </section>
       {m.bio && <p className="mt-8 max-w-3xl text-lg leading-relaxed whitespace-pre-line">{m.bio}</p>}
-      <div className="mt-12 columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
-        {memories.map((x) => (
-          <MemoryCard
-            key={x.id}
-            memory={x}
-            url={x.media_path ? urls?.[x.media_path] : undefined}
-            reportable={!!user && user.id !== m.id}
-          />
-        ))}
-      </div>
+      <section className="mt-12" aria-label="Life timeline">
+        <h2 className="text-3xl font-semibold">Life timeline</h2>
+        <ol className="mt-8 space-y-10 border-l border-border pl-5 sm:pl-8">
+          {timeline.map((x, i) => {
+            const year = x.memory_date?.slice(0, 4) ?? "Undated";
+            const prev = timeline[i - 1];
+            const prevYear = prev ? prev.memory_date?.slice(0, 4) ?? "Undated" : null;
+            return (
+              <li key={x.id} className="relative">
+                <span aria-hidden className="absolute top-2 -left-[1.55rem] size-3 rounded-full border border-primary bg-background sm:-left-[2.3rem]" />
+                {year !== prevYear && <h3 className="mb-3 text-2xl font-semibold text-primary">{year}</h3>}
+                {x.memory_date && <time dateTime={x.memory_date} className="mb-2 block text-sm text-muted-foreground">{format(new Date(`${x.memory_date}T12:00:00`), "d MMMM yyyy")}</time>}
+                <MemoryCard memory={x} url={x.media_path ? urls?.[x.media_path] : undefined} reportable={!!user && user.id !== m.id} />
+              </li>
+            );
+          })}
+        </ol>
+      </section>
       {!user && memories.length > 0 && (
         <p className="mt-8 text-center text-sm text-muted-foreground">
           <Link to="/auth" className="text-primary hover:underline">Sign in</Link> to read these memories in your own language.

@@ -25,4 +25,5 @@
 - [x] Memorial serif style for the archive
 - [x] Sign-in redirect loop fix
 - [x] 100 archive profiles, no visible demo labels
+- [x] Living timelines of members' Public memories
 - [ ] Later: full interface translation, mobile apps, AI-assisted search

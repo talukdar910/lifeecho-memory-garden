@@ -614,6 +614,20 @@ export type Database = {
       is_legacy_contact: { Args: { _owner: string }; Returns: boolean }
       is_public_memory: { Args: { _id: string }; Returns: boolean }
       is_verified_archived: { Args: { _person: string }; Returns: boolean }
+      living_lives: {
+        Args: { _limit?: number }
+        Returns: {
+          avatar_path: string
+          country: string
+          first_year: number
+          full_name: string
+          id: string
+          last_shared: string
+          last_year: number
+          member_since: string
+          public_count: number
+        }[]
+      }
       memory_comment_list: {
         Args: { _memory: string }
         Returns: {
