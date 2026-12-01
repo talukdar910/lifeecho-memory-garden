@@ -20,11 +20,11 @@ export function FictionalLifeCard({ life }: { life: FictionalLife }) {
               <p lang={life.language} className="leading-relaxed">{life.bio}</p>
             </DialogContent>
           </Dialog>
-          <p className="mt-1 text-xs text-muted-foreground">{life.country} · {FICTIONAL_LANGUAGE_LABEL[life.language]}</p>
+          <p className="post-metadata mt-1 text-muted-foreground">{life.country} · {FICTIONAL_LANGUAGE_LABEL[life.language]}</p>
         </div>
-        <span className="ml-auto shrink-0 text-xs text-primary">Fictional story</span>
+        <span className="post-metadata ml-auto shrink-0 text-post-category">Fictional story</span>
       </header>
-      <p className="mt-4 text-xs text-muted-foreground">{new Date(`${life.date}T12:00:00Z`).toLocaleDateString(life.language, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
+      <p className="post-metadata mt-4 text-muted-foreground">{new Date(`${life.date}T12:00:00Z`).toLocaleDateString(life.language, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
       <h3 className="mt-2 break-words text-2xl">{translation?.title ?? life.title}</h3>
       <p className="mt-3 whitespace-pre-line leading-relaxed text-foreground">{translation ? translation.body : life.body}</p>
       <div className="mt-4 text-xs"><TranslateButton memoryId={life.id} source="fictional" translation={translation} onChange={setTranslation} /></div>

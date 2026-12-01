@@ -38,6 +38,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-post-category: var(--post-category);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -87,6 +88,7 @@
   --destructive: oklch(0.65 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
   --success: oklch(0.78 0.18 150);
+  --post-category: oklch(0.8 0.055 85);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 14%);
   --ring: oklch(0.8 0.13 178);
@@ -448,6 +450,14 @@
 }
 
 /* Community timeline: serif display headings like the published sign-in page */
+@utility post-metadata {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
 @utility timeline-serif {
   & h1, & h2, & h3, & .serif { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
 }

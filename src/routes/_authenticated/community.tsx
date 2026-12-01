@@ -143,9 +143,9 @@ function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Rec
         </Link>
         <div className="min-w-0">
           <Link to="/echo/$memberId" params={{ memberId: post.owner_id }} className="block truncate font-semibold">{post.author_name}</Link>
-          <p className="truncate text-xs text-muted-foreground">
+          <p className="post-metadata text-muted-foreground">
             {new Date(post.created_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}
-            {post.author_country ? ` · ${post.author_country}` : ""}{post.emotion ? ` · ${post.emotion}` : ""}
+            {post.author_country ? ` · ${post.author_country}` : ""}{post.emotion && <span className="text-post-category"> · {post.emotion}</span>}
           </p>
         </div>
       </header>
