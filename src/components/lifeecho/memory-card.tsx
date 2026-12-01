@@ -42,6 +42,7 @@ export function MemoryCard({
   showPrivacy = false,
   reportable = false,
   translatable = true,
+  presentation = "card",
 }: {
   memory: MemoryLike;
   url?: string | undefined;
@@ -51,6 +52,7 @@ export function MemoryCard({
   /** Lets signed-in readers flag someone else's memory for review. */
   reportable?: boolean;
   translatable?: boolean;
+  presentation?: "card" | "feed";
 }) {
   const { user } = useAuth();
   const [translation, setTranslation] = useState<Translation | null>(null);
@@ -59,10 +61,36 @@ export function MemoryCard({
   const kind = memory.kind as MemoryKind;
   const Icon = KIND_ICON[kind] ?? BookOpen;
   const privacy = memory.privacy as Privacy | undefined;
+  const Container = presentation === "feed" ? "div" : "article";
   return (
-    <article className="glass-panel break-inside-avoid overflow-hidden rounded-2xl">
-      {kind === "photo" && url && <img src={url} alt={memory.title} className="w-full object-cover" loading="lazy" />}
-      {kind === "video" && url && <video src={url} controls preload="metadata" className="w-full bg-background" />}
+    <Container
+      className={
+        presentation === "feed"
+          ? "overflow-hidden"
+          : "glass-panel break-inside-avoid overflow-hidden rounded-2xl"
+      }
+    >
+      {kind === "photo" && url && (
+        <img
+          src={url}
+          alt={memory.title}
+          className={
+            presentation === "feed"
+              ? "mt-4 max-h-[640px] w-full bg-background object-contain"
+              : "w-full object-cover"
+          }
+          loading="lazy"
+        />
+      )}
+      {kind === "video" && url && (
+        <video
+          src={url}
+          controls
+          playsInline
+          preload="metadata"
+          className="max-h-[640px] w-full bg-background"
+        />
+      )}
       {(kind === "photo" || kind === "video") && !url && memory.media_path && (
         <div className="aspect-video w-full animate-pulse bg-muted" />
       )}
@@ -77,23 +105,27 @@ export function MemoryCard({
             )}
           </span>
           <div className="flex items-center">
-          {reportable && user && <ReportButton memoryId={memory.id} title={memory.title} />}
-          {onDelete && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-8 text-muted-foreground hover:text-destructive"
-              onClick={onDelete}
-              aria-label="Delete memory"
-            >
-              <Trash2 />
-            </Button>
-          )}
+            {reportable && user && <ReportButton memoryId={memory.id} title={memory.title} />}
+            {onDelete && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-8 text-muted-foreground hover:text-destructive"
+                onClick={onDelete}
+                aria-label="Delete memory"
+              >
+                <Trash2 />
+              </Button>
+            )}
           </div>
         </div>
         <h3 className="mt-2 text-2xl leading-tight font-semibold">{title}</h3>
         {kind === "audio" && url && <audio src={url} controls className="mt-4 w-full" />}
-        {body && <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-muted-foreground">{body}</p>}
+        {body && (
+          <p className="mt-3 break-words text-sm leading-relaxed whitespace-pre-line text-muted-foreground">
+            {body}
+          </p>
+        )}
         {(memory.emotion || (showPrivacy && privacy) || user) && (
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             {memory.emotion && (
@@ -102,10 +134,16 @@ export function MemoryCard({
               </span>
             )}
             {showPrivacy && privacy && <PrivacyMenu value={privacy} onChange={onPrivacyChange} />}
-             {user && translatable && <TranslateButton memoryId={memory.id} translation={translation} onChange={setTranslation} />}
+            {user && translatable && (
+              <TranslateButton
+                memoryId={memory.id}
+                translation={translation}
+                onChange={setTranslation}
+              />
+            )}
           </div>
         )}
       </div>
-    </article>
+    </Container>
   );
 }

@@ -1,4 +1,6 @@
 # LifeEcho roadmap
+- [x] Replace Community with a paginated public social feed, reactions, comments and member discovery
+- [x] Verify publication, interactions, privacy and phone/desktop layouts
 - [x] Memorial timelines combining original memories and separate visitor contributions
 - [x] Add story, photo and video contributions with private-by-default visibility and owner controls
 - [x] Verify memorial creation and read-back on desktop and phone

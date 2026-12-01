@@ -49,7 +49,8 @@ use the editor.
 - Default sign-in destinations use `signInDestination`; explicit internal return paths are preserved, while normal sign-in and profile completion open Community to keep the living-member experience social.
 - `ArchiveSpotlight` connects Community and personal memories to the Archive; memorial stone surfaces use the shared CDN asset pointer and semantic memorial tokens so all entry points stay visually consistent.
 - Home-screen support is manifest-only with browser installation prompts and platform guidance in `InstallApp`; do not register an app-shell service worker because offline caching was not requested and can break previews.
-- Community renders Archive access and memory actions without a feed; keep My memories directly below Add memory while retaining existing backend social data for other consumers.
+- Community renders a newest-first public social feed through the existing community RPCs; keep My memories directly below Add memory and prominent Archive access; why: members discover living people without changing private or Legacy access.
+- Feed queries and interactions live in src/lib/community.ts; feed cards reuse MemoryCard in an unframed presentation; why: pagination, media, translation and reporting retain one implementation each.
 - Scope landing brightness and engraving treatments through landing-specific CSS utilities so member and memorial screens retain their existing themes.
 - Memorial timelines combine RLS-filtered original life_memories with archive_memories contributions; contributions retain their author's ownership and private/public visibility, never mutate the archived account, and do not use life-memory translation/report RPCs because those target a different table.
 - Headings app-wide use bold Manrope with tight tracking and bright foreground tokens; memorial scope keeps serif headings; why: modern high-contrast legibility while keeping the Archive dignified.
