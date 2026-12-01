@@ -454,6 +454,14 @@
 }
 
 /* Community timeline: serif display headings like the published sign-in page */
+@utility refined-serif-action {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
 @utility memory-create {
   background-image: var(--gradient-memory-create);
   border: 1px solid var(--memory-create-border);

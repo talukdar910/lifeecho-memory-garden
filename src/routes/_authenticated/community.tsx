@@ -73,7 +73,7 @@ function CommunityPage() {
           </div>
           <div className="flex flex-col items-center gap-1">
             <AddMemoryDialog />
-            <Button asChild variant="ghost" className="font-sans text-sm font-normal text-muted-foreground">
+            <Button asChild variant="editorial">
               <Link to="/dashboard">My memories</Link>
             </Button>
           </div>
