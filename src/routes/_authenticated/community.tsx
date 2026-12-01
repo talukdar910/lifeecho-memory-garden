@@ -119,7 +119,7 @@ function LivingStrip({ members, urls }: { members: LivingMember[]; urls: Record<
               )}
             </div>
             <p className="serif mt-2 truncate text-base">{m.full_name}</p>
-            <p className="truncate text-xs text-muted-foreground">{m.public_count} {m.public_count === 1 ? "moment" : "moments"}</p>
+            <p className="post-metadata truncate text-muted-foreground">{m.public_count} {m.public_count === 1 ? "moment" : "moments"}</p>
           </Link>
         ))}
       </div>
