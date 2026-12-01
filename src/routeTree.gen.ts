@@ -16,7 +16,6 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCommunityRouteImport } from './routes/_authenticated/community'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedLivesRouteImport } from './routes/_authenticated/lives'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedVerifyRouteImport } from './routes/_authenticated/verify'
 import { Route as EchoMemberIdRouteImport } from './routes/echo.$memberId'
@@ -57,11 +56,6 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedLivesRoute = AuthenticatedLivesRouteImport.update({
-  id: '/lives',
-  path: '/lives',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -97,7 +91,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/community': typeof AuthenticatedCommunityRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/lives': typeof AuthenticatedLivesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/verify': typeof AuthenticatedVerifyRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
@@ -111,7 +104,6 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/community': typeof AuthenticatedCommunityRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/lives': typeof AuthenticatedLivesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/verify': typeof AuthenticatedVerifyRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
@@ -127,7 +119,6 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/community': typeof AuthenticatedCommunityRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/_authenticated/lives': typeof AuthenticatedLivesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/verify': typeof AuthenticatedVerifyRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
@@ -143,7 +134,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/community'
     | '/dashboard'
-    | '/lives'
     | '/profile'
     | '/verify'
     | '/echo/$memberId'
@@ -157,7 +147,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/community'
     | '/dashboard'
-    | '/lives'
     | '/profile'
     | '/verify'
     | '/echo/$memberId'
@@ -172,7 +161,6 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/community'
     | '/_authenticated/dashboard'
-    | '/_authenticated/lives'
     | '/_authenticated/profile'
     | '/_authenticated/verify'
     | '/echo/$memberId'
@@ -239,13 +227,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/lives': {
-      id: '/_authenticated/lives'
-      path: '/lives'
-      fullPath: '/lives'
-      preLoaderRoute: typeof AuthenticatedLivesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
       path: '/profile'
@@ -288,7 +269,6 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedCommunityRoute: typeof AuthenticatedCommunityRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
-  AuthenticatedLivesRoute: typeof AuthenticatedLivesRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedVerifyRoute: typeof AuthenticatedVerifyRoute
   AuthenticatedArchiveNumberRoute: typeof AuthenticatedArchiveNumberRoute
@@ -299,7 +279,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedCommunityRoute: AuthenticatedCommunityRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
-  AuthenticatedLivesRoute: AuthenticatedLivesRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedVerifyRoute: AuthenticatedVerifyRoute,
   AuthenticatedArchiveNumberRoute: AuthenticatedArchiveNumberRoute,
