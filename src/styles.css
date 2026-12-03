@@ -558,10 +558,6 @@
   --color-matte-gold: var(--matte-gold);
 }
 @utility glass-post {
-  background: var(--glass-post);
-  border: 1px solid oklch(1 0 0 / 10%);
-  box-shadow: 0 1px 0 0 oklch(1 0 0 / 8%) inset, 0 20px 40px -24px oklch(0 0 0 / 70%);
-  backdrop-filter: blur(18px) saturate(140%);
   & p, & a, & span, & h3 { font-family: var(--font-sans); }
   & h3 { font-weight: 700; letter-spacing: -0.01em; }
 }

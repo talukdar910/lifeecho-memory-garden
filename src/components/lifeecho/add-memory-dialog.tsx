@@ -25,7 +25,7 @@ import {
 import { KIND_ICON } from "./memory-card";
 import { PrivacyPicker } from "./privacy";
 
-export function AddMemoryDialog({ archiveEntryId, memorialName }: { archiveEntryId?: string; memorialName?: string }) {
+export function AddMemoryDialog({ archiveEntryId, memorialName, floating = false }: { archiveEntryId?: string; memorialName?: string; floating?: boolean }) {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<MemoryKind>("story");
@@ -99,10 +99,16 @@ export function AddMemoryDialog({ archiveEntryId, memorialName }: { archiveEntry
       }}
     >
       <DialogTrigger asChild>
+        {floating ? (
+          <Button variant="memory" size="icon" aria-label="Create a Memory" className="fixed right-5 bottom-24 z-40 size-14 rounded-full md:bottom-8">
+            <Camera aria-hidden="true" strokeWidth={1.5} className="size-6! text-post-category" />
+          </Button>
+        ) : (
         <Button variant="memory" size="lg" className="h-20 w-40 max-w-full flex-col gap-1.5 rounded-lg px-3 py-3 text-lg">
           <Camera aria-hidden="true" strokeWidth={1.5} className="size-6! text-post-category" />
           <span>Create a Memory</span>
         </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="max-h-[92vh] overflow-y-auto border-border bg-card sm:max-w-lg">
         <DialogHeader>

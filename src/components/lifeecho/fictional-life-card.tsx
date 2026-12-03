@@ -8,7 +8,7 @@ import { TranslateButton, type Translation } from "./memory-tools";
 export function FictionalLifeCard({ life }: { life: FictionalLife }) {
   const [translation, setTranslation] = useState<Translation | null>(null);
   return (
-    <article lang={translation?.language ?? life.language} className="glass-panel overflow-hidden rounded-lg p-5">
+    <article lang={translation?.language ?? life.language} className="glass-post">
       <header className="flex items-start gap-3">
         <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-primary"><BookOpen className="size-5" /></span>
         <div className="min-w-0">
