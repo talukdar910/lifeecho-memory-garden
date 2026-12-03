@@ -193,16 +193,9 @@ function AuthPage() {
           </p>
         </div>
         <div className="chapel-panel p-7 md:p-9">
-          <h1 className="chapel-engrave text-center text-4xl font-semibold">{title}</h1>
-          <p className="mt-2 text-center text-lg italic text-memorial-muted">
-            {mode === "signup"
-              ? "Begin preserving your life, your emotions and your legacy."
-              : mode === "signin"
-                ? "Your Life. Your Emotions. Your Legacy."
-                : "We'll email you a secure link."}
-          </p>
+          <h1 className="sr-only">{title}</h1>
 
-          <form onSubmit={onSubmit} className="mt-8 grid gap-4">
+          <form onSubmit={onSubmit} className="grid gap-4">
             {mode === "signup" && (
               <div className="grid gap-2">
                 <Label htmlFor="name">Full name</Label>
