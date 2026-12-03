@@ -65,11 +65,11 @@ function CommunityPage() {
   return (
     <div className="timeline-serif">
       <ArchiveSpotlight />
-      <div className="mx-auto max-w-2xl px-4 py-8">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+      <div className="mx-auto max-w-2xl px-4 py-4">
+        <div className="header-card grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-2xl p-4">
           <div className="min-w-0">
             <p className="eyebrow">The living community</p>
-            <h1 className="mt-2 text-4xl md:text-5xl">Shared lives</h1>
+            <h1 className="mt-1 text-3xl md:text-4xl">Shared lives</h1>
           </div>
           <div className="flex flex-col items-center gap-1">
             <AddMemoryDialog />
@@ -105,20 +105,20 @@ function CommunityPage() {
 function LivingStrip({ members, urls }: { members: LivingMember[]; urls: Record<string, string> }) {
   if (!members.length) return null;
   return (
-    <section className="mt-8">
-      <h2 className="flex items-center gap-2 text-2xl"><Sparkles className="size-5 text-primary" /> Living members</h2>
+    <section className="mt-6">
+      <h2 className="flex items-center gap-2 text-xl"><Sparkles className="size-4 text-matte-gold" /> Living members</h2>
       <div className="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
         {members.map((m) => (
           <Link key={m.id} to="/echo/$memberId" params={{ memberId: m.id }}
-            className="glass-panel w-28 shrink-0 snap-start rounded-2xl p-3 text-center transition hover:-translate-y-0.5">
-            <div className="mx-auto size-16 overflow-hidden rounded-full bg-muted ring-2 ring-primary/60 ring-offset-2 ring-offset-background">
+            className="w-20 shrink-0 snap-start text-center transition hover:-translate-y-0.5">
+            <div className="mx-auto size-16 overflow-hidden rounded-full bg-muted ring-2 ring-matte-gold/70 ring-offset-2 ring-offset-background">
               {m.avatar_path && urls[m.avatar_path] ? (
                 <img src={urls[m.avatar_path]} alt={m.full_name} loading="lazy" className="size-full object-cover" />
               ) : (
                 <span className="flex size-full items-center justify-center text-lg font-semibold">{initials(m.full_name)}</span>
               )}
             </div>
-            <p className="serif mt-2 truncate text-base">{m.full_name}</p>
+            <p className="serif mt-2 truncate text-sm">{m.full_name}</p>
             <p className="post-metadata truncate text-muted-foreground">{m.public_count} {m.public_count === 1 ? "moment" : "moments"}</p>
           </Link>
         ))}
@@ -135,7 +135,7 @@ function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Rec
   const src = post.media_path ? urls[post.media_path] : undefined;
   const avatar = post.author_avatar ? urls[post.author_avatar] : undefined;
   return (
-    <article className="glass-panel overflow-hidden rounded-3xl">
+    <article className="glass-post overflow-hidden rounded-3xl">
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 p-4">
         <Link to="/echo/$memberId" params={{ memberId: post.owner_id }} className="size-11 shrink-0 overflow-hidden rounded-full bg-muted">
           {avatar ? <img src={avatar} alt={post.author_name} loading="lazy" className="size-full object-cover" />
@@ -153,8 +153,8 @@ function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Rec
       {src && post.kind === "video" && <video src={src} controls preload="none" className="max-h-[32rem] w-full bg-background" />}
       {src && post.kind === "audio" && <audio src={src} controls preload="none" className="mx-4 w-[calc(100%-2rem)]" />}
       <div className="p-4">
-        <h3 className="text-2xl">{title}</h3>
-        {body && <p lang={translation?.language} className="mt-2 whitespace-pre-line text-muted-foreground">{body}</p>}
+        <h3 className="text-lg">{title}</h3>
+        {body && <p lang={translation?.language} className="mt-2 text-[0.95rem] leading-relaxed whitespace-pre-line text-muted-foreground">{body}</p>}
         <div className="mt-3 text-xs">
           <TranslateButton memoryId={post.id} translation={translation} onChange={setTranslation} />
         </div>
