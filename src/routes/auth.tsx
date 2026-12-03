@@ -1,5 +1,5 @@
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -61,31 +61,7 @@ function GoogleLogo() {
   );
 }
 
-type Armed = "google" | "apple" | null;
-
-/** Deliberate entry: the first press arms an action, a second press within a few seconds confirms it. */
-function useConfirmTap() {
-  const [armed, setArmed] = useState<Armed>(null);
-  useEffect(() => {
-    if (!armed) return;
-    const t = setTimeout(() => setArmed(null), 4000);
-    return () => clearTimeout(t);
-  }, [armed]);
-  return {
-    armed,
-    confirm(action: Exclude<Armed, null>) {
-      if (armed === action) {
-        setArmed(null);
-        return true;
-      }
-      setArmed(action);
-      return false;
-    },
-  };
-}
-
 function AuthPage() {
-  const tap = useConfirmTap();
   const search = Route.useSearch();
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>(search.mode ?? "signin");
@@ -143,7 +119,6 @@ function AuthPage() {
   }
 
   async function social(provider: "google" | "apple") {
-    if (!tap.confirm(provider)) return;
     armIntro();
     const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" });
     if (result.error) {
@@ -293,18 +268,15 @@ function AuthPage() {
                 <span className="h-px flex-1 bg-border" /> <span className="font-display text-sm italic">or enter with</span> <span className="h-px flex-1 bg-border" />
               </div>
               <Button type="button" variant="google" className="h-12 w-full rounded-full font-medium" onClick={() => social("google")}>
-                <GoogleLogo /> {tap.armed === "google" ? "Press again to continue" : "Continue with Google"}
+                <GoogleLogo /> Continue with Google
               </Button>
               <Button
                 type="button"
                 className="h-12 w-full rounded-full bg-[#ffffff] font-medium text-[#000000] hover:bg-[#ffffff]/90"
                 onClick={() => social("apple")}
               >
-                {tap.armed === "apple" ? "Press again to continue" : "Continue with Apple"}
+                Continue with Apple
               </Button>
-              <p className="text-center font-display text-sm italic text-muted-foreground">
-                For a deliberate entry, each choice asks you to press twice.
-              </p>
             </div>
           )}
 
