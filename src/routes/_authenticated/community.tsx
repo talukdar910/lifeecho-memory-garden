@@ -65,15 +65,15 @@ function CommunityPage() {
   return (
     <div className="timeline-serif">
       <ArchiveSpotlight />
-      <div className="mx-auto max-w-2xl px-6 py-6">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+      <div className="mx-auto max-w-2xl px-4 py-3 sm:px-6 sm:py-5">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
           <div className="min-w-0">
             <p className="eyebrow">The living community</p>
-            <h1 className="mt-1 text-3xl md:text-4xl">Shared lives</h1>
+            <h1 className="mt-1 text-2xl sm:text-3xl">Shared lives</h1>
           </div>
           <div className="flex flex-col items-center gap-1">
             <AddMemoryDialog floating />
-            <Button asChild variant="editorial">
+            <Button asChild variant="editorial" className="shrink-0 px-2 text-base">
               <Link to="/dashboard">My memories</Link>
             </Button>
           </div>
@@ -81,12 +81,12 @@ function CommunityPage() {
 
         <LivingStrip members={members.data ?? []} urls={urls} />
 
-        <div className="mt-12 space-y-14">
+        <div className="mt-5 space-y-5 sm:mt-7 sm:space-y-7">
           {visiblePosts.slice(0, 2).map((post) => <PostCard key={post.id} post={post} urls={urls} />)}
           {FICTIONAL_LIVES.map((life, index) => {
             const post = visiblePosts[index + 2];
             return (
-            <div key={life.id} className="space-y-6">
+            <div key={life.id} className="space-y-5 sm:space-y-7">
               <FictionalLifeCard life={life} />
               {post && <PostCard post={post} urls={urls} />}
             </div>
@@ -105,20 +105,20 @@ function CommunityPage() {
 function LivingStrip({ members, urls }: { members: LivingMember[]; urls: Record<string, string> }) {
   if (!members.length) return null;
   return (
-    <section className="mt-10">
-      <h2 className="flex items-center gap-2 text-xl"><Sparkles className="size-4 text-matte-gold" /> Living members</h2>
-      <div className="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
+    <section className="mt-5 sm:mt-7">
+      <h2 className="flex items-center gap-2 text-lg"><Sparkles className="size-4 shrink-0 text-matte-gold" /> Living members</h2>
+      <div className="mt-2 flex snap-x gap-2 overflow-x-auto pb-1">
         {members.map((m) => (
           <Link key={m.id} to="/echo/$memberId" params={{ memberId: m.id }}
-            className="w-20 shrink-0 snap-start text-center transition hover:-translate-y-0.5">
-            <div className="mx-auto size-16 overflow-hidden rounded-full bg-muted ">
+            className="w-16 min-w-0 shrink-0 snap-start text-center transition hover:-translate-y-0.5 sm:w-20">
+            <div className="mx-auto size-12 overflow-hidden rounded-full bg-muted sm:size-14">
               {m.avatar_path && urls[m.avatar_path] ? (
                 <img src={urls[m.avatar_path]} alt={m.full_name} loading="lazy" className="size-full object-cover" />
               ) : (
                 <span className="flex size-full items-center justify-center text-lg font-semibold">{initials(m.full_name)}</span>
               )}
             </div>
-            <p className="serif mt-2 truncate text-sm">{m.full_name}</p>
+            <p className="serif mt-1 truncate text-sm">{m.full_name}</p>
             <p className="post-metadata truncate text-muted-foreground">{m.public_count} {m.public_count === 1 ? "moment" : "moments"}</p>
           </Link>
         ))}
@@ -136,8 +136,8 @@ function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Rec
   const avatar = post.author_avatar ? urls[post.author_avatar] : undefined;
   return (
     <article className="glass-post">
-      <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 pb-4">
-        <Link to="/echo/$memberId" params={{ memberId: post.owner_id }} className="size-11 shrink-0 overflow-hidden rounded-full bg-muted">
+      <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 pb-2">
+        <Link to="/echo/$memberId" params={{ memberId: post.owner_id }} className="size-10 shrink-0 overflow-hidden rounded-full bg-muted">
           {avatar ? <img src={avatar} alt={post.author_name} loading="lazy" className="size-full object-cover" />
             : <span className="flex size-full items-center justify-center text-sm font-semibold">{initials(post.author_name)}</span>}
         </Link>
@@ -152,13 +152,13 @@ function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Rec
       {src && post.kind === "photo" && <img src={src} alt={title} loading="lazy" className="floating-media max-h-[32rem] w-full rounded-lg object-cover" />}
       {src && post.kind === "video" && <video src={src} controls preload="none" className="floating-media max-h-[32rem] w-full rounded-lg bg-background" />}
       {src && post.kind === "audio" && <audio src={src} controls preload="none" className="floating-media mx-4 w-[calc(100%-2rem)]" />}
-      <div className="pt-4">
+      <div className={src ? "pt-3" : "pt-1"}>
         <h3 className="text-lg">{title}</h3>
         {body && <p lang={translation?.language} className="mt-2 text-[0.95rem] leading-relaxed whitespace-pre-line text-muted-foreground">{body}</p>}
         <div className="mt-3 text-xs">
           <TranslateButton memoryId={post.id} translation={translation} onChange={setTranslation} />
         </div>
-        <div className="mt-4 flex gap-5 text-sm text-muted-foreground">
+        <div className="mt-3 flex gap-4 text-sm text-muted-foreground">
           <span className="flex items-center gap-1.5"><Heart className="size-4" /> {post.like_count}</span>
           <span className="flex items-center gap-1.5"><MessageCircle className="size-4" /> {post.comment_count}</span>
         </div>

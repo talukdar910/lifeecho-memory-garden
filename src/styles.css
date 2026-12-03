@@ -568,7 +568,8 @@
 @utility glass-post {
   background: var(--floating-post-surface);
   border-radius: 8px;
-  padding: 1rem;
+  padding: 0.75rem;
+  @media (min-width: 640px) { padding: 1rem; }
   box-shadow: var(--shadow-floating-post);
   & p, & a, & span, & h3 { font-family: var(--font-display); }
   & h3 { font-weight: 700; letter-spacing: 0; }
