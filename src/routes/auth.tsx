@@ -61,7 +61,7 @@ function GoogleLogo() {
   );
 }
 
-type Armed = "submit" | "google" | "apple" | null;
+type Armed = "google" | "apple" | null;
 
 /** Deliberate entry: the first press arms an action, a second press within a few seconds confirms it. */
 function useConfirmTap() {
@@ -101,7 +101,6 @@ function AuthPage() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!tap.confirm("submit")) return;
     setBusy(true);
     try {
       if (mode === "signup") {
@@ -283,9 +282,7 @@ function AuthPage() {
             )}
             <Button type="submit" size="lg" className="chapel-button mt-3 h-12 text-lg tracking-[0.12em] uppercase" disabled={busy}>
               {busy ? <Loader2 className="animate-spin" /> : null}
-              {tap.armed === "submit"
-                ? "Press again to confirm"
-                : mode === "signup" ? "Create account" : mode === "signin" ? "Sign in" : "Send reset link"}
+              {mode === "signup" ? "Create account" : mode === "signin" ? "Sign in" : "Send reset link"}
               {!busy && <ArrowRight />}
             </Button>
           </form>
