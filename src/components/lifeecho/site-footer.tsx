@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { LogoMark } from "./logo";
 
 export function SiteFooter() {
@@ -9,7 +10,10 @@ export function SiteFooter() {
           <span className="font-display text-lg text-foreground">LifeEcho</span>
         </div>
         <p className="font-display text-base tracking-wide text-foreground/80 italic">Your Life. Your Emotions. Your Legacy.</p>
-        <p>© {new Date().getFullYear()} LifeEcho</p>
+        <div className="text-center md:text-right">
+          <p>© {new Date().getFullYear()} LifeEcho · Founded by Talukdar Mustofa Aazeen</p>
+          <Link to="/about" className="underline-offset-4 hover:text-foreground hover:underline">About Us</Link>
+        </div>
       </div>
     </footer>
   );

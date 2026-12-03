@@ -20,7 +20,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://lifeecho-memory-garden.lovable.app/" },
     ],
+    links: [{ rel: "canonical", href: "https://lifeecho-memory-garden.lovable.app/" }],
   }),
   component: Index,
 });
@@ -135,6 +137,14 @@ function Index() {
             </div>
           ))}
         </div>
+        <section aria-labelledby="founder-heading" className="mt-24 border-t border-border pt-12 text-center">
+          <p className="eyebrow">Founder and Creator</p>
+          <h2 id="founder-heading" className="mt-4 text-4xl font-semibold md:text-5xl">Talukdar Mustofa Aazeen</h2>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+            The original Founder and Creator of LifeEcho, who envisioned a lasting home where every life leaves an echo.
+          </p>
+          <Link to="/about" className="mt-5 inline-block text-primary underline-offset-4 hover:underline">About Us</Link>
+        </section>
         <div className="glass-panel relative mt-24 overflow-hidden rounded-3xl px-6 py-16 text-center md:px-16">
           <Particles />
           <h2 className="relative text-4xl font-semibold md:text-5xl">Their story isn't over while it's still told.</h2>

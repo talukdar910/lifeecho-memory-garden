@@ -95,7 +95,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "Preserve the stories, photos, videos and voices of loved ones for future generations.",
       },
-      { name: "author", content: "LifeEcho" },
+      { name: "author", content: "Talukdar Mustofa Aazeen" },
+      { name: "creator", content: "Talukdar Mustofa Aazeen" },
+      { property: "og:site_name", content: "LifeEcho" },
       { name: "theme-color", content: "#0b1413" },
       { property: "og:title", content: "LifeEcho — Your Life. Your Emotions. Your Legacy." },
       {
@@ -119,6 +121,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "LifeEcho",
+          url: "https://lifeecho-memory-garden.lovable.app",
+          slogan: "Your Life. Your Emotions. Your Legacy.",
+          founder: { "@type": "Person", name: "Talukdar Mustofa Aazeen", jobTitle: "Founder and Creator" },
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
