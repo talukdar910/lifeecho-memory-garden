@@ -8,7 +8,14 @@ import { profileSlug } from "@/lib/memory-rules";
 import { LIVING_SAMPLE_VIDEOS } from "@/lib/sample-videos";
 
 export const Route = createFileRoute("/_authenticated/videos")({
-  head: () => ({ meta: [{ title: "Living Videos — LifeEcho" }, { name: "description", content: "A vertical feed of video moments from living members." }] }),
+  head: () => ({ meta: [
+    { title: "Living Videos — LifeEcho" },
+    { name: "description", content: "A vertical feed of video moments from living members." },
+    { property: "og:title", content: "Living Videos — LifeEcho" },
+    { property: "og:description", content: "A vertical feed of video moments from living members." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   loader: async ({ context }) => {
     await ensureCompleteProfile(context.queryClient);
     await context.queryClient.ensureInfiniteQueryData(communityFeedQuery());
@@ -42,7 +49,7 @@ function VideosPage() {
               {v.url ? <FeedVideo src={v.url} />
                 : <div className="absolute inset-0 animate-pulse bg-muted" />}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-memorial via-memorial/85 to-transparent z-20 px-5 pt-32 pb-16 [text-shadow:0_1px_3px_var(--color-memorial)]">
-                <p className="space-y-2 text-lg text-memorial-foreground">
+                <p className="space-y-2 font-display text-lg text-memorial-foreground">
                   <span className="flex items-center gap-2"><Clock className="size-4 shrink-0 text-memorial-gold" />{new Date(v.date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} • {new Date(v.date).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}</span>
                   {v.location && <span className="flex items-center gap-2"><MapPin className="size-4 shrink-0 text-memorial-gold" />{v.location}</span>}
                 </p>

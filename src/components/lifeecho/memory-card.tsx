@@ -71,10 +71,10 @@ export function MemoryCard({
       )}
       <div className="p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex flex-wrap items-center gap-1.5 text-xs font-semibold tracking-wider text-primary uppercase">
+          <span className="post-metadata inline-flex flex-wrap items-center gap-1.5 text-primary">
             <Icon className="size-3.5" /> {KIND_LABEL[kind] ?? kind}
             {memory.memory_date && (
-              <span className="font-medium text-muted-foreground normal-case">
+              <span className="text-muted-foreground">
                 · {format(new Date(memory.memory_date), "d MMM yyyy")}
               </span>
             )}
@@ -100,7 +100,7 @@ export function MemoryCard({
         {(memory.emotion || (showPrivacy && privacy) || user) && (
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             {memory.emotion && (
-              <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">
+              <span className="post-metadata rounded-full bg-primary/10 px-2.5 py-1 text-primary">
                 {EMOTION_LABEL[memory.emotion as Emotion] ?? memory.emotion}
               </span>
             )}

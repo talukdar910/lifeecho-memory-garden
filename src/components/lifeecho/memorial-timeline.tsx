@@ -39,7 +39,7 @@ export function MemorialTimeline({ entry }: { entry: ArchiveEntry }) {
               <li key={m.id} className="relative">
                 <span aria-hidden className="absolute top-2 -left-[1.55rem] size-3 rounded-full border border-memorial-gold bg-memorial sm:-left-[2.3rem]" />
                 {year !== previousYear && <h3 className="mb-4 text-3xl text-memorial-gold">{year}</h3>}
-                <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-memorial-muted">
+                <div className="post-metadata mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-memorial-muted">
                   {m.memory_date && <time dateTime={m.memory_date}>{format(new Date(`${m.memory_date}T12:00:00`), "d MMMM yyyy")}</time>}
                   <span>{m.contribution ? "Shared remembrance" : `From ${entry.full_name}'s memories`}</span>
                 </div>

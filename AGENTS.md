@@ -55,6 +55,7 @@ use the editor.
 - Scope landing brightness and engraving treatments through landing-specific CSS utilities so member and memorial screens retain their existing themes.
 - Memorial timelines combine RLS-filtered original life_memories with archive_memories contributions; contributions retain their author's ownership and private/public visibility, never mutate the archived account, use the archive translation source, and never use life-memory report RPCs.
 - App-wide text uses serif `--font-display` via styles.css base layer; why: solemn engraved look requested.
+- Metadata uses the shared `post-metadata` utility, including descendants inside sans-serif post surfaces; why: reading-text overrides must not replace metadata typography.
 - Community RPCs exclude deceased/dated-passing/archived profiles and Archive owners; `weaveTimeline` additionally removes cached Archive-owner posts, while fictional lives stay in a separate authored collection rather than impersonating member accounts; why: Archive isolation and transparent storytelling.
 - `UpdateWatcher` (root) reloads tabs when script hashes change; no service worker.
 - `src/server.ts` sends no-store on HTML (hashed assets cached); why: refresh loads newest build.
