@@ -152,7 +152,8 @@
     background: var(--gradient-canvas);
     background-attachment: fixed;
     color: var(--color-foreground);
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -164,11 +165,25 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1.1;
     color: var(--color-foreground);
+  }
+
+  button,
+  input,
+  textarea,
+  select,
+  label {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  input,
+  textarea {
+    font-size: 1.05rem;
   }
 
   a,
@@ -204,7 +219,7 @@
 }
 
 @utility eyebrow {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.22em;

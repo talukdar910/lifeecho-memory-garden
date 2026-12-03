@@ -54,7 +54,7 @@ use the editor.
 - Memory and editorial Button variants share refined-serif-action typography; why: keep primary memory actions visually consistent without changing navigation typography.
 - Scope landing brightness and engraving treatments through landing-specific CSS utilities so member and memorial screens retain their existing themes.
 - Memorial timelines combine RLS-filtered original life_memories with archive_memories contributions; contributions retain their author's ownership and private/public visibility, never mutate the archived account, use the archive translation source, and never use life-memory report RPCs.
-- Headings app-wide use bold Manrope with tight tracking and bright foreground tokens; memorial scope keeps serif headings; why: modern high-contrast legibility while keeping the Archive dignified.
+- App-wide text uses serif `--font-display` via styles.css base layer; why: solemn engraved look requested.
 - Community RPCs exclude deceased/dated-passing/archived profiles and Archive owners; `weaveTimeline` additionally removes cached Archive-owner posts, while fictional lives stay in a separate authored collection rather than impersonating member accounts; why: Archive isolation and transparent storytelling.
 - `UpdateWatcher` (root) reloads tabs when script hashes change; no service worker.
 - `src/server.ts` sends no-store on HTML (hashed assets cached); why: refresh loads newest build.
