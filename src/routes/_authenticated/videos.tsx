@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { Clock, MapPin } from "lucide-react";
+import { useRef, useState } from "react";
+import { Clock, MapPin, Pause, Play } from "lucide-react";
 import { useMediaUrls, ensureCompleteProfile, archiveListQuery } from "@/lib/archive";
 import { communityFeedQuery } from "@/lib/community";
 import { profileSlug } from "@/lib/memory-rules";
@@ -37,33 +38,48 @@ function VideosPage() {
         const avatar = m?.avatar_path ? avatars?.[m.avatar_path] : undefined;
         return (
           <article key={v.id} className="relative h-full w-full snap-start snap-always p-2">
-            <div className="relative h-full overflow-hidden rounded-2xl border border-memorial-gold/50 bg-memorial shadow-[0_0_24px_-6px_var(--color-memorial-gold)]">
-              {v.url ? <video src={v.url} controls playsInline loop preload="metadata" className="absolute inset-0 size-full object-cover" />
+            <div className="relative h-full overflow-hidden rounded-2xl border border-memorial-gold/50 bg-memorial shadow-[0_0_28px_-4px_var(--color-memorial-gold)]">
+              {v.url ? <FeedVideo src={v.url} />
                 : <div className="absolute inset-0 animate-pulse bg-muted" />}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-memorial via-memorial/75 to-transparent px-5 pt-24 pb-16">
-                {m && (
-                  <Link to="/archive/$number" params={{ number: profileSlug(m.profile_number) }} aria-label={`Open memorial of ${m.full_name}`}
-                    className="pointer-events-auto mb-4 inline-flex max-w-full items-center gap-3 rounded-full border border-memorial-gold/40 bg-memorial/70 py-1 pr-4 pl-1 backdrop-blur-sm">
-                    <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-memorial-gold shadow-[0_0_10px_var(--color-memorial-gold)] grayscale">
-                      {avatar ? <img src={avatar} alt="" className="size-full object-cover" /> : <span className="text-memorial-gold">{m.full_name[0]}</span>}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-xs text-memorial-gold italic">In loving memory</span>
-                      <span className="memorial-plaque-name block truncate text-lg">{m.full_name}</span>
-                    </span>
-                  </Link>
-                )}
-                <p className="truncate text-lg text-memorial-foreground">{v.name}{v.fictional && <span className="post-metadata ml-3 text-post-category">Fictional story</span>}</p>
-                <h2 className="mt-1 text-2xl text-memorial-foreground">{v.title}</h2>
-                <p className="post-metadata mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-memorial-gold">
-                  <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{new Date(v.date).toLocaleString(undefined, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
-                  {v.location && <span className="inline-flex items-center gap-1 rounded-full border border-memorial-gold/40 px-2 py-0.5"><MapPin className="size-3.5" />{v.location}</span>}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-memorial via-memorial/85 to-transparent px-6 pt-32 pb-20">
+                <p className="space-y-2 text-lg text-memorial-foreground">
+                  <span className="flex items-center gap-2"><Clock className="size-4 shrink-0 text-memorial-gold" />{new Date(v.date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} • {new Date(v.date).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}</span>
+                  {v.location && <span className="flex items-center gap-2"><MapPin className="size-4 shrink-0 text-memorial-gold" />{v.location}</span>}
                 </p>
+                <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+                  <div className="min-w-0">
+                    <h2 className="text-3xl leading-tight tracking-wide text-memorial-foreground uppercase">{v.title}</h2>
+                    <p className="mt-1 text-lg text-memorial-foreground/85">
+                      {m ? <>Honoring {m.full_name}{m.date_of_birth && m.date_of_death ? ` (${m.date_of_birth.slice(0, 4)}–${m.date_of_death.slice(0, 4)})` : ""}</> : v.name}
+                      {v.fictional && <span className="post-metadata ml-3 text-post-category">Fictional story</span>}
+                    </p>
+                  </div>
+                  {m && (
+                    <Link to="/archive/$number" params={{ number: profileSlug(m.profile_number) }} aria-label={`Open memorial of ${m.full_name}`}
+                      className="pointer-events-auto flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-[3px] border-memorial-gold shadow-[0_0_18px_var(--color-memorial-gold)]">
+                      {avatar ? <img src={avatar} alt="" className="size-full object-cover" /> : <span className="text-2xl text-memorial-gold">{m.full_name[0]}</span>}
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </article>
         );
       })}
     </div>
+  );
+}
+
+function FeedVideo({ src }: { src: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const toggle = () => { const el = ref.current; if (!el) return; if (el.paused) void el.play(); else el.pause(); };
+  return (
+    <>
+      <video ref={ref} src={src} playsInline loop preload="metadata" onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="absolute inset-0 size-full object-cover" />
+      <button type="button" onClick={toggle} aria-label={playing ? "Pause video" : "Play video"} className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 text-memorial-gold">
+        {playing ? <Pause className="size-6" /> : <Play className="size-6" />}
+      </button>
+    </>
   );
 }
