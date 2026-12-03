@@ -45,7 +45,7 @@ function VideosPage() {
         const avatar = m?.avatar_path ? avatars?.[m.avatar_path] : undefined;
         return (
           <article key={v.id} className="relative h-dvh w-screen snap-start snap-always px-2 pt-[calc(4.25rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-2">
-            <div className="relative h-full overflow-hidden rounded-2xl border border-memorial-gold/50 bg-memorial shadow-[0_0_28px_-4px_var(--color-memorial-gold)]">
+            <div className="floating-media relative h-full overflow-hidden rounded-lg bg-memorial">
               {v.url ? <FeedVideo src={v.url} />
                 : <div className="absolute inset-0 animate-pulse bg-muted" />}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-memorial via-memorial/85 to-transparent z-20 px-5 pt-32 pb-16 [text-shadow:0_1px_3px_var(--color-memorial)]">

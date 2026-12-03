@@ -149,9 +149,9 @@ function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Rec
           </p>
         </div>
       </header>
-      {src && post.kind === "photo" && <img src={src} alt={title} loading="lazy" className="max-h-[32rem] w-full rounded-2xl object-cover" />}
-      {src && post.kind === "video" && <video src={src} controls preload="none" className="max-h-[32rem] w-full bg-background" />}
-      {src && post.kind === "audio" && <audio src={src} controls preload="none" className="mx-4 w-[calc(100%-2rem)]" />}
+      {src && post.kind === "photo" && <img src={src} alt={title} loading="lazy" className="floating-media max-h-[32rem] w-full rounded-lg object-cover" />}
+      {src && post.kind === "video" && <video src={src} controls preload="none" className="floating-media max-h-[32rem] w-full rounded-lg bg-background" />}
+      {src && post.kind === "audio" && <audio src={src} controls preload="none" className="floating-media mx-4 w-[calc(100%-2rem)]" />}
       <div className="pt-4">
         <h3 className="text-lg">{title}</h3>
         {body && <p lang={translation?.language} className="mt-2 text-[0.95rem] leading-relaxed whitespace-pre-line text-muted-foreground">{body}</p>}

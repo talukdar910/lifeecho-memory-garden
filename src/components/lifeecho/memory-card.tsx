@@ -63,7 +63,7 @@ export function MemoryCard({
   const Icon = KIND_ICON[kind] ?? BookOpen;
   const privacy = memory.privacy as Privacy | undefined;
   return (
-    <article className="glass-panel break-inside-avoid overflow-hidden rounded-2xl">
+    <article className="floating-memory break-inside-avoid overflow-hidden">
       {kind === "photo" && url && <img src={url} alt={memory.title} className="w-full object-cover" loading="lazy" />}
       {kind === "video" && url && <video src={url} controls preload="metadata" className="w-full bg-background" />}
       {(kind === "photo" || kind === "video") && !url && memory.media_path && (
