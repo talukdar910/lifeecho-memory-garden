@@ -31,17 +31,17 @@ function VideosPage() {
   ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <div className="timeline-serif h-[calc(100dvh-4rem)] snap-y snap-mandatory overflow-y-auto bg-memorial">
+    <div className="timeline-serif fixed inset-0 z-30 h-dvh w-screen snap-y snap-mandatory overflow-x-hidden overflow-y-auto overscroll-contain scroll-smooth bg-memorial">
       <h1 className="sr-only">Living Videos</h1>
       {items.map((v) => {
         const m = v.memorialNumber ? memorials.get(v.memorialNumber) : undefined;
         const avatar = m?.avatar_path ? avatars?.[m.avatar_path] : undefined;
         return (
-          <article key={v.id} className="relative h-full w-full snap-start snap-always p-2">
+          <article key={v.id} className="relative h-dvh w-screen snap-start snap-always px-2 pt-[calc(4.25rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-2">
             <div className="relative h-full overflow-hidden rounded-2xl border border-memorial-gold/50 bg-memorial shadow-[0_0_28px_-4px_var(--color-memorial-gold)]">
               {v.url ? <FeedVideo src={v.url} />
                 : <div className="absolute inset-0 animate-pulse bg-muted" />}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-memorial via-memorial/85 to-transparent px-6 pt-32 pb-20">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-memorial via-memorial/85 to-transparent z-20 px-5 pt-32 pb-16 [text-shadow:0_1px_3px_var(--color-memorial)]">
                 <p className="space-y-2 text-lg text-memorial-foreground">
                   <span className="flex items-center gap-2"><Clock className="size-4 shrink-0 text-memorial-gold" />{new Date(v.date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} • {new Date(v.date).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}</span>
                   {v.location && <span className="flex items-center gap-2"><MapPin className="size-4 shrink-0 text-memorial-gold" />{v.location}</span>}
@@ -77,7 +77,7 @@ function FeedVideo({ src }: { src: string }) {
   return (
     <>
       <video ref={ref} src={src} playsInline loop preload="metadata" onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="absolute inset-0 size-full object-cover" />
-      <button type="button" onClick={toggle} aria-label={playing ? "Pause video" : "Play video"} className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 text-memorial-gold">
+      <button type="button" onClick={toggle} aria-label={playing ? "Pause video" : "Play video"} className="absolute bottom-4 left-1/2 z-30 -translate-x-1/2 rounded-full p-2 text-memorial-gold">
         {playing ? <Pause className="size-6" /> : <Play className="size-6" />}
       </button>
     </>
