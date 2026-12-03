@@ -1,5 +1,5 @@
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -62,7 +62,31 @@ function GoogleLogo() {
   );
 }
 
+type Armed = "submit" | "google" | "apple" | null;
+
+/** Deliberate entry: the first press arms an action, a second press within a few seconds confirms it. */
+function useConfirmTap() {
+  const [armed, setArmed] = useState<Armed>(null);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(null), 4000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return {
+    armed,
+    confirm(action: Exclude<Armed, null>) {
+      if (armed === action) {
+        setArmed(null);
+        return true;
+      }
+      setArmed(action);
+      return false;
+    },
+  };
+}
+
 function AuthPage() {
+  const tap = useConfirmTap();
   const search = Route.useSearch();
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>(search.mode ?? "signin");
@@ -78,6 +102,7 @@ function AuthPage() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (!tap.confirm("submit")) return;
     setBusy(true);
     try {
       if (mode === "signup") {
@@ -119,7 +144,8 @@ function AuthPage() {
     }
   }
 
-  async function social(provider: "google") {
+  async function social(provider: "google" | "apple") {
+    if (!tap.confirm(provider)) return;
     armIntro();
     const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" });
     if (result.error) {
@@ -162,13 +188,13 @@ function AuthPage() {
             <span aria-hidden className="absolute -inset-4 rounded-full bg-aurora opacity-25 blur-2xl" />
             <LogoMark className="relative size-16" />
           </div>
-          <p className="mt-4 text-[0.68rem] font-semibold tracking-[0.28em] text-muted-foreground uppercase">
+          <p className="mt-4 font-display text-sm tracking-[0.28em] text-muted-foreground uppercase">
             Your Life. Your Emotions. Your Legacy.
           </p>
         </div>
         <div className="glass-panel glow-frame rounded-[2rem] p-7 shadow-glow md:p-9">
-          <h1 className="text-center text-4xl font-semibold">{title}</h1>
-          <p className="mt-2 text-center text-sm text-muted-foreground">
+          <h1 className="text-center font-display text-5xl font-medium tracking-normal">{title}</h1>
+          <p className="mt-2 text-center font-display text-lg italic text-muted-foreground">
             {mode === "signup"
               ? "Begin preserving your life, your emotions and your legacy."
               : mode === "signin"
@@ -264,7 +290,9 @@ function AuthPage() {
             )}
             <Button type="submit" variant="premium" size="lg" className="mt-3 h-12 rounded-full text-base" disabled={busy}>
               {busy ? <Loader2 className="animate-spin" /> : null}
-              {mode === "signup" ? "Create account" : mode === "signin" ? "Sign in" : "Send reset link"}
+              {tap.armed === "submit"
+                ? "Press again to confirm"
+                : mode === "signup" ? "Create account" : mode === "signin" ? "Sign in" : "Send reset link"}
               {!busy && <ArrowRight />}
             </Button>
           </form>
@@ -272,11 +300,21 @@ function AuthPage() {
           {mode !== "forgot" && (
             <div className="mt-6 grid gap-3">
               <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                <span className="h-px flex-1 bg-border" /> or continue with <span className="h-px flex-1 bg-border" />
+                <span className="h-px flex-1 bg-border" /> <span className="font-display text-sm italic">or enter with</span> <span className="h-px flex-1 bg-border" />
               </div>
-                <Button type="button" variant="google" className="h-11 w-full rounded-full" onClick={() => social("google")}>
-                  <GoogleLogo /> Google
-                </Button>
+              <Button type="button" variant="google" className="h-12 w-full rounded-full font-medium" onClick={() => social("google")}>
+                <GoogleLogo /> {tap.armed === "google" ? "Press again to continue" : "Continue with Google"}
+              </Button>
+              <Button
+                type="button"
+                className="h-12 w-full rounded-full bg-[#ffffff] font-medium text-[#000000] hover:bg-[#ffffff]/90"
+                onClick={() => social("apple")}
+              >
+                {tap.armed === "apple" ? "Press again to continue" : "Continue with Apple"}
+              </Button>
+              <p className="text-center font-display text-sm italic text-muted-foreground">
+                For a deliberate entry, each choice asks you to press twice.
+              </p>
             </div>
           )}
 
