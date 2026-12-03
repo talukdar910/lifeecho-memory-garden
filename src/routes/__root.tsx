@@ -97,6 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Talukdar Mustofa Aazeen" },
       { name: "creator", content: "Talukdar Mustofa Aazeen" },
+      { name: "google-site-verification", content: "NZqMqn1fjTR7pWZ6kO_MaJrI6pBOgyHRagRqEqGbufU" },
       { property: "og:site_name", content: "LifeEcho" },
       { name: "theme-color", content: "#0b1413" },
       { property: "og:title", content: "LifeEcho — Your Life. Your Emotions. Your Legacy." },
