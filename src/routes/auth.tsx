@@ -10,8 +10,7 @@ import { COUNTRIES } from "@/lib/locales";
 import { MIN_PASSWORD_LENGTH, validateSignup } from "@/lib/memory-rules";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { LogoMark } from "@/components/lifeecho/logo";
-import { Particles } from "@/components/lifeecho/particles";
+import chapelAsset from "@/assets/candlelit_chapel.webp.asset.json";
 import { armIntro, playIntro } from "@/lib/intro";
 import { signInDestination } from "@/lib/sign-in-destination";
 
@@ -175,30 +174,31 @@ function AuthPage() {
     );
   }
 
-  const title = mode === "signup" ? "Create your account" : mode === "signin" ? "Welcome back" : "Reset your password";
+  const title = mode === "signup" ? "Create a Memorial" : mode === "signin" ? "Access the Legacy" : "Reset your password";
 
   return (
     <div className="relative isolate overflow-hidden">
-      <span aria-hidden className="orb -top-32 -left-24 -z-10 size-[28rem] opacity-60" />
-      <span aria-hidden className="orb -right-32 bottom-0 -z-10 size-[32rem] opacity-40 [animation-delay:-6s]" />
-      <Particles />
-      <div className="relative mx-auto flex min-h-[86vh] max-w-md flex-col justify-center px-5 py-14">
-        <div className="mb-7 flex flex-col items-center text-center">
-          <div className="relative">
-            <span aria-hidden className="absolute -inset-4 rounded-full bg-aurora opacity-25 blur-2xl" />
-            <LogoMark className="relative size-16" />
-          </div>
-          <p className="mt-4 font-display text-sm tracking-[0.28em] text-muted-foreground uppercase">
-            Your Life. Your Emotions. Your Legacy.
+      <img
+        src={chapelAsset.url}
+        alt=""
+        aria-hidden
+        className="absolute inset-0 -z-20 size-full object-cover object-[70%_center]"
+      />
+      <span aria-hidden className="chapel-veil absolute inset-0 -z-10" />
+      <div className="relative mx-auto flex min-h-[90vh] max-w-md flex-col justify-center px-5 py-14">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <p className="chapel-engrave text-6xl font-semibold md:text-7xl">LifeEcho</p>
+          <p className="mt-3 text-xl text-memorial-foreground md:text-2xl">
+            Honoring and preserving memories through time.
           </p>
         </div>
-        <div className="glass-panel glow-frame rounded-[2rem] p-7 shadow-glow md:p-9">
-          <h1 className="text-center font-display text-5xl font-medium tracking-normal">{title}</h1>
-          <p className="mt-2 text-center font-display text-lg italic text-muted-foreground">
+        <div className="chapel-panel p-7 md:p-9">
+          <h1 className="chapel-engrave text-center text-4xl font-semibold">{title}</h1>
+          <p className="mt-2 text-center text-lg italic text-memorial-muted">
             {mode === "signup"
               ? "Begin preserving your life, your emotions and your legacy."
               : mode === "signin"
-                ? "Sign in to continue your story."
+                ? "Your Life. Your Emotions. Your Legacy."
                 : "We'll email you a secure link."}
           </p>
 
@@ -206,7 +206,7 @@ function AuthPage() {
             {mode === "signup" && (
               <div className="grid gap-2">
                 <Label htmlFor="name">Full name</Label>
-                <Input id="name" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className="h-12 rounded-xl bg-background/40" />
+                <Input id="name" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className="h-12 rounded-md border-memorial-line bg-memorial/70" />
               </div>
             )}
             <div className="grid gap-2">
@@ -220,7 +220,7 @@ function AuthPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
-                  className="h-12 rounded-xl bg-background/40 pl-11 transition-shadow focus-visible:shadow-glow"
+                  className="h-12 rounded-md border-memorial-line bg-memorial/70 pl-11 transition-shadow focus-visible:shadow-glow"
                 />
               </div>
             </div>
@@ -232,7 +232,7 @@ function AuthPage() {
                     <button
                       type="button"
                       onClick={() => setMode("forgot")}
-                      className="text-xs font-medium text-primary transition-colors hover:text-primary-glow"
+                      className="text-sm text-memorial-gold transition-colors hover:text-memorial-foreground"
                     >
                       Forgot password?
                     </button>
@@ -248,7 +248,7 @@ function AuthPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     autoComplete={mode === "signup" ? "new-password" : "current-password"}
-                    className="h-12 rounded-xl bg-background/40 pr-12 pl-11 transition-shadow focus-visible:shadow-glow"
+                    className="h-12 rounded-md border-memorial-line bg-memorial/70 pr-12 pl-11 transition-shadow focus-visible:shadow-glow"
                   />
                   <button
                     type="button"
@@ -266,12 +266,12 @@ function AuthPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-2">
                   <Label htmlFor="dob">Date of birth</Label>
-                  <Input id="dob" type="date" required value={dob} onChange={(e) => setDob(e.target.value)} autoComplete="bday" className="h-12 rounded-xl bg-background/40" />
+                  <Input id="dob" type="date" required value={dob} onChange={(e) => setDob(e.target.value)} autoComplete="bday" className="h-12 rounded-md border-memorial-line bg-memorial/70" />
                 </div>
                 <div className="grid gap-2">
                   <Label>Country</Label>
                   <Select value={country} onValueChange={setCountry}>
-                    <SelectTrigger className="h-12 rounded-xl bg-background/40" aria-label="Country">
+                    <SelectTrigger className="h-12 rounded-md border-memorial-line bg-memorial/70" aria-label="Country">
                       <SelectValue placeholder="Choose country" />
                     </SelectTrigger>
                     <SelectContent className="max-h-72">
@@ -288,7 +288,7 @@ function AuthPage() {
             {mode === "signup" && (
               <p className="text-xs text-muted-foreground">You'll add a profile picture right after your first sign-in.</p>
             )}
-            <Button type="submit" variant="premium" size="lg" className="mt-3 h-12 rounded-full text-base" disabled={busy}>
+            <Button type="submit" size="lg" className="chapel-button mt-3 h-12 text-lg tracking-[0.12em] uppercase" disabled={busy}>
               {busy ? <Loader2 className="animate-spin" /> : null}
               {tap.armed === "submit"
                 ? "Press again to confirm"
@@ -322,7 +322,7 @@ function AuthPage() {
             {mode === "signup" ? (
               <>Already a member? <button className="font-medium text-primary hover:underline" onClick={() => setMode("signin")}>Sign in</button></>
             ) : mode === "signin" ? (
-              <>New to LifeEcho? <button className="font-medium text-primary hover:underline" onClick={() => setMode("signup")}>Create an account</button></>
+              <>New to LifeEcho? <button className="font-medium text-memorial-foreground hover:underline" onClick={() => setMode("signup")}>Create a Memorial</button></>
             ) : (
               <button className="font-medium text-primary hover:underline" onClick={() => setMode("signin")}>Back to sign in</button>
             )}
