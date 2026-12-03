@@ -18,6 +18,7 @@ import { Route as AuthenticatedCommunityRouteImport } from './routes/_authentica
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedVerifyRouteImport } from './routes/_authenticated/verify'
+import { Route as AuthenticatedVideosRouteImport } from './routes/_authenticated/videos'
 import { Route as EchoMemberIdRouteImport } from './routes/echo.$memberId'
 import { Route as AuthenticatedArchiveIndexRouteImport } from './routes/_authenticated/archive.index'
 import { Route as AuthenticatedArchiveNumberRouteImport } from './routes/_authenticated/archive.$number'
@@ -66,6 +67,11 @@ const AuthenticatedVerifyRoute = AuthenticatedVerifyRouteImport.update({
   path: '/verify',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVideosRoute = AuthenticatedVideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const EchoMemberIdRoute = EchoMemberIdRouteImport.update({
   id: '/echo/$memberId',
   path: '/echo/$memberId',
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/verify': typeof AuthenticatedVerifyRoute
+  '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
   '/archive/': typeof AuthenticatedArchiveIndexRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/verify': typeof AuthenticatedVerifyRoute
+  '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
   '/archive': typeof AuthenticatedArchiveIndexRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/verify': typeof AuthenticatedVerifyRoute
+  '/_authenticated/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/_authenticated/archive/$number': typeof AuthenticatedArchiveNumberRoute
   '/_authenticated/archive/': typeof AuthenticatedArchiveIndexRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/profile'
     | '/verify'
+    | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
     | '/archive/'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/profile'
     | '/verify'
+    | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
     | '/archive'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/profile'
     | '/_authenticated/verify'
+    | '/_authenticated/videos'
     | '/echo/$memberId'
     | '/_authenticated/archive/$number'
     | '/_authenticated/archive/'
@@ -241,6 +253,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVerifyRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/videos': {
+      id: '/_authenticated/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof AuthenticatedVideosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/echo/$memberId': {
       id: '/echo/$memberId'
       path: '/echo/$memberId'
@@ -271,6 +290,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedVerifyRoute: typeof AuthenticatedVerifyRoute
+  AuthenticatedVideosRoute: typeof AuthenticatedVideosRoute
   AuthenticatedArchiveNumberRoute: typeof AuthenticatedArchiveNumberRoute
   AuthenticatedArchiveIndexRoute: typeof AuthenticatedArchiveIndexRoute
 }
@@ -281,6 +301,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedVerifyRoute: AuthenticatedVerifyRoute,
+  AuthenticatedVideosRoute: AuthenticatedVideosRoute,
   AuthenticatedArchiveNumberRoute: AuthenticatedArchiveNumberRoute,
   AuthenticatedArchiveIndexRoute: AuthenticatedArchiveIndexRoute,
 }

@@ -11,6 +11,7 @@ import { archiveMemoriesQuery, legacyMemoriesQuery, removeMedia, useMediaUrls, t
 import { canManageContribution, sortMemoryTimeline } from "@/lib/memory-rules";
 import { AddMemoryDialog } from "./add-memory-dialog";
 import { MemoryCard } from "./memory-card";
+import { MEMORIAL_SAMPLE_VIDEOS } from "@/lib/sample-videos";
 
 export function MemorialTimeline({ entry }: { entry: ArchiveEntry }) {
   const { user } = useAuth();
@@ -86,6 +87,18 @@ export function MemorialTimeline({ entry }: { entry: ArchiveEntry }) {
             );
           })}
         </ol>
+      )}
+      {entry.is_demo && (
+        <div className="mt-12" aria-label="Video memories">
+          <h3 className="text-3xl text-memorial-gold">Video memories</h3>
+          <div className="mt-5 space-y-8">
+            {MEMORIAL_SAMPLE_VIDEOS.map((v) => (
+              <MemoryCard key={v.id} translatable={false}
+                memory={{ id: v.id, kind: "video", title: v.title, body: `${v.location} · ${v.body}`, media_path: v.id, memory_date: v.date, created_at: v.date }}
+                url={v.url} />
+            ))}
+          </div>
+        </div>
       )}
       <Dialog open={deleting !== null} onOpenChange={(open) => { if (!open && !busy) setDeleting(null); }}>
         <DialogContent>
