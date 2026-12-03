@@ -532,3 +532,19 @@
     background: linear-gradient(180deg, oklch(0.34 0.01 80), oklch(0.2 0.006 80));
   }
 }
+
+/* Archive profile previews: dark marble plaque with softly glowing edges. */
+@utility memorial-plaque {
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklab, var(--memorial-gold) 45%, transparent);
+  background: oklch(0.12 0.004 80);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 40%), 0 0 18px color-mix(in oklab, var(--memorial-gold) 28%, transparent), 0 18px 40px -16px oklch(0 0 0 / 80%);
+  transition: box-shadow 300ms ease, border-color 300ms ease;
+  &:hover { border-color: color-mix(in oklab, var(--memorial-gold) 75%, transparent); box-shadow: 0 0 0 1px oklch(0 0 0 / 40%), 0 0 30px color-mix(in oklab, var(--memorial-gold) 45%, transparent), 0 18px 40px -16px oklch(0 0 0 / 80%); }
+}
+@utility memorial-plaque-name {
+  font-family: var(--font-display);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--memorial-foreground);
+}

@@ -1,3 +1,4 @@
+import { FlameInfinity } from "@/components/lifeecho/flame-infinity";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, Search, Sprout } from "lucide-react";
@@ -65,25 +66,28 @@ function ArchivePage() {
                 key={e.id}
                 to="/archive/$number"
                 params={{ number: profileSlug(e.profile_number) }}
-                className="memorial-directory-stone group relative isolate flex min-w-0 flex-col items-center overflow-hidden px-4 pt-8 pb-6 text-center transition-colors hover:border-memorial-gold/60"
+                className="memorial-plaque group relative isolate flex min-w-0 flex-col items-center overflow-hidden px-5 pt-6 pb-6 text-center"
               >
-                <img src={marble.url} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-60" />
-                <Sprout aria-hidden className="mb-4 size-4 text-memorial-gold" strokeWidth={1} />
-                <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-memorial-gold/50 bg-memorial text-xl text-memorial-gold grayscale">
+                <img src={marble.url} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-45 brightness-50 grayscale" />
+                <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-memorial/30 via-transparent to-memorial/70" />
+                <FlameInfinity className="h-9 w-14 drop-shadow-[0_0_8px_var(--memorial-gold)]" />
+                <p className="mt-2 text-lg text-memorial-gold italic">In Loving Memory</p>
+                <div className="mt-4 flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-memorial-gold/70 bg-memorial text-2xl text-memorial-gold shadow-[0_0_14px_color-mix(in_oklab,var(--memorial-gold)_35%,transparent)] grayscale">
                   {e.avatar_path && urls?.[e.avatar_path] ? (
                     <img src={urls[e.avatar_path]} alt={e.full_name} className="size-full object-cover" />
                   ) : (
                     initials(e.full_name)
                   )}
                 </div>
-                <div className="mt-4 flex min-w-0 flex-1 flex-col items-center">
-                  <h2 className="memorial-inscription text-2xl leading-tight font-medium break-words">{e.full_name}</h2>
-                  <p className="mt-2 text-sm text-memorial-muted italic">
-                    {[lifespan(e.date_of_birth, e.date_of_death), countryName(e.country)].filter(Boolean).join(" · ")}
-                  </p>
+                <div className="mt-5 flex min-w-0 flex-1 flex-col items-center">
+                  <h2 className="memorial-plaque-name text-2xl leading-tight font-medium break-words">{e.full_name}</h2>
+                  {lifespan(e.date_of_birth, e.date_of_death) && (
+                    <p className="mt-1 text-base text-memorial-foreground/90">{lifespan(e.date_of_birth, e.date_of_death)}</p>
+                  )}
+                  {e.country && <p className="mt-1 text-sm text-memorial-muted italic">{countryName(e.country)}</p>}
                   <div className="memorial-rule my-4 w-16" />
-                  <p className="mt-auto text-xs text-memorial-gold">{formatProfileNumber(e.profile_number)}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm text-memorial-muted group-hover:text-memorial-gold">Visit memorial <ArrowUpRight className="size-3" /></span>
+                  <p className="mt-auto text-xs tracking-[0.2em] text-memorial-gold">{formatProfileNumber(e.profile_number)}</p>
+                  <span className="mt-2 inline-flex items-center gap-1 text-sm text-memorial-muted group-hover:text-memorial-gold">Visit memorial <ArrowUpRight className="size-3" /></span>
                 </div>
               </Link>
             ))}
