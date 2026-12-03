@@ -11,7 +11,8 @@
 
 @theme inline {
   --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-display);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -145,6 +146,7 @@
   }
 
   html {
+    font-family: var(--font-display);
     scroll-behavior: smooth;
   }
 
@@ -550,7 +552,7 @@
   color: var(--memorial-foreground);
 }
 
-/* Sleek mobile redesign: matte gold accent, glass post cards, sans reading text */
+/* Sleek mobile redesign: matte gold accent and classic serif post text */
 :root {
   --matte-gold: oklch(0.74 0.06 85);
   --glass-post: linear-gradient(160deg, oklch(1 0 0 / 6%), oklch(1 0 0 / 2%));
@@ -559,7 +561,7 @@
   --color-matte-gold: var(--matte-gold);
 }
 @utility glass-post {
-  & p, & a, & span, & h3 { font-family: var(--font-sans); }
+  & p, & a, & span, & h3 { font-family: var(--font-display); }
   & h3 { font-weight: 700; letter-spacing: 0; }
   & .post-metadata, & .post-metadata * { font-family: var(--font-display); letter-spacing: 0; }
 }
