@@ -4,9 +4,9 @@ import { useAuth } from "@/lib/auth-context";
 
 const tabs = [
   { to: "/community", label: "Community", icon: Users },
-  { to: "/archive", label: "Memory Archive", icon: Landmark },
-  { to: "/videos", label: "Living Videos", icon: Clapperboard },
-  { to: "/dashboard", label: "My memories", icon: BookOpen },
+  { to: "/archive", label: "Archive", icon: Landmark },
+  { to: "/videos", label: "Videos", icon: Clapperboard },
+  { to: "/dashboard", label: "Memories", icon: BookOpen },
   { to: "/profile", label: "Profile", icon: User },
 ] as const;
 
@@ -17,18 +17,20 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-background/85 backdrop-blur-xl md:hidden"
+      className="tab-bar fixed inset-x-0 bottom-0 z-40 select-none md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <div className="grid grid-cols-5">
+      <div className="grid h-[4.5rem] grid-cols-5 px-1">
         {tabs.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
             to={to}
-            className={`flex flex-col items-center gap-1 py-2.5 px-0.5 text-center text-[0.62rem] leading-tight font-medium ${to === "/archive" ? "text-memorial-gold" : "text-muted-foreground"}`}
-            activeProps={{ className: "text-primary" }}
+            className={`group flex flex-col items-center justify-center gap-1 px-0.5 text-center text-[0.72rem] leading-tight font-semibold transition-transform active:scale-90 ${to === "/archive" ? "text-memorial-gold" : "text-muted-foreground"}`}
+            activeProps={{ className: "text-primary", "aria-current": "page" }}
           >
-            <Icon className="size-5" />
+            <span className="flex h-8 w-14 items-center justify-center rounded-full transition-colors group-aria-[current=page]:tab-pill">
+              <Icon className="size-6" />
+            </span>
             {label}
           </Link>
         ))}
