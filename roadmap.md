@@ -30,3 +30,5 @@
 - [x] Add clearly fictional living profiles with English, French and Japanese stories
 - [x] Restore Community translation and check all memory displays
 - [x] Verify Bengali translation, original-text toggle, and translation caching
+
+- [x] Restore working Community likes and comments and verify persistence and error handling

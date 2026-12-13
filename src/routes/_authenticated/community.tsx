@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseInfiniteQuery } from "@tanstack/react-query";
-import { Heart, MessageCircle, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AddMemoryDialog } from "@/components/lifeecho/add-memory-dialog";
 import { ArchiveSpotlight } from "@/components/lifeecho/archive-spotlight";
@@ -10,6 +10,7 @@ import { communityFeedQuery, communityPosts, livingMembersQuery, weaveTimeline, 
 import { FICTIONAL_LIVES } from "@/lib/fictional-lives";
 import { FictionalLifeCard } from "@/components/lifeecho/fictional-life-card";
 import { TranslateButton, type Translation } from "@/components/lifeecho/memory-tools";
+import { PostInteractions } from "@/components/lifeecho/post-interactions";
 
 export const Route = createFileRoute("/_authenticated/community")({
   head: () => ({
@@ -88,7 +89,7 @@ function CommunityPage() {
             return (
             <div key={life.id} className="space-y-5 sm:space-y-7">
               <FictionalLifeCard life={life} />
-              {post && <PostCard post={post} urls={urls} />}
+              {post && <PostCard key={post.id} post={post} urls={urls} />}
             </div>
             );
           })}
@@ -158,10 +159,7 @@ function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Rec
         <div className="mt-3 text-xs">
           <TranslateButton memoryId={post.id} translation={translation} onChange={setTranslation} />
         </div>
-        <div className="mt-3 flex gap-4 text-sm text-muted-foreground">
-          <span className="flex items-center gap-1.5"><Heart className="size-4" /> {post.like_count}</span>
-          <span className="flex items-center gap-1.5"><MessageCircle className="size-4" /> {post.comment_count}</span>
-        </div>
+        <PostInteractions post={post} />
       </div>
     </article>
   );

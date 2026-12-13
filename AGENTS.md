@@ -60,3 +60,5 @@ use the editor.
 - Community RPCs exclude deceased/dated-passing/archived profiles and Archive owners; `weaveTimeline` additionally removes cached Archive-owner posts, while fictional lives stay in a separate authored collection rather than impersonating member accounts; why: Archive isolation and transparent storytelling.
 - `UpdateWatcher` (root) reloads tabs when script hashes change; no service worker.
 - `src/server.ts` sends no-store on HTML (hashed assets cached); why: refresh loads newest build.
+
+- Community post actions live in `PostInteractions`, write through the signed-in browser client under RLS, and invalidate the feed and affected comment list after success; why: keep counters and saved interactions in sync without fake local reactions.
