@@ -21,9 +21,9 @@ export const Route = createFileRoute("/_authenticated/profile")({
   }),
   head: () => ({
     meta: [
-      { title: "Your profile — LifeEcho" },
-      { name: "description", content: "Your LifeEcho profile: name, date of birth, country and portrait." },
-      { property: "og:title", content: "Your profile — LifeEcho" },
+      { title: "Your profile — Atternis Life" },
+      { name: "description", content: "Your Atternis Life profile: name, date of birth, country and portrait." },
+      { property: "og:title", content: "Your profile — Atternis Life" },
       { property: "og:description", content: "Your Life. Your Emotions. Your Legacy." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -82,7 +82,7 @@ function ProfilePage() {
         .eq("id", me.userId);
       if (error) throw error;
       setAvatar(null);
-      toast.success(setup ? "Welcome to LifeEcho." : "Profile saved.");
+      toast.success(setup ? "Welcome to Atternis Life." : "Profile saved.");
       await qc.invalidateQueries({ queryKey: ["profile"] });
       if (setup) navigate({ to: "/community" });
     } catch (err) {
@@ -98,7 +98,7 @@ function ProfilePage() {
         <div className="mb-8 rounded-2xl border border-primary/30 bg-primary/5 p-5 text-sm">
           <p className="font-semibold">One last step to finish registering</p>
           <p className="mt-1 text-muted-foreground">
-            Add a profile picture and check your details. Every LifeEcho member needs a full name, date of birth,
+            Add a profile picture and check your details. Every Atternis Life member needs a full name, date of birth,
             country and photo.
           </p>
         </div>

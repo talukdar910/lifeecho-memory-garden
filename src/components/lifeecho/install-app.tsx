@@ -66,15 +66,15 @@ export function InstallApp({ state, showGuide = false }: { state: ReturnType<typ
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <Smartphone className="mb-3 size-7 text-primary" />
-            <DialogTitle className="text-3xl">LifeEcho on your phone</DialogTitle>
-            <DialogDescription>Add LifeEcho to your home screen to open it from its own app icon.</DialogDescription>
+            <DialogTitle className="text-3xl">Atternis Life on your phone</DialogTitle>
+            <DialogDescription>Add Atternis Life to your home screen to open it from its own app icon.</DialogDescription>
           </DialogHeader>
           {embedded ? (
-            <p className="text-sm leading-relaxed text-muted-foreground">Open the published LifeEcho site in Safari or Chrome first, then choose Add to Home Screen from the browser menu.</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">Open the published Atternis Life site in Safari or Chrome first, then choose Add to Home Screen from the browser menu.</p>
           ) : ios ? (
             <p className="text-sm leading-relaxed text-muted-foreground">In Safari, tap <Share className="inline size-4 text-primary" aria-label="Share" /> Share, then Add to Home Screen and Add.</p>
           ) : (
-            <p className="text-sm leading-relaxed text-muted-foreground">Open your browser menu and choose Install app or Add to Home screen. If neither appears, open LifeEcho in Chrome on your phone.</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">Open your browser menu and choose Install app or Add to Home screen. If neither appears, open Atternis Life in Chrome on your phone.</p>
           )}
           <p className="text-xs text-muted-foreground">An internet connection is needed to view and save memories.</p>
           <Button onClick={() => setOpen(false)}>Done</Button>

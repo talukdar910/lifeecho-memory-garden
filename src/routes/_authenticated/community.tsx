@@ -15,9 +15,9 @@ import { PostInteractions } from "@/components/lifeecho/post-interactions";
 export const Route = createFileRoute("/_authenticated/community")({
   head: () => ({
     meta: [
-      { title: "Community — LifeEcho" },
+      { title: "Community — Atternis Life" },
       { name: "description", content: "Discover living members' public moments and clearly identified fictional stories in English, French and Japanese." },
-      { property: "og:title", content: "Community — LifeEcho" },
+      { property: "og:title", content: "Community — Atternis Life" },
       { property: "og:description", content: "Living members' public memories and a multilingual fictional story collection." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

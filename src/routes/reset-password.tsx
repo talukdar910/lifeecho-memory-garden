@@ -10,10 +10,10 @@ export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Set a new password — LifeEcho" },
-      { name: "description", content: "Choose a new password for your LifeEcho account." },
-      { property: "og:title", content: "Set a new password — LifeEcho" },
-      { property: "og:description", content: "Choose a new password for your LifeEcho account." },
+      { title: "Set a new password — Atternis Life" },
+      { name: "description", content: "Choose a new password for your Atternis Life account." },
+      { property: "og:title", content: "Set a new password — Atternis Life" },
+      { property: "og:description", content: "Choose a new password for your Atternis Life account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

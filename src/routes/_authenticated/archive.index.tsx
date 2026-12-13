@@ -12,10 +12,10 @@ import { formatProfileNumber, lifespan, profileSlug } from "@/lib/memory-rules";
 export const Route = createFileRoute("/_authenticated/archive/")({
   head: () => ({
     meta: [
-      { title: "LifeEcho Memory Archive" },
-      { name: "description", content: "Numbered profiles of members whose lives and legacies are preserved on LifeEcho." },
-      { property: "og:title", content: "LifeEcho Memory Archive" },
-      { property: "og:description", content: "Every life leaves an echo. Visit the preserved legacies of LifeEcho members." },
+      { title: "Atternis Life Memory Archive" },
+      { name: "description", content: "Numbered profiles of members whose lives and legacies are preserved on Atternis Life." },
+      { property: "og:title", content: "Atternis Life Memory Archive" },
+      { property: "og:description", content: "Every life leaves an echo. Visit the preserved legacies of Atternis Life members." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -44,7 +44,7 @@ function ArchivePage() {
         <div className="mx-auto max-w-6xl px-5 py-12 text-center md:py-16">
         <Sprout aria-hidden className="mx-auto mb-5 size-8 text-memorial-gold" strokeWidth={1} />
         <p className="text-sm text-memorial-gold italic">In loving memory</p>
-        <h1 className="mx-auto mt-4 max-w-3xl text-5xl leading-tight font-medium md:text-6xl">LifeEcho Memory Archive</h1>
+        <h1 className="mx-auto mt-4 max-w-3xl text-5xl leading-tight font-medium md:text-6xl">Atternis Life Memory Archive</h1>
         <div className="memorial-rule mx-auto mt-6 w-40" />
         <p className="mx-auto mt-6 max-w-xl text-lg text-memorial-muted italic">
           Every name, a life. Every memory, a lasting echo.

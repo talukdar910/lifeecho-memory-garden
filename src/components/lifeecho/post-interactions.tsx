@@ -79,7 +79,7 @@ export function PostInteractions({ post }: { post: FeedPost }) {
           {comments.isError && <div role="alert"><p>Could not load comments.</p><Button variant="outline" onClick={() => void comments.refetch()}>Retry comments</Button></div>}
           {comments.isSuccess && (comments.data.length ? <ul className="space-y-4">
             {comments.data.map((comment) => <li key={comment.id} className="min-w-0">
-              <p className="font-semibold">{comment.author_name || "LifeEcho member"}</p>
+              <p className="font-semibold">{comment.author_name || "Atternis Life member"}</p>
               <p className="post-metadata text-muted-foreground">{new Date(comment.created_at).toLocaleString()}</p>
               <p className="mt-1 whitespace-pre-wrap break-words leading-relaxed">{comment.body}</p>
             </li>)}

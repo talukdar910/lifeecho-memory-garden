@@ -106,7 +106,7 @@ export function LegacyContacts({ ownEmail, locked }: { ownEmail: string; locked?
         </form>
       )}
       <p className="mt-4 text-xs text-muted-foreground">
-        They'll need a LifeEcho account with this email to see your Legacy memories in the Memory Archive.
+        They'll need a Atternis Life account with this email to see your Legacy memories in the Memory Archive.
       </p>
     </section>
   );

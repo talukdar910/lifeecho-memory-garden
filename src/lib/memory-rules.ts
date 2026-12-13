@@ -1,4 +1,4 @@
-// LifeEcho business rules. Pure functions so they can be unit-tested.
+// Atternis Life business rules. Pure functions so they can be unit-tested.
 
 export const MEMORY_KINDS = ["story", "experience", "thought", "photo", "video", "audio"] as const;
 export type MemoryKind = (typeof MEMORY_KINDS)[number];

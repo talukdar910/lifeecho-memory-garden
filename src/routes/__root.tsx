@@ -89,8 +89,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "LifeEcho" },
-      { title: "LifeEcho — Your Life. Your Emotions. Your Legacy." },
+      { name: "apple-mobile-web-app-title", content: "Atternis Life" },
+      { title: "Atternis Life — Your Life. Your Emotions. Your Legacy." },
       {
         name: "description",
         content: "Preserve the stories, photos, videos and voices of loved ones for future generations.",
@@ -98,9 +98,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Talukdar Mustofa Aazeen" },
       { name: "creator", content: "Talukdar Mustofa Aazeen" },
       { name: "google-site-verification", content: "NZqMqn1fjTR7pWZ6kO_MaJrI6pBOgyHRagRqEqGbufU" },
-      { property: "og:site_name", content: "LifeEcho" },
+      { property: "og:site_name", content: "Atternis Life" },
       { name: "theme-color", content: "#0b1413" },
-      { property: "og:title", content: "LifeEcho — Your Life. Your Emotions. Your Legacy." },
+      { property: "og:title", content: "Atternis Life — Your Life. Your Emotions. Your Legacy." },
       {
         property: "og:description",
         content: "Preserve the stories, photos, videos and voices of loved ones for future generations.",
@@ -129,7 +129,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "LifeEcho",
+          name: "Atternis Life",
           url: "https://lifeecho-memory-garden.lovable.app",
           slogan: "Your Life. Your Emotions. Your Legacy.",
           founder: { "@type": "Person", name: "Talukdar Mustofa Aazeen", jobTitle: "Founder and Creator" },

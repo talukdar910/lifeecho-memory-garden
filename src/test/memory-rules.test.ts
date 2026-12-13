@@ -16,7 +16,7 @@ import {
   PRIVACY_OPTIONS,
 } from "@/lib/memory-rules";
 
-describe("LifeEcho rules", () => {
+describe("Atternis Life rules", () => {
   it("keeps new memories private until the owner shares them in their legacy", () => {
     expect(DEFAULT_PRIVACY).toBe("private");
   });

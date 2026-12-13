@@ -33,10 +33,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
   }),
   head: () => ({
     meta: [
-      { title: "Admin panel · LifeEcho" },
-      { name: "description", content: "Manage LifeEcho members, verifications, the Memory Archive, reported content and the security log." },
-      { property: "og:title", content: "Admin panel · LifeEcho" },
-      { property: "og:description", content: "LifeEcho administration." },
+      { title: "Admin panel · Atternis Life" },
+      { name: "description", content: "Manage Atternis Life members, verifications, the Memory Archive, reported content and the security log." },
+      { property: "og:title", content: "Admin panel · Atternis Life" },
+      { property: "og:description", content: "Atternis Life administration." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -52,7 +52,7 @@ function AdminPage() {
     return (
       <div className="mx-auto max-w-xl px-5 py-24 text-center">
         <h1 className="text-4xl font-semibold">Administrators only</h1>
-        <p className="mt-3 text-muted-foreground">This area is reserved for the LifeEcho team.</p>
+        <p className="mt-3 text-muted-foreground">This area is reserved for the Atternis Life team.</p>
         <Button asChild variant="glass" className="mt-6">
           <Link to="/dashboard">Back to my memories</Link>
         </Button>
@@ -69,7 +69,7 @@ function AdminPanel() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
       <p className="eyebrow">Admin panel</p>
-      <h1 className="mt-3 text-4xl font-semibold md:text-5xl">LifeEcho control room</h1>
+      <h1 className="mt-3 text-4xl font-semibold md:text-5xl">Atternis Life control room</h1>
       <p className="mt-3 max-w-xl text-muted-foreground">Members, verifications, the Memory Archive and safety — in one place.</p>
       <Tabs value={tab} onValueChange={open} className="mt-8">
         <div className="-mx-5 overflow-x-auto px-5 pb-1">
@@ -190,7 +190,7 @@ function PendingReport({ report: r }: { report: Tables<"death_reports"> }) {
       {r.notes && <p className="mt-3 rounded-xl bg-secondary px-4 py-3 text-sm">{r.notes}</p>}
       {!r.subject_id && (
         <p className="mt-3 flex items-center gap-2 text-sm text-destructive">
-          <AlertTriangle className="size-4" /> No LifeEcho account uses this email, so it can't be approved.
+          <AlertTriangle className="size-4" /> No Atternis Life account uses this email, so it can't be approved.
         </p>
       )}
       <Textarea

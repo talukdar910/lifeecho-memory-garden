@@ -27,10 +27,10 @@ export const Route = createFileRoute("/_authenticated/archive/$number")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData?.name ?? "Memorial"} — LifeEcho Memory Archive` },
-      { name: "description", content: `Remember ${loaderData?.name ?? "a life"} through stories, photos and videos in the LifeEcho Memory Archive.` },
-      { property: "og:title", content: `${loaderData?.name ?? "Memorial"} — LifeEcho Memory Archive` },
-      { property: "og:description", content: `Remember ${loaderData?.name ?? "a life"} through stories, photos and videos in the LifeEcho Memory Archive.` },
+      { title: `${loaderData?.name ?? "Memorial"} — Atternis Life Memory Archive` },
+      { name: "description", content: `Remember ${loaderData?.name ?? "a life"} through stories, photos and videos in the Atternis Life Memory Archive.` },
+      { property: "og:title", content: `${loaderData?.name ?? "Memorial"} — Atternis Life Memory Archive` },
+      { property: "og:description", content: `Remember ${loaderData?.name ?? "a life"} through stories, photos and videos in the Atternis Life Memory Archive.` },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },
     ],

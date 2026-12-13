@@ -1,6 +1,6 @@
 {
-  "name": "LifeEcho",
-  "short_name": "LifeEcho",
+  "name": "Atternis Life",
+  "short_name": "Atternis Life",
   "description": "Your Life. Your Emotions. Your Legacy.",
   "start_url": "/dashboard",
   "scope": "/",

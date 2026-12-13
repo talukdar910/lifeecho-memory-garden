@@ -7,13 +7,13 @@ import heroTree from "@/assets/hero-tree.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "LifeEcho — Your Life. Your Emotions. Your Legacy." },
+      { title: "Atternis Life — Your Life. Your Emotions. Your Legacy." },
       {
         name: "description",
         content:
-          "LifeEcho is a global digital memory platform to securely preserve the stories, photos, videos and voices of loved ones who have passed.",
+          "Atternis Life is a global digital memory platform to securely preserve the stories, photos, videos and voices of loved ones who have passed.",
       },
-      { property: "og:title", content: "LifeEcho — Your Life. Your Emotions. Your Legacy." },
+      { property: "og:title", content: "Atternis Life — Your Life. Your Emotions. Your Legacy." },
       {
         property: "og:description",
         content: "Securely preserve stories, photos, videos and audio of loved ones in a private Memory Archive.",
@@ -65,7 +65,7 @@ function Index() {
           <div className="mt-9 flex animate-fade-up flex-wrap gap-3 [animation-delay:220ms]">
             <Button asChild variant="outline" size="xl" className="landing-engraving border-primary/40 bg-secondary text-xl text-foreground hover:bg-accent">
               <Link to="/auth" search={{ mode: "signup" }}>
-                Begin your LifeEcho <ArrowRight />
+                Begin your Atternis Life <ArrowRight />
               </Link>
             </Button>
             <Button asChild variant="outline" size="xl" className="landing-engraving text-xl text-muted-foreground">
@@ -126,7 +126,7 @@ function Index() {
         <p className="eyebrow">How it works</p>
         <div className="mt-10 grid gap-10 md:grid-cols-3">
           {[
-            ["01", "Create your account", "Join LifeEcho in under a minute with email or Google."],
+            ["01", "Create your account", "Join Atternis Life in under a minute with email or Google."],
             ["02", "Capture your memories", "Stories, experiences, thoughts, photos, videos and audio — each with its emotion."],
             ["03", "Choose your legacy", "Keep it private, leave it to the people you trust, or share it openly."],
           ].map(([n, t, d]) => (
@@ -141,7 +141,7 @@ function Index() {
           <p className="eyebrow">Founder and Creator</p>
           <h2 id="founder-heading" className="mt-4 text-4xl font-semibold md:text-5xl">Talukdar Mustofa Aazeen</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            The original Founder and Creator of LifeEcho, who envisioned a lasting home where every life leaves an echo.
+            The original Founder and Creator of Atternis Life, who envisioned a lasting home where every life leaves an echo.
           </p>
           <Link to="/about" className="mt-5 inline-block text-primary underline-offset-4 hover:underline">About Us</Link>
         </section>

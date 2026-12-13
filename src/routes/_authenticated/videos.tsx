@@ -9,9 +9,9 @@ import { LIVING_SAMPLE_VIDEOS } from "@/lib/sample-videos";
 
 export const Route = createFileRoute("/_authenticated/videos")({
   head: () => ({ meta: [
-    { title: "Living Videos — LifeEcho" },
+    { title: "Living Videos — Atternis Life" },
     { name: "description", content: "A vertical feed of video moments from living members." },
-    { property: "og:title", content: "Living Videos — LifeEcho" },
+    { property: "og:title", content: "Living Videos — Atternis Life" },
     { property: "og:description", content: "A vertical feed of video moments from living members." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

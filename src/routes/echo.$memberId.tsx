@@ -17,10 +17,10 @@ export const Route = createFileRoute("/echo/$memberId")({
   },
   head: ({ loaderData }) => {
     const name = loaderData?.member?.full_name;
-    const title = name ? `${name}'s public memories — LifeEcho` : "Public memories — LifeEcho";
+    const title = name ? `${name}'s public memories — Atternis Life` : "Public memories — Atternis Life";
     const description = name
-      ? `Stories, photos and moments ${name} chose to share openly on LifeEcho.`
-      : "Memories shared openly on LifeEcho.";
+      ? `Stories, photos and moments ${name} chose to share openly on Atternis Life.`
+      : "Memories shared openly on Atternis Life.";
     return {
       meta: [
         { title },
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/echo/$memberId")({
       <h1 className="text-4xl font-semibold">Nothing shared here</h1>
       <p className="mt-3 text-muted-foreground">This member hasn't shared any public memories, or the link is wrong.</p>
       <Button asChild variant="glass" className="mt-6">
-        <Link to="/">Discover LifeEcho</Link>
+        <Link to="/">Discover Atternis Life</Link>
       </Button>
     </div>
   ),
@@ -94,7 +94,7 @@ function PublicEcho() {
           <h2 className="text-3xl font-semibold">Your Life. Your Emotions. Your Legacy.</h2>
           <p className="mt-2 text-muted-foreground">Keep your own memories safe — privately, for your legacy, or for the world.</p>
           <Button asChild variant="hero" size="lg" className="mt-6 rounded-full">
-            <Link to="/auth" search={{ mode: "signup" }}>Create your LifeEcho</Link>
+            <Link to="/auth" search={{ mode: "signup" }}>Create your Atternis Life</Link>
           </Button>
         </div>
       )}

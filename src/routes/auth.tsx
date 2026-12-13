@@ -39,10 +39,10 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "Sign in or join — LifeEcho" },
-      { name: "description", content: "Create your LifeEcho account or sign in to your Memory Archive." },
-      { property: "og:title", content: "Sign in or join — LifeEcho" },
-      { property: "og:description", content: "Create your LifeEcho account or sign in to your Memory Archive." },
+      { title: "Sign in or join — Atternis Life" },
+      { name: "description", content: "Create your Atternis Life account or sign in to your Memory Archive." },
+      { property: "og:title", content: "Sign in or join — Atternis Life" },
+      { property: "og:description", content: "Create your Atternis Life account or sign in to your Memory Archive." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -139,7 +139,7 @@ function AuthPage() {
         <h1 className="mt-6 text-4xl font-semibold">Confirm your email</h1>
         <p className="mt-3 text-muted-foreground">
           We sent a confirmation link to <span className="text-foreground">{sentTo}</span>. Open it to activate your
-          LifeEcho account.
+          Atternis Life account.
         </p>
         <Button variant="glass" className="mt-8" onClick={() => { setSentTo(null); setMode("signin"); }}>
           Back to sign in
@@ -161,7 +161,7 @@ function AuthPage() {
       <span aria-hidden className="chapel-veil absolute inset-0 -z-10" />
       <div className="relative mx-auto flex min-h-[90vh] max-w-md flex-col justify-center px-5 py-14">
         <div className="mb-8 flex flex-col items-center text-center">
-          <p className="chapel-engrave text-6xl font-semibold md:text-7xl">LifeEcho</p>
+          <p className="chapel-engrave text-6xl font-semibold md:text-7xl">Atternis Life</p>
           <p className="mt-3 text-xl text-memorial-foreground md:text-2xl">
             Honoring and preserving memories through time.
           </p>
@@ -284,14 +284,14 @@ function AuthPage() {
             {mode === "signup" ? (
               <>Already a member? <button className="font-medium text-primary hover:underline" onClick={() => setMode("signin")}>Sign in</button></>
             ) : mode === "signin" ? (
-              <>New to LifeEcho? <button className="font-medium text-memorial-foreground hover:underline" onClick={() => setMode("signup")}>Create a Memorial</button></>
+              <>New to Atternis Life? <button className="font-medium text-memorial-foreground hover:underline" onClick={() => setMode("signup")}>Create a Memorial</button></>
             ) : (
               <button className="font-medium text-primary hover:underline" onClick={() => setMode("signin")}>Back to sign in</button>
             )}
           </p>
         </div>
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">← Back to LifeEcho</Link>
+          <Link to="/" className="hover:text-foreground">← Back to Atternis Life</Link>
         </p>
       </div>
     </div>

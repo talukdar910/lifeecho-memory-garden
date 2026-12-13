@@ -20,10 +20,10 @@ import {
 export const Route = createFileRoute("/_authenticated/verify")({
   head: () => ({
     meta: [
-      { title: "Report a passing — LifeEcho" },
-      { name: "description", content: "Submit official proof so a member's legacy can be added to the LifeEcho Memory Archive." },
-      { property: "og:title", content: "Report a passing — LifeEcho" },
-      { property: "og:description", content: "Formal death verification for the LifeEcho Memory Archive." },
+      { title: "Report a passing — Atternis Life" },
+      { name: "description", content: "Submit official proof so a member's legacy can be added to the Atternis Life Memory Archive." },
+      { property: "og:title", content: "Report a passing — Atternis Life" },
+      { property: "og:description", content: "Formal death verification for the Atternis Life Memory Archive." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -100,7 +100,7 @@ function VerifyPage() {
             <Input id="v-name" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="h-11" />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="v-email">Email of their LifeEcho account</Label>
+            <Label htmlFor="v-email">Email of their Atternis Life account</Label>
             <Input id="v-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="h-11" />
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -136,7 +136,7 @@ function VerifyPage() {
           </div>
           <p className="flex items-start gap-2 text-xs text-muted-foreground">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
-            Proof documents are stored privately and seen only by LifeEcho administrators.
+            Proof documents are stored privately and seen only by Atternis Life administrators.
           </p>
           <Button type="submit" variant="hero" size="lg" className="h-11 rounded-full" disabled={busy}>
             {busy && <Loader2 className="animate-spin" />} Send for verification

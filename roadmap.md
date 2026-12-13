@@ -1,4 +1,4 @@
-# LifeEcho roadmap
+# Atternis Life roadmap
 - [x] Memorial timelines combining original memories and separate visitor contributions
 - [x] Add story, photo and video contributions with private-by-default visibility and owner controls
 - [x] Verify memorial creation and read-back on desktop and phone
@@ -12,7 +12,7 @@
 - [x] Active profile: green = alive & active, black = deceased/archived
 - [x] Visibility: Only me / Legacy (designated contacts after verification) / Public + shareable public page
 - [x] Personal memory storage (story, experience, thought, photo, video, audio) with per-memory privacy + emotion
-- [x] LIFEECHO MEMORY ARCHIVE: numbered profiles (Profile 001), "Visit Previous Profile"
+- [x] ATTERNIS LIFE MEMORY ARCHIVE: numbered profiles (Profile 001), "Visit Previous Profile"
 - [x] Death verification with proof + admin approval
 - [x] Premium login (show/hide password) + cinematic 2.2s opening animation with slogan after sign-in
 - [x] Admin dashboard: users, archive, reported content, security log (verifications done)
@@ -32,3 +32,5 @@
 - [x] Verify Bengali translation, original-text toggle, and translation caching
 
 - [x] Restore working Community likes and comments and verify persistence and error handling
+
+- [ ] Verify application-wide Atternis Life name update without design or functionality changes

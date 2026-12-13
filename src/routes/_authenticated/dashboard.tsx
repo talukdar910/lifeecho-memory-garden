@@ -24,9 +24,9 @@ import {
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "My memories — LifeEcho" },
-      { name: "description", content: "Your private LifeEcho space for stories, thoughts, photos, videos and voice." },
-      { property: "og:title", content: "My memories — LifeEcho" },
+      { title: "My memories — Atternis Life" },
+      { name: "description", content: "Your private Atternis Life space for stories, thoughts, photos, videos and voice." },
+      { property: "og:title", content: "My memories — Atternis Life" },
       { property: "og:description", content: "Your Life. Your Emotions. Your Legacy." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

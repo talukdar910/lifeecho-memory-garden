@@ -117,7 +117,7 @@ export function ReportButton({ memoryId, title }: { memoryId: string; title: str
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Report “{title}”</DialogTitle>
-            <DialogDescription>Tell the LifeEcho team what's wrong. The owner won't see who reported it.</DialogDescription>
+            <DialogDescription>Tell the Atternis Life team what's wrong. The owner won't see who reported it.</DialogDescription>
           </DialogHeader>
           <Textarea
             rows={4}

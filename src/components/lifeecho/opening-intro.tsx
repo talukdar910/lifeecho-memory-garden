@@ -41,7 +41,7 @@ export function OpeningIntro() {
     <div
       key={run}
       role="status"
-      aria-label="Opening LifeEcho"
+      aria-label="Opening Atternis Life"
       className="intro-overlay pointer-events-none fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
     >
       <div className="relative flex flex-col items-center px-6 text-center">
@@ -62,7 +62,7 @@ export function OpeningIntro() {
           />
         </div>
         <p className="intro-text mt-10 font-display text-3xl font-semibold tracking-[0.18em] text-foreground md:text-4xl">
-          LIFE<span className="text-aurora">ECHO</span>
+          ATTERNIS <span className="text-aurora">LIFE</span>
         </p>
         <p
           className="intro-text mt-3 text-[0.7rem] font-medium tracking-[0.18em] text-muted-foreground uppercase md:text-xs"

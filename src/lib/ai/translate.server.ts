@@ -24,7 +24,7 @@ export async function translateMemoryText(
     const result = streamText({
       model: openai.responses(TRANSLATION_MODEL),
       instructions:
-        `You translate personal memories for LifeEcho, a digital legacy platform. Translate the title and the text into ${input.languageName}. ` +
+        `You translate personal memories for Atternis Life, a digital legacy platform. Translate the title and the text into ${input.languageName}. ` +
         "Keep the meaning, emotion, tone, names and line breaks. Do not add, explain or summarise anything. " +
         "If the text is already in that language, return it unchanged. Return body as null when there is no text.",
       messages: [
