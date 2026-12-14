@@ -58,7 +58,7 @@ export function OpeningIntro() {
           <img
             src={emblem}
             alt=""
-            className="intro-logo relative size-full rounded-full object-cover mix-blend-screen"
+            className="intro-logo relative size-full rounded-[22%] object-cover"
           />
         </div>
         <p className="intro-text mt-10 font-display text-3xl font-semibold tracking-[0.18em] text-foreground md:text-4xl">

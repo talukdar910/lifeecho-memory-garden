@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import emblem from "@/assets/logo-emblem.png";
 
-/** Tree of life inside echo rings. */
+/** Gold "A" with ECG line on a blue-gold gradient. */
 export function LogoMark({ className = "size-8" }: { className?: string }) {
-  return <img src={emblem} alt="" aria-hidden="true" className={`${className} rounded-full object-cover mix-blend-screen`} />;
+  return <img src={emblem} alt="" aria-hidden="true" className={`${className} rounded-[22%] object-cover`} />;
 }
 
 export function Logo() {
