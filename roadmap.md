@@ -33,4 +33,4 @@
 
 - [x] Restore working Community likes and comments and verify persistence and error handling
 
-- [ ] Verify application-wide Atternis Life name update without design or functionality changes
+- [x] Verify application-wide Atternis Life name update without design or functionality changes
