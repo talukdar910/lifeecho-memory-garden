@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { Camera, Loader2 } from "lucide-react";
+import { Camera, Heart, Loader2, Pencil, Sparkles, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { StatusBadge } from "@/components/lifeecho/status-badge";
 import { LegacyContacts } from "@/components/lifeecho/legacy-contacts";
 import { supabase } from "@/integrations/supabase/client";
-import { legacyContactsQuery, profileQuery, removeMedia, uploadFile, useMediaUrls } from "@/lib/archive";
+import { legacyContactsQuery, myMemoriesQuery, profileQuery, removeMedia, uploadFile, useMediaUrls } from "@/lib/archive";
 import { COUNTRIES, LANGUAGES } from "@/lib/locales";
 import { MAX_UPLOAD_BYTES, validateBirthDate } from "@/lib/memory-rules";
 
@@ -34,6 +34,7 @@ export const Route = createFileRoute("/_authenticated/profile")({
     Promise.all([
       context.queryClient.ensureQueryData(profileQuery()),
       context.queryClient.ensureQueryData(legacyContactsQuery()),
+      context.queryClient.ensureQueryData(myMemoriesQuery()),
     ]),
   component: ProfilePage,
 });
@@ -51,6 +52,13 @@ function ProfilePage() {
   const [language, setLanguage] = useState(p?.preferred_language ?? "en");
   const [avatar, setAvatar] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState(!!setup || !p?.avatar_url);
+  const { data: memories } = useSuspenseQuery(myMemoriesQuery());
+  const { data: contacts } = useSuspenseQuery(legacyContactsQuery());
+  const milestones = memories
+    .filter((m) => m.memory_date)
+    .sort((a, b) => (a.memory_date! < b.memory_date! ? -1 : 1))
+    .slice(-6);
   const { data: urls } = useMediaUrls([p?.avatar_url]);
   const preview = avatar ? URL.createObjectURL(avatar) : p?.avatar_url ? urls?.[p.avatar_url] : undefined;
 
@@ -85,6 +93,7 @@ function ProfilePage() {
       toast.success(setup ? "Welcome to Atternis Life." : "Profile saved.");
       await qc.invalidateQueries({ queryKey: ["profile"] });
       if (setup) navigate({ to: "/community" });
+      else setEditing(false);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not save your profile");
     } finally {
@@ -92,8 +101,73 @@ function ProfilePage() {
     }
   }
 
+  if (!editing) {
+    return (
+      <div className="mx-auto max-w-2xl pb-12">
+        <div className="bg-gradient-to-b from-primary/80 to-primary/30 px-5 pb-16 pt-5 md:rounded-b-3xl">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center">
+            <span />
+            <h1 className="text-xl font-semibold text-primary-foreground">Profile</h1>
+            <Button variant="ghost" size="sm" className="justify-self-end text-primary-foreground" onClick={() => setEditing(true)}>
+              <Pencil /> Edit Profile
+            </Button>
+          </div>
+        </div>
+        <div className="mx-4 -mt-12 rounded-3xl bg-card px-5 pb-8 shadow-[var(--shadow-floating-post)]">
+          <div className="-mt-14 flex flex-col items-center text-center">
+            <div className="size-28 overflow-hidden rounded-full border-4 border-card bg-aurora">
+              {preview && <img src={preview} alt="Your profile picture" className="size-full object-cover" />}
+            </div>
+            <h2 className="mt-3 text-3xl font-bold text-primary">{fullName || "Your details"}</h2>
+            <div className="mt-2"><StatusBadge status={p?.status} /></div>
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-gradient-to-br from-primary to-primary/70 p-4 text-primary-foreground">
+              <div className="flex items-center justify-between text-sm opacity-90">Memories <Heart className="size-4" /></div>
+              <p className="mt-2 text-3xl font-semibold">{memories.length.toLocaleString()}</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-background p-4">
+              <div className="flex items-center justify-between text-sm text-muted-foreground">Legacy contacts <Users className="size-4" /></div>
+              <p className="mt-2 text-3xl font-semibold text-primary">{contacts.length} {contacts.length === 1 ? "contact" : "contacts"}</p>
+            </div>
+          </div>
+          <section className="mt-7">
+            <h3 className="text-xl font-semibold">About {fullName.split(" ")[0] || "you"}</h3>
+            <p className="mt-2 whitespace-pre-line leading-[var(--body-leading)] text-muted-foreground">
+              {bio || "Add a few words about yourself with Edit Profile."}
+            </p>
+          </section>
+          <section className="mt-7">
+            <h3 className="text-xl font-semibold">Personal milestones</h3>
+            {milestones.length ? (
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {milestones.map((m) => (
+                  <div key={m.id} className="flex min-h-32 flex-col justify-between rounded-2xl bg-gradient-to-br from-primary to-primary/70 p-4 text-primary-foreground">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-primary-foreground/15"><Sparkles className="size-5" /></span>
+                    <div className="min-w-0">
+                      <p className="line-clamp-2 font-semibold leading-tight">{m.title}</p>
+                      <p className="text-sm opacity-80">{m.memory_date!.slice(0, 4)}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-2 text-muted-foreground">Memories you add with a date will appear here as milestones.</p>
+            )}
+          </section>
+        </div>
+        <div className="px-5"><LegacyContacts ownEmail={me.email} locked={p?.status === "deceased"} /></div>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-5 py-12">
+      {!setup && (
+        <Button variant="ghost" size="sm" className="mb-4" onClick={() => setEditing(false)}>
+          <X /> Cancel editing
+        </Button>
+      )}
       {setup && (
         <div className="mb-8 rounded-2xl border border-primary/30 bg-primary/5 p-5 text-sm">
           <p className="font-semibold">One last step to finish registering</p>
