@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import emblem from "@/assets/logo-emblem.png";
 
-/** Gold "A" with ECG line on a blue-gold gradient. */
+/** Gold "A" with ECG line on a white background. */
 export function LogoMark({ className = "size-8" }: { className?: string }) {
   return <img src={emblem} alt="" aria-hidden="true" className={`${className} rounded-[22%] object-cover`} />;
 }
