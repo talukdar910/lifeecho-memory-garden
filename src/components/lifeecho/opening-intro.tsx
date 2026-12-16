@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import emblem from "@/assets/logo-emblem.png";
+import splashEmblem from "@/assets/splash-logo-transparent.asset.json";
 import { useAuth } from "@/lib/auth-context";
 import { INTRO_EVENT, INTRO_TOTAL_MS, prefersReducedMotion, takeArmedIntro } from "@/lib/intro";
 
@@ -56,9 +56,12 @@ export function OpeningIntro() {
             />
           ))}
           <img
-            src={emblem}
+            src={splashEmblem.url}
             alt=""
-            className="intro-logo relative size-full rounded-[22%] object-cover"
+            width={1254}
+            height={1254}
+            fetchPriority="high"
+            className="intro-logo relative size-full object-contain"
           />
         </div>
         <p className="intro-text mt-10 font-display text-3xl font-semibold tracking-[0.18em] text-foreground md:text-4xl">

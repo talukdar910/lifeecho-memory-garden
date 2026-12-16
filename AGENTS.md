@@ -43,6 +43,7 @@ use the editor.
 - AI translation runs through `translateMemory` for signed-in readers; life/archive sources are re-read under RLS and fictional sources resolve from authored content, with server-only revision-aware caches; why: preserve privacy and reuse translations. Source validation lives in `translation-input.ts`.
 - Admin panel data comes from `src/lib/admin.ts` via admin-only RLS policies, and admin writes go through security-definer RPCs that log to `audit_log`; why: the security log stays complete.
 - The post-sign-in opening plays from `OpeningIntro` in `__root` via `playIntro()` / `armIntro()` (`src/lib/intro.ts`); why: one overlay works for email and redirecting OAuth sign-ins.
+- OpeningIntro uses a separate transparent emblem asset; why: splash artwork must not change header, footer, or installation icons.
 
 - Community feed and comment lists come from security-definer RPCs `community_feed` / `memory_comment_list` (Public, non-hidden memories of non-archived members only); likes/comments tables are RLS-gated by `is_public_memory`; why: author names without exposing profiles.
 - The `/auth` guard validates with `getUser()` and clears stale local sessions before redirecting; why: a stale stored token caused a sign-in redirect loop.
