@@ -62,3 +62,4 @@ use the editor.
 - `src/server.ts` sends no-store on HTML (hashed assets cached); why: refresh loads newest build.
 
 - Community post actions live in `PostInteractions`, write through the signed-in browser client under RLS, and invalidate the feed and affected comment list after success; why: keep counters and saved interactions in sync without fake local reactions.
+- Profile overview reads saved profile data, while Edit Profile retains the existing form; milestones display dated member memories, never invented life events, to preserve authentic member information.

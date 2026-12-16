@@ -104,21 +104,21 @@ function ProfilePage() {
   if (!editing) {
     return (
       <div className="mx-auto max-w-2xl pb-12">
-        <div className="bg-gradient-to-b from-primary/80 to-primary/30 px-5 pb-16 pt-5 md:rounded-b-3xl">
+        <div className="bg-gradient-to-b from-primary/80 to-primary/30 px-4 pb-28 pt-5 md:rounded-b-3xl">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center">
             <span />
             <h1 className="text-xl font-semibold text-primary-foreground">Profile</h1>
-            <Button variant="ghost" size="sm" className="justify-self-end text-primary-foreground" onClick={() => setEditing(true)}>
+            <Button variant="ghost" className="min-h-11 justify-self-end rounded-full bg-primary-foreground/10 px-3 text-base text-primary-foreground" onClick={() => setEditing(true)}>
               <Pencil /> Edit Profile
             </Button>
           </div>
         </div>
-        <div className="mx-4 -mt-12 rounded-3xl bg-card px-5 pb-8 shadow-[var(--shadow-floating-post)]">
+        <div className="relative mx-4 -mt-12 flow-root rounded-3xl bg-card px-5 pb-8 shadow-[var(--shadow-floating-post)]">
           <div className="-mt-14 flex flex-col items-center text-center">
             <div className="size-28 overflow-hidden rounded-full border-4 border-card bg-aurora">
               {preview && <img src={preview} alt="Your profile picture" className="size-full object-cover" />}
             </div>
-            <h2 className="mt-3 text-3xl font-bold text-primary">{fullName || "Your details"}</h2>
+            <h2 className="mt-3 text-3xl font-bold text-primary">{p?.full_name || p?.display_name || "Your details"}</h2>
             <div className="mt-2"><StatusBadge status={p?.status} /></div>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3">
@@ -128,13 +128,13 @@ function ProfilePage() {
             </div>
             <div className="rounded-2xl border border-border bg-background p-4">
               <div className="flex items-center justify-between text-sm text-muted-foreground">Legacy contacts <Users className="size-4" /></div>
-              <p className="mt-2 text-3xl font-semibold text-primary">{contacts.length} {contacts.length === 1 ? "contact" : "contacts"}</p>
+              <p className="mt-2 text-3xl font-semibold text-primary">{contacts.length}</p>
             </div>
           </div>
           <section className="mt-7">
-            <h3 className="text-xl font-semibold">About {fullName.split(" ")[0] || "you"}</h3>
+            <h3 className="text-xl font-semibold">About {(p?.full_name || p?.display_name || "").split(" ")[0] || "you"}</h3>
             <p className="mt-2 whitespace-pre-line leading-[var(--body-leading)] text-muted-foreground">
-              {bio || "Add a few words about yourself with Edit Profile."}
+              {p?.bio || "Add a few words about yourself with Edit Profile."}
             </p>
           </section>
           <section className="mt-7">
@@ -164,7 +164,15 @@ function ProfilePage() {
   return (
     <div className="mx-auto max-w-2xl px-5 py-12">
       {!setup && (
-        <Button variant="ghost" size="sm" className="mb-4" onClick={() => setEditing(false)}>
+        <Button variant="ghost" size="sm" className="mb-4" onClick={() => {
+          setFullName(p?.full_name ?? p?.display_name ?? "");
+          setDob(p?.date_of_birth ?? "");
+          setCountry(p?.country ?? "");
+          setBio(p?.bio ?? "");
+          setLanguage(p?.preferred_language ?? "en");
+          setAvatar(null);
+          setEditing(false);
+        }}>
           <X /> Cancel editing
         </Button>
       )}
