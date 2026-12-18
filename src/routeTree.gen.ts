@@ -24,6 +24,7 @@ import { Route as AuthenticatedVideosRouteImport } from './routes/_authenticated
 import { Route as EchoMemberIdRouteImport } from './routes/echo.$memberId'
 import { Route as AuthenticatedArchiveIndexRouteImport } from './routes/_authenticated/archive.index'
 import { Route as AuthenticatedArchiveNumberRouteImport } from './routes/_authenticated/archive.$number'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -101,6 +102,11 @@ const AuthenticatedArchiveNumberRoute =
     path: '/archive/$number',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/archive/': typeof AuthenticatedArchiveIndexRoute
 }
 export interface FileRoutesByTo {
@@ -132,6 +139,7 @@ export interface FileRoutesByTo {
   '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/archive': typeof AuthenticatedArchiveIndexRoute
 }
 export interface FileRoutesById {
@@ -150,6 +158,7 @@ export interface FileRoutesById {
   '/_authenticated/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/_authenticated/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/archive/': typeof AuthenticatedArchiveIndexRoute
 }
 export interface FileRouteTypes {
@@ -168,6 +177,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
+    | '/api/public/version'
     | '/archive/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -184,6 +194,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
+    | '/api/public/version'
     | '/archive'
   id:
     | '__root__'
@@ -201,6 +212,7 @@ export interface FileRouteTypes {
     | '/_authenticated/videos'
     | '/echo/$memberId'
     | '/_authenticated/archive/$number'
+    | '/api/public/version'
     | '/_authenticated/archive/'
   fileRoutesById: FileRoutesById
 }
@@ -212,6 +224,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   EchoMemberIdRoute: typeof EchoMemberIdRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -321,6 +334,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedArchiveNumberRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -357,6 +377,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   EchoMemberIdRoute: EchoMemberIdRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

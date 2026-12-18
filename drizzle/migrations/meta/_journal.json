@@ -71,6 +71,13 @@
       "when": 1796095399896,
       "tag": "0009_additional_memory_translation_cache",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797601943290,
+      "tag": "0010_member_blocks",
+      "breakpoints": true
     }
   ]
 }

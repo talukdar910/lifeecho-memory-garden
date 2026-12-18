@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -45,6 +46,7 @@ export type Database = {
           profile_number: number
           published: boolean
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string
           avatar_path?: string | null
@@ -92,6 +94,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archive_entry_id: string
           body?: string | null
@@ -139,6 +142,7 @@ export type Database = {
           id: string
           target: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -168,6 +172,7 @@ export type Database = {
           reviewed_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -208,6 +213,7 @@ export type Database = {
           source_revision: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -245,6 +251,7 @@ export type Database = {
           subject_full_name: string
           subject_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date_of_death: string
@@ -287,6 +294,7 @@ export type Database = {
           id: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           contact_email: string
           contact_name?: string | null
@@ -318,6 +326,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -348,6 +357,25 @@ export type Database = {
         }
         Relationships: []
       }
+      member_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       memorials: {
         Row: {
           biography: string | null
@@ -363,6 +391,7 @@ export type Database = {
           updated_at: string
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           biography?: string | null
           birth_date?: string | null
@@ -405,6 +434,7 @@ export type Database = {
           owner_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -445,6 +475,7 @@ export type Database = {
           id: string
           memory_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string
           body: string
@@ -475,6 +506,7 @@ export type Database = {
           memory_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           memory_id: string
@@ -504,6 +536,7 @@ export type Database = {
           source_updated_at: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -548,6 +581,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           avatar_url?: string | null
@@ -590,6 +624,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -674,7 +709,7 @@ export type Database = {
         }[]
       }
       my_death_reports: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           date_of_death: string
