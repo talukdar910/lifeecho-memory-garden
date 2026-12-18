@@ -17,10 +17,10 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Main"
-      className="tab-bar fixed inset-x-0 bottom-0 z-40 select-none md:hidden"
+      className="tab-bar fixed inset-x-0 bottom-0 z-40 select-none lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <div className="grid h-[4.5rem] grid-cols-5 px-1">
+      <div className="mx-auto grid h-[4.5rem] max-w-xl grid-cols-5 px-1">
         {tabs.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}

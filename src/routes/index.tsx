@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Image, Video, Mic, Lock, Globe2, Infinity as InfinityIcon, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Particles } from "@/components/lifeecho/particles";
+import { siteUrl } from "@/lib/site";
 import heroTree from "@/assets/hero-tree.jpg";
 
 export const Route = createFileRoute("/")({
@@ -20,9 +21,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://lifeecho-memory-garden.lovable.app/" },
+      { property: "og:url", content: siteUrl("/") },
     ],
-    links: [{ rel: "canonical", href: "https://lifeecho-memory-garden.lovable.app/" }],
+    links: [{ rel: "canonical", href: siteUrl("/") }],
   }),
   component: Index,
 });

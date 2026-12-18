@@ -11,38 +11,39 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
+// Atternis Life: an engraved plaque by candlelight. Emerald-black stone, matte gold lettering, Cormorant Garamond.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
-    primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
-    destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    background: "#0b1413",
+    foreground: "#f2f5f3",
+    card: "#13201d",
+    cardForeground: "#f2f5f3",
+    primary: "#d4b46a",
+    primaryForeground: "#1a1405",
+    secondary: "#1b2a27",
+    secondaryForeground: "#f2f5f3",
+    muted: "#1b2a27",
+    mutedForeground: "#a9b8b3",
+    destructive: "#ff6b5e",
+    destructiveForeground: "#1f0603",
+    border: "#25342f",
+    input: "#1b2a27",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#0b1413",
+    foreground: "#f2f5f3",
+    card: "#13201d",
+    cardForeground: "#f2f5f3",
+    primary: "#d4b46a",
+    primaryForeground: "#1a1405",
+    secondary: "#1b2a27",
+    secondaryForeground: "#f2f5f3",
+    muted: "#1b2a27",
+    mutedForeground: "#a9b8b3",
+    destructive: "#ff6b5e",
+    destructiveForeground: "#1f0603",
+    border: "#25342f",
+    input: "#1b2a27",
   },
 } as const;
 
@@ -88,3 +89,10 @@ export const navigationThemes: Record<ColorScheme, Theme> = {
   light: navigationTheme("light", DefaultTheme),
   dark: navigationTheme("dark", DarkTheme),
 };
+
+// Cormorant Garamond faces loaded in app/_layout.tsx.
+export const fonts = {
+  regular: "CormorantGaramond_500Medium",
+  italic: "CormorantGaramond_500Medium_Italic",
+  display: "CormorantGaramond_600SemiBold",
+} as const;

@@ -34,3 +34,10 @@
 - [x] Restore working Community likes and comments and verify persistence and error handling
 
 - [x] Verify application-wide Atternis Life name update without design or functionality changes
+
+- [x] Website ready for a custom domain: one site address setting, generated sitemap, robots sitemap line
+- [x] Home-screen app polish: Android adaptive icon, app-like touch behaviour
+- [x] Check phone, tablet and desktop layouts signed in (top bar fixed on tablets)
+- [x] Phone app foundation: Atternis Life name, icon, colours, serif font, opening screen
+- [ ] Phone app: sign-in with the website account, then Community, Archive, Videos, Memories, Profile (waits on the account connection that is generated at the start of the next request)
+- [ ] Phone app: Google Play listing, privacy policy and account deletion before submission

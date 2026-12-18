@@ -100,7 +100,7 @@ export function AddMemoryDialog({ archiveEntryId, memorialName, floating = false
     >
       <DialogTrigger asChild>
         {floating ? (
-          <Button variant="memory" size="icon" aria-label="Create a Memory" className="fixed right-5 bottom-24 z-40 size-14 rounded-full md:bottom-8">
+          <Button variant="memory" size="icon" aria-label="Create a Memory" className="fixed right-5 bottom-24 z-40 size-14 rounded-full lg:bottom-8">
             <Camera aria-hidden="true" strokeWidth={1.5} className="size-6! text-post-category" />
           </Button>
         ) : (

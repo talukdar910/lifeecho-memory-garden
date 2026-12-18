@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { siteUrl } from "@/lib/site";
 
-const URL = "https://lifeecho-memory-garden.lovable.app/about";
+const URL = siteUrl("/about");
 const TITLE = "About Us — Atternis Life, founded by Talukdar Mustofa Aazeen";
 const DESC = "Atternis Life was founded and created by Talukdar Mustofa Aazeen to preserve stories, photos, videos and voices for future generations.";
 

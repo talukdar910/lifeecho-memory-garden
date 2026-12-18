@@ -152,6 +152,29 @@
   html {
     font-family: var(--font-display);
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Opened from the home-screen icon: behave like an app, not a web page. */
+  @media (display-mode: standalone) {
+    body {
+      overscroll-behavior-y: none;
+    }
+
+    a,
+    button,
+    nav,
+    header {
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
   }
 
   body {

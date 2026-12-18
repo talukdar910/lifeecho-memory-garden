@@ -44,7 +44,7 @@ function VideosPage() {
         const m = v.memorialNumber ? memorials.get(v.memorialNumber) : undefined;
         const avatar = m?.avatar_path ? avatars?.[m.avatar_path] : undefined;
         return (
-          <article key={v.id} className="relative h-dvh w-screen snap-start snap-always px-2 pt-[calc(4.25rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-2">
+          <article key={v.id} className="relative h-dvh w-screen snap-start snap-always px-2 pt-[calc(4.25rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-2">
             <div className="floating-media relative h-full overflow-hidden rounded-lg bg-memorial">
               {v.url ? <FeedVideo src={v.url} />
                 : <div className="absolute inset-0 animate-pulse bg-muted" />}

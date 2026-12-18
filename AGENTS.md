@@ -64,3 +64,4 @@ use the editor.
 
 - Community post actions live in `PostInteractions`, write through the signed-in browser client under RLS, and invalidate the feed and affected comment list after success; why: keep counters and saved interactions in sync without fake local reactions.
 - Profile overview reads saved profile data, while Edit Profile retains the existing form; milestones display dated member memories, never invented life events, to preserve authentic member information.
+- Site address: `SITE_URL` in `src/lib/site.ts` and the Sitemap line in `public/robots.txt`.

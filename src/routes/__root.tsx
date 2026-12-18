@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/lifeecho/site-header";
 import { SiteFooter } from "@/components/lifeecho/site-footer";
 import { OpeningIntro } from "@/components/lifeecho/opening-intro";
 import { MobileTabBar } from "@/components/lifeecho/mobile-tab-bar";
+import { SITE_URL } from "@/lib/site";
 import { UpdateWatcher } from "@/components/lifeecho/update-watcher";
 
 function NotFoundComponent() {
@@ -130,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Atternis Life",
-          url: "https://lifeecho-memory-garden.lovable.app",
+          url: SITE_URL,
           slogan: "Your Life. Your Emotions. Your Legacy.",
           founder: { "@type": "Person", name: "Talukdar Mustofa Aazeen", jobTitle: "Founder and Creator" },
         }),
@@ -165,7 +166,7 @@ function RootComponent() {
       <AuthProvider>
         <div className="flex min-h-dvh flex-col">
           <SiteHeader />
-          <main className="flex-1 pb-safe md:pb-0">
+          <main className="flex-1 pb-safe lg:pb-0">
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
           </main>
