@@ -41,3 +41,4 @@
 - [x] Phone app foundation: Atternis Life name, icon, colours, serif font, opening screen
 - [ ] Phone app: sign-in with the website account, then Community, Archive, Videos, Memories, Profile (waits on the account connection that is generated at the start of the next request)
 - [ ] Phone app: Google Play listing, privacy policy and account deletion before submission
+- [ ] Phone app: in-app account deletion that removes sign-in and keeps Legacy memories for designated contacts

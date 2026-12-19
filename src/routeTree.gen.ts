@@ -24,6 +24,13 @@ import { Route as AuthenticatedVideosRouteImport } from './routes/_authenticated
 import { Route as EchoMemberIdRouteImport } from './routes/echo.$memberId'
 import { Route as AuthenticatedArchiveIndexRouteImport } from './routes/_authenticated/archive.index'
 import { Route as AuthenticatedArchiveNumberRouteImport } from './routes/_authenticated/archive.$number'
+import { Route as ApiPublicArchiveProfilesRouteImport } from './routes/api/public/archive-profiles'
+import { Route as ApiPublicCommunityFeedRouteImport } from './routes/api/public/community-feed'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicMemberBlocksRouteImport } from './routes/api/public/member-blocks'
+import { Route as ApiPublicMemoryLikesRouteImport } from './routes/api/public/memory-likes'
+import { Route as ApiPublicMemoryReportsRouteImport } from './routes/api/public/memory-reports'
+import { Route as ApiPublicMyMemoriesRouteImport } from './routes/api/public/my-memories'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
@@ -102,6 +109,42 @@ const AuthenticatedArchiveNumberRoute =
     path: '/archive/$number',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicArchiveProfilesRoute =
+  ApiPublicArchiveProfilesRouteImport.update({
+    id: '/api/public/archive-profiles',
+    path: '/api/public/archive-profiles',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCommunityFeedRoute = ApiPublicCommunityFeedRouteImport.update({
+  id: '/api/public/community-feed',
+  path: '/api/public/community-feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMemberBlocksRoute = ApiPublicMemberBlocksRouteImport.update({
+  id: '/api/public/member-blocks',
+  path: '/api/public/member-blocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMemoryLikesRoute = ApiPublicMemoryLikesRouteImport.update({
+  id: '/api/public/memory-likes',
+  path: '/api/public/memory-likes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMemoryReportsRoute = ApiPublicMemoryReportsRouteImport.update({
+  id: '/api/public/memory-reports',
+  path: '/api/public/memory-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMyMemoriesRoute = ApiPublicMyMemoriesRouteImport.update({
+  id: '/api/public/my-memories',
+  path: '/api/public/my-memories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -122,6 +165,13 @@ export interface FileRoutesByFullPath {
   '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/api/public/archive-profiles': typeof ApiPublicArchiveProfilesRoute
+  '/api/public/community-feed': typeof ApiPublicCommunityFeedRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/member-blocks': typeof ApiPublicMemberBlocksRoute
+  '/api/public/memory-likes': typeof ApiPublicMemoryLikesRoute
+  '/api/public/memory-reports': typeof ApiPublicMemoryReportsRoute
+  '/api/public/my-memories': typeof ApiPublicMyMemoriesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/archive/': typeof AuthenticatedArchiveIndexRoute
 }
@@ -139,6 +189,13 @@ export interface FileRoutesByTo {
   '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/api/public/archive-profiles': typeof ApiPublicArchiveProfilesRoute
+  '/api/public/community-feed': typeof ApiPublicCommunityFeedRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/member-blocks': typeof ApiPublicMemberBlocksRoute
+  '/api/public/memory-likes': typeof ApiPublicMemoryLikesRoute
+  '/api/public/memory-reports': typeof ApiPublicMemoryReportsRoute
+  '/api/public/my-memories': typeof ApiPublicMyMemoriesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/archive': typeof AuthenticatedArchiveIndexRoute
 }
@@ -158,6 +215,13 @@ export interface FileRoutesById {
   '/_authenticated/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/_authenticated/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/api/public/archive-profiles': typeof ApiPublicArchiveProfilesRoute
+  '/api/public/community-feed': typeof ApiPublicCommunityFeedRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/member-blocks': typeof ApiPublicMemberBlocksRoute
+  '/api/public/memory-likes': typeof ApiPublicMemoryLikesRoute
+  '/api/public/memory-reports': typeof ApiPublicMemoryReportsRoute
+  '/api/public/my-memories': typeof ApiPublicMyMemoriesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/archive/': typeof AuthenticatedArchiveIndexRoute
 }
@@ -177,6 +241,13 @@ export interface FileRouteTypes {
     | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
+    | '/api/public/archive-profiles'
+    | '/api/public/community-feed'
+    | '/api/public/me'
+    | '/api/public/member-blocks'
+    | '/api/public/memory-likes'
+    | '/api/public/memory-reports'
+    | '/api/public/my-memories'
     | '/api/public/version'
     | '/archive/'
   fileRoutesByTo: FileRoutesByTo
@@ -194,6 +265,13 @@ export interface FileRouteTypes {
     | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
+    | '/api/public/archive-profiles'
+    | '/api/public/community-feed'
+    | '/api/public/me'
+    | '/api/public/member-blocks'
+    | '/api/public/memory-likes'
+    | '/api/public/memory-reports'
+    | '/api/public/my-memories'
     | '/api/public/version'
     | '/archive'
   id:
@@ -212,6 +290,13 @@ export interface FileRouteTypes {
     | '/_authenticated/videos'
     | '/echo/$memberId'
     | '/_authenticated/archive/$number'
+    | '/api/public/archive-profiles'
+    | '/api/public/community-feed'
+    | '/api/public/me'
+    | '/api/public/member-blocks'
+    | '/api/public/memory-likes'
+    | '/api/public/memory-reports'
+    | '/api/public/my-memories'
     | '/api/public/version'
     | '/_authenticated/archive/'
   fileRoutesById: FileRoutesById
@@ -224,6 +309,13 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   EchoMemberIdRoute: typeof EchoMemberIdRoute
+  ApiPublicArchiveProfilesRoute: typeof ApiPublicArchiveProfilesRoute
+  ApiPublicCommunityFeedRoute: typeof ApiPublicCommunityFeedRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicMemberBlocksRoute: typeof ApiPublicMemberBlocksRoute
+  ApiPublicMemoryLikesRoute: typeof ApiPublicMemoryLikesRoute
+  ApiPublicMemoryReportsRoute: typeof ApiPublicMemoryReportsRoute
+  ApiPublicMyMemoriesRoute: typeof ApiPublicMyMemoriesRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -334,6 +426,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedArchiveNumberRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/archive-profiles': {
+      id: '/api/public/archive-profiles'
+      path: '/api/public/archive-profiles'
+      fullPath: '/api/public/archive-profiles'
+      preLoaderRoute: typeof ApiPublicArchiveProfilesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/community-feed': {
+      id: '/api/public/community-feed'
+      path: '/api/public/community-feed'
+      fullPath: '/api/public/community-feed'
+      preLoaderRoute: typeof ApiPublicCommunityFeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/member-blocks': {
+      id: '/api/public/member-blocks'
+      path: '/api/public/member-blocks'
+      fullPath: '/api/public/member-blocks'
+      preLoaderRoute: typeof ApiPublicMemberBlocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/memory-likes': {
+      id: '/api/public/memory-likes'
+      path: '/api/public/memory-likes'
+      fullPath: '/api/public/memory-likes'
+      preLoaderRoute: typeof ApiPublicMemoryLikesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/memory-reports': {
+      id: '/api/public/memory-reports'
+      path: '/api/public/memory-reports'
+      fullPath: '/api/public/memory-reports'
+      preLoaderRoute: typeof ApiPublicMemoryReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/my-memories': {
+      id: '/api/public/my-memories'
+      path: '/api/public/my-memories'
+      fullPath: '/api/public/my-memories'
+      preLoaderRoute: typeof ApiPublicMyMemoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -377,6 +518,13 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   EchoMemberIdRoute: EchoMemberIdRoute,
+  ApiPublicArchiveProfilesRoute: ApiPublicArchiveProfilesRoute,
+  ApiPublicCommunityFeedRoute: ApiPublicCommunityFeedRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicMemberBlocksRoute: ApiPublicMemberBlocksRoute,
+  ApiPublicMemoryLikesRoute: ApiPublicMemoryLikesRoute,
+  ApiPublicMemoryReportsRoute: ApiPublicMemoryReportsRoute,
+  ApiPublicMyMemoriesRoute: ApiPublicMyMemoriesRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
