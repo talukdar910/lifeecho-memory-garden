@@ -38,6 +38,142 @@
       }
     },
     {
+      "name": "createMemory",
+      "method": "POST",
+      "path": "/api/public/my-memories",
+      "file": "src/routes/api/public/my-memories.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "privacy": {
+            "type": "string",
+            "enum": [
+              "private",
+              "legacy",
+              "public"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "emotion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "privacy": {
+            "type": "string"
+          },
+          "mediaUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memoryDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "body",
+          "kind",
+          "emotion",
+          "privacy",
+          "mediaUrl",
+          "memoryDate",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteMyAccount",
+      "method": "DELETE",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "const": true
+          },
+          "keptLegacyMemories": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "deleted",
+          "keptLegacyMemories"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getMyProfile",
       "method": "GET",
       "path": "/api/public/me",
@@ -657,18 +793,21 @@
   ],
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/lib/account-deletion.server.ts": "sha256:a6793ad29ec87e5c7964d0852aa1940ec15893fb6c086c3791ecdc5637ad854d",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/memory.ts": "sha256:f80c8fee0643979323a6dd96c1c990f5a6fae49cd0a25e2b38d97c3b86069f15",
     "src/lib/media-links.ts": "sha256:66138bb9c6027a5f46def3b310de2b944aea0f7559628027cacef08475a57449",
+    "src/lib/memory-rules.ts": "sha256:a06865084eb4ec4cec72b2c779325f801107c3d1f0bc13e2c3bf4e12245c6048",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/account.ts": "sha256:542f07b95ad157969b750c7db4e07204fe4e62ec886f7ed870a0f529542a8006",
     "src/routes/api/public/archive-profiles.ts": "sha256:c79af0c746408aad392dd6c209942b07383003451cada0cb5c014a8ce3a591bd",
     "src/routes/api/public/community-feed.ts": "sha256:2655f79a88fc95d5939fb1ca1bcd99e5795c6269187f0571cc392fa03643aa8a",
     "src/routes/api/public/me.ts": "sha256:11469a19aa65ebcebab7d46eceaacfab5219ab4e067f99c8aa9e417a73c505c8",
     "src/routes/api/public/member-blocks.ts": "sha256:cfbe7b19258964a851b1d327704dafa81aefab8a48899206502cdea05e3cea39",
     "src/routes/api/public/memory-likes.ts": "sha256:e49f259a131340d65434093c6b3c07c1d1b17ce3758c3fb43cd09fd2f7a0081d",
     "src/routes/api/public/memory-reports.ts": "sha256:ca055f6febad32258f8064df48c319003117812f50cbe412dbccd35a83c4ae68",
-    "src/routes/api/public/my-memories.ts": "sha256:0c0723b36b459645ba78dd63fdf1cbfa775e0f346de5c293eb494800c1c2c153",
+    "src/routes/api/public/my-memories.ts": "sha256:116527dca1b4f3114cb876b0cf98a04388f0bfdfb950219dadfa667682a29807",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }

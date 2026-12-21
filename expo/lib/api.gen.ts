@@ -45,6 +45,34 @@ export function blockMember(input: BlockMemberInput): Promise<BlockMemberOutput>
   return api.post<BlockMemberOutput>(`/api/public/member-blocks`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as BlockMemberOutput);
 }
 
+export interface CreateMemoryInput {
+  title: string;
+  body: string;
+  privacy?: "private" | "legacy" | "public";
+}
+export interface CreateMemoryOutput {
+  id: string;
+  title: string;
+  body: string | null;
+  kind: string;
+  emotion: string | null;
+  privacy: string;
+  mediaUrl: string | null;
+  memoryDate: string | null;
+  createdAt: string;
+}
+export function createMemory(input: CreateMemoryInput): Promise<CreateMemoryOutput> {
+  return api.post<CreateMemoryOutput>(`/api/public/my-memories`, input);
+}
+
+export interface DeleteMyAccountOutput {
+  deleted: true | "__unknown__";
+  keptLegacyMemories: number;
+}
+export function deleteMyAccount(): Promise<DeleteMyAccountOutput> {
+  return api.delete<DeleteMyAccountOutput>(`/api/public/account`).then((data) => _knownEnums(data, {"props":{"deleted":{"enum":[true]}}}) as DeleteMyAccountOutput);
+}
+
 export interface GetMyProfileOutput {
   id: string;
   name: string | null;

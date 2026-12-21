@@ -286,3 +286,8 @@ export function validateComment(body: string): string | null {
   if (t.length > MAX_COMMENT_LENGTH) return `Comments can be up to ${MAX_COMMENT_LENGTH} characters.`;
   return null;
 }
+
+/** Deleting an account removes sign-in and everything except memories marked Legacy, which stay for designated contacts. */
+export function survivesAccountDeletion(privacy: string): boolean {
+  return privacy === "legacy";
+}

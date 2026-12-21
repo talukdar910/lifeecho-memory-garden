@@ -24,6 +24,7 @@ import { Route as AuthenticatedVideosRouteImport } from './routes/_authenticated
 import { Route as EchoMemberIdRouteImport } from './routes/echo.$memberId'
 import { Route as AuthenticatedArchiveIndexRouteImport } from './routes/_authenticated/archive.index'
 import { Route as AuthenticatedArchiveNumberRouteImport } from './routes/_authenticated/archive.$number'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicArchiveProfilesRouteImport } from './routes/api/public/archive-profiles'
 import { Route as ApiPublicCommunityFeedRouteImport } from './routes/api/public/community-feed'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
@@ -109,6 +110,11 @@ const AuthenticatedArchiveNumberRoute =
     path: '/archive/$number',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicArchiveProfilesRoute =
   ApiPublicArchiveProfilesRouteImport.update({
     id: '/api/public/archive-profiles',
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/archive-profiles': typeof ApiPublicArchiveProfilesRoute
   '/api/public/community-feed': typeof ApiPublicCommunityFeedRoute
   '/api/public/me': typeof ApiPublicMeRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/archive-profiles': typeof ApiPublicArchiveProfilesRoute
   '/api/public/community-feed': typeof ApiPublicCommunityFeedRoute
   '/api/public/me': typeof ApiPublicMeRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/_authenticated/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/_authenticated/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/archive-profiles': typeof ApiPublicArchiveProfilesRoute
   '/api/public/community-feed': typeof ApiPublicCommunityFeedRoute
   '/api/public/me': typeof ApiPublicMeRoute
@@ -241,6 +250,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
+    | '/api/public/account'
     | '/api/public/archive-profiles'
     | '/api/public/community-feed'
     | '/api/public/me'
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
+    | '/api/public/account'
     | '/api/public/archive-profiles'
     | '/api/public/community-feed'
     | '/api/public/me'
@@ -290,6 +301,7 @@ export interface FileRouteTypes {
     | '/_authenticated/videos'
     | '/echo/$memberId'
     | '/_authenticated/archive/$number'
+    | '/api/public/account'
     | '/api/public/archive-profiles'
     | '/api/public/community-feed'
     | '/api/public/me'
@@ -309,6 +321,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   EchoMemberIdRoute: typeof EchoMemberIdRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicArchiveProfilesRoute: typeof ApiPublicArchiveProfilesRoute
   ApiPublicCommunityFeedRoute: typeof ApiPublicCommunityFeedRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
@@ -426,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedArchiveNumberRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/archive-profiles': {
       id: '/api/public/archive-profiles'
       path: '/api/public/archive-profiles'
@@ -518,6 +538,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   EchoMemberIdRoute: EchoMemberIdRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicArchiveProfilesRoute: ApiPublicArchiveProfilesRoute,
   ApiPublicCommunityFeedRoute: ApiPublicCommunityFeedRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
