@@ -1,10 +1,13 @@
 import { Image } from "expo-image";
+import { Redirect, router } from "expo-router";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { readable } from "@/lib/layout";
 import { fonts, space } from "@/lib/theme";
+import { useSignedIn } from "@/lib/use-signed-in";
 
 const promises = [
   { title: "Stories, photos, videos and voices", detail: "Every memory of a life, kept in one place." },
@@ -15,6 +18,8 @@ const promises = [
 /** Opening screen: the emblem, the name and what Atternis Life keeps. */
 export default function OpeningScreen() {
   const insets = useSafeAreaInsets();
+  const signedIn = useSignedIn();
+  if (signedIn === "yes") return <Redirect href="/" />;
   return (
     <ScrollView
       className="flex-1 bg-background"
@@ -62,8 +67,11 @@ export default function OpeningScreen() {
       </View>
 
       <View className="flex-1" />
+      <Button className="mt-group" onPress={() => router.push("/sign-in")}>
+        Sign in
+      </Button>
       <Text
-        className="mt-group text-center text-muted-foreground"
+        className="mt-inset text-center text-muted-foreground"
         style={{ fontFamily: fonts.regular, fontSize: 15, lineHeight: 20 }}
       >
         Founded by Talukdar Mustofa Aazeen
