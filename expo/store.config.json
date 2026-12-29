@@ -8,5 +8,28 @@
         "fullDescription": "Atternis Life is a place to keep what matters most: your memories, your emotions and the lives you want to remember. Its tone is calm and personal, made for reflection rather than scrolling.\n\nWrite your memories\nStart a new entry with a title and your own words. Before you save, choose who can see it, so a private moment stays private and a shared story reaches the people you intend. Your entries are collected in a personal space called My memories.\n\nA Memory Archive for lives remembered\nThe archive holds memorials in the order they were entrusted to it. It is a quiet record for honoring family, friends and anyone whose story deserves to last.\n\nA community of shared stories\nThe Community tab shows memories that others have chosen to share. Reading them can be a way to find comfort, connection and perspective.\n\nSafety and control\nIf a memory doesn't belong, you can report it. You can also block a person, and their posts disappear from your feed without them being notified. A blocked list lets you review those choices at any time.\n\nYour account, your decision\nSign in with the same email and password you use on the Atternis Life website. A profile screen keeps your details together, and account deletion is available in the app if you decide to leave. Deletion cannot be undone.\n\nYour Life. Your Emotions. Your Legacy. Founded by Talukdar Mustofa Aazeen."
       }
     }
+  },
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Atternis Life",
+        "subtitle": "Preserving life's memories ",
+        "description": "Your life holds stories worth keeping. Atternis Life gives them a quiet, lasting place.\n\nWrite a memory, give it a title, and choose who can see it. Keep it private or share it with the community.\n\nHonor the people you love in the Memory Archive, where lives are remembered in the order they were entrusted.\n\nYour Memories\nCollect your own moments in one personal space and return to them whenever you wish.\n\nCommunity\nRead memories others have chosen to share. If something doesn't belong, you can report it. You can also block a person, and their memories no longer appear in your Community. They aren't told.\n\nYour Account\nSign in with the same email and password you use on the Atternis Life website. You can delete your account at any time from within the app.\n\nYour Life. Your Emotions. Your Legacy.",
+        "keywords": [
+          "remember",
+          "tribute",
+          "diary",
+          "family",
+          "keepsake",
+          "reflection",
+          "grief",
+          "heritage",
+          "write",
+          "private",
+          "loved"
+        ],
+        "promoText": "Preserve your memories, honor the people you love, and decide who gets to see each story."
+      }
+    }
   }
 }
