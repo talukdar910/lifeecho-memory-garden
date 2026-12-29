@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  # On Netlify, Nitro's `netlify` preset writes static assets to `dist` and the SSR server to
+  # `.netlify/functions-internal`. `dist/client` only exists in Lovable's own builds.
+  publish = "dist"
