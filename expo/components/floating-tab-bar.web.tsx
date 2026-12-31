@@ -182,7 +182,7 @@ export function FloatingTabBar({
                   </View>
                   <Text
                     numberOfLines={1}
-                    style={{ fontSize: 11, fontWeight: "600", color: tint }}
+                    style={{ fontSize: routes.length > 4 ? 10 : 11, fontWeight: "600", color: tint }}
                   >
                     {label}
                   </Text>

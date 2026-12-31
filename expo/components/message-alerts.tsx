@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { AppState } from "react-native";
 
 import { useToast } from "@/components/ui/Toast";
-import { listConversations } from "@/lib/api.gen";
+import { listConversations } from "@/lib/sample-data";
 import { messageAlertLine, newMessageAlerts } from "@/lib/message-alerts";
 import { useSignedIn } from "@/lib/use-signed-in";
 

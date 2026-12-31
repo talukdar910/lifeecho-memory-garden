@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { useNotificationPermission } from "@/lib/os/notifications";
 import { chatFromNotification, pushSupported, registerThisPhone, type PushChat } from "@/lib/push";
+import { useSampleData } from "@/lib/sample-data";
 import { useSignedIn } from "@/lib/use-signed-in";
 
 /**
@@ -11,7 +12,9 @@ import { useSignedIn } from "@/lib/use-signed-in";
  * are allowed, and opens the chat when a message notification is tapped.
  */
 export function PushNotifications() {
-  const signedIn = useSignedIn() === "yes";
+  // The made-up member in store screenshots has no phone to register.
+  const sample = useSampleData();
+  const signedIn = useSignedIn() === "yes" && !sample;
   const { allowed } = useNotificationPermission();
   const ready = useRootNavigationState()?.key != null;
   const pending = useRef<PushChat | null>(null);

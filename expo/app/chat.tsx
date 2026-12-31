@@ -10,15 +10,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import {
-  ApiError,
-  leaveConversation,
-  listConversationMembers,
-  listConversationMessages,
-  markConversationRead,
-  sendConversationMessage,
-  type ListConversationMessagesOutput,
-} from "@/lib/api.gen";
+import { ApiError, leaveConversation, markConversationRead, sendConversationMessage, type ListConversationMessagesOutput } from "@/lib/api.gen";
+import { listConversationMembers, listConversationMessages } from "@/lib/sample-data";
 import { readable } from "@/lib/layout";
 import { useHeaderOptions } from "@/lib/screen";
 import { symbolProps } from "@/lib/symbols";

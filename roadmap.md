@@ -52,5 +52,5 @@
 - [ ] Push notifications: check delivery on a real phone (waits on a new Android build and the website being published)
 - [ ] Later for messaging: photos in messages
 - [x] Google Play listing: store icon and banner made, messaging added to the store description
-- [ ] Google Play listing: phone screenshots with made-up people (2 to 8 needed; waits on the owner asking for them)
+- [x] Google Play listing: 7 phone screenshots with made-up members and memories (taken in Quick view; the sample mode opens with ?lovable-sample-data=1)
 - [ ] Google Play: owner starts the build from Publish → Play Store (Android) and finishes the release in Play Console
