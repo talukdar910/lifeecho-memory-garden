@@ -13,7 +13,6 @@ const memberLinks = [
   { to: "/community", label: "Community" },
   { to: "/archive", label: "Memory Archive" },
   { to: "/videos", label: "Living Videos" },
-  { to: "/dashboard", label: "My memories" },
   { to: "/verify", label: "Report a passing" },
   { to: "/profile", label: "Profile" },
 ] as const;

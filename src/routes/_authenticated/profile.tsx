@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { Camera, Heart, Loader2, Pencil, Sparkles, Users, X } from "lucide-react";
+import { Camera, ChevronRight, Eye, Loader2, Pencil, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,7 +12,8 @@ import { StatusBadge } from "@/components/lifeecho/status-badge";
 import { LegacyContacts } from "@/components/lifeecho/legacy-contacts";
 import { supabase } from "@/integrations/supabase/client";
 import { legacyContactsQuery, myMemoriesQuery, profileQuery, removeMedia, uploadFile, useMediaUrls } from "@/lib/archive";
-import { COUNTRIES, LANGUAGES } from "@/lib/locales";
+import { COUNTRIES, LANGUAGES, countryName } from "@/lib/locales";
+import cover from "@/assets/profile-cover.webp.asset.json";
 import { MAX_UPLOAD_BYTES, validateBirthDate } from "@/lib/memory-rules";
 
 export const Route = createFileRoute("/_authenticated/profile")({
@@ -54,11 +55,8 @@ function ProfilePage() {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(!!setup || !p?.avatar_url);
   const { data: memories } = useSuspenseQuery(myMemoriesQuery());
-  const { data: contacts } = useSuspenseQuery(legacyContactsQuery());
-  const milestones = memories
-    .filter((m) => m.memory_date)
-    .sort((a, b) => (a.memory_date! < b.memory_date! ? -1 : 1))
-    .slice(-6);
+  const recent = memories.slice(0, 5);
+  const firstName = (p?.full_name || p?.display_name || "").split(" ")[0] || "you";
   const { data: urls } = useMediaUrls([p?.avatar_url]);
   const preview = avatar ? URL.createObjectURL(avatar) : p?.avatar_url ? urls?.[p.avatar_url] : undefined;
 
@@ -101,67 +99,128 @@ function ProfilePage() {
     }
   }
 
+  async function changePicture(file: File | undefined) {
+    if (!file) return;
+    if (!file.type.startsWith("image/") || file.size > MAX_UPLOAD_BYTES)
+      return void toast.error("Your picture must be an image of 50 MB or less.");
+    setBusy(true);
+    try {
+      const avatar_url = await uploadFile(file, "avatar");
+      const { error } = await supabase.from("profiles").update({ avatar_url }).eq("id", me.userId);
+      if (error) throw error;
+      if (p?.avatar_url) await removeMedia([p.avatar_url]);
+      toast.success("Profile picture updated.");
+      await qc.invalidateQueries({ queryKey: ["profile"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not update your picture");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (!editing) {
+    const details = [
+      ["Country", p?.country ? countryName(p.country) : null],
+      ["Born", p?.date_of_birth ? new Date(`${p.date_of_birth}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : null],
+      ["Email", me.email],
+    ].filter((d): d is [string, string] => !!d[1]);
     return (
-      <div className="mx-auto max-w-2xl pb-12">
-        <div className="bg-gradient-to-b from-primary/80 to-primary/30 px-4 pb-28 pt-5 md:rounded-b-3xl">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-            <span />
-            <h1 className="text-xl font-semibold text-primary-foreground">Profile</h1>
-            <Button variant="ghost" className="min-h-11 justify-self-end rounded-full bg-primary-foreground/10 px-3 text-base text-primary-foreground" onClick={() => setEditing(true)}>
-              <Pencil /> Edit Profile
-            </Button>
-          </div>
-        </div>
-        <div className="relative mx-4 -mt-12 flow-root rounded-3xl bg-card px-5 pb-8 shadow-[var(--shadow-floating-post)]">
-          <div className="-mt-14 flex flex-col items-center text-center">
-            <div className="size-28 overflow-hidden rounded-full border-4 border-card bg-aurora">
-              {preview && <img src={preview} alt="Your profile picture" className="size-full object-cover" />}
+      <div className="profile-noir min-h-[calc(100dvh-4rem)] bg-background text-foreground">
+        <div className="mx-auto max-w-2xl pb-12">
+          <header className="relative overflow-hidden px-5 pt-4 text-center">
+            {/* The cover is part of the design and is the same for every member. */}
+            <img src={cover.url} alt="" aria-hidden draggable={false} fetchPriority="high" className="pointer-events-none absolute inset-x-0 top-0 h-72 w-full select-none object-cover opacity-60 md:mask-[linear-gradient(90deg,transparent,black_18%,black_82%,transparent)]" />
+            <div aria-hidden className="absolute inset-x-0 top-0 h-72 bg-linear-to-b from-transparent via-transparent to-background" />
+            <div className="relative">
+              <div className="flex justify-end">
+                <Button variant="ghost" className="min-h-11 rounded-full border border-border px-4 text-base text-primary" onClick={() => setEditing(true)}>
+                  <Pencil /> Edit Profile
+                </Button>
+              </div>
+              <label className="relative mx-auto mt-1 block size-44 cursor-pointer rounded-full">
+                <span className="profile-portrait block size-full overflow-hidden rounded-full border-2 border-background bg-card">
+                  {preview && <img src={preview} alt="Your profile picture" className="size-full object-cover" />}
+                </span>
+                <span className="absolute bottom-1 right-1 flex size-11 items-center justify-center rounded-full border border-primary/70 bg-background text-primary">
+                  {busy ? <Loader2 className="size-5 animate-spin" /> : <Camera className="size-5" />}
+                </span>
+                <input type="file" accept="image/*" className="sr-only" aria-label="Change profile picture" disabled={busy}
+                  onChange={(e) => { void changePicture(e.target.files?.[0]); e.target.value = ""; }} />
+              </label>
+              <h1 className="mt-5 text-4xl font-semibold text-primary">{p?.full_name || p?.display_name || "Your details"}</h1>
+              <div className="mt-2"><StatusBadge status={p?.status} /></div>
+              <svg aria-hidden viewBox="0 0 400 40" preserveAspectRatio="none" className="mt-4 h-9 w-full text-primary">
+                <defs>
+                  <linearGradient id="profile-chevron" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stopColor="currentColor" stopOpacity="0" />
+                    <stop offset="0.5" stopColor="currentColor" />
+                    <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <polygon points="0,2 200,30 400,2 200,38" fill="url(#profile-chevron)" />
+              </svg>
             </div>
-            <h2 className="mt-3 text-3xl font-bold text-primary">{p?.full_name || p?.display_name || "Your details"}</h2>
-            <div className="mt-2"><StatusBadge status={p?.status} /></div>
-          </div>
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-gradient-to-br from-primary to-primary/70 p-4 text-primary-foreground">
-              <div className="flex items-center justify-between text-sm opacity-90">Memories <Heart className="size-4" /></div>
-              <p className="mt-2 text-3xl font-semibold">{memories.length.toLocaleString()}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-background p-4">
-              <div className="flex items-center justify-between text-sm text-muted-foreground">Legacy contacts <Users className="size-4" /></div>
-              <p className="mt-2 text-3xl font-semibold text-primary">{contacts.length}</p>
-            </div>
-          </div>
-          <section className="mt-7">
-            <h3 className="text-xl font-semibold">About {(p?.full_name || p?.display_name || "").split(" ")[0] || "you"}</h3>
-            <p className="mt-2 whitespace-pre-line leading-[var(--body-leading)] text-muted-foreground">
-              {p?.bio || "Add a few words about yourself with Edit Profile."}
-            </p>
-          </section>
-          <section className="mt-7">
-            <h3 className="text-xl font-semibold">Personal milestones</h3>
-            {milestones.length ? (
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {milestones.map((m) => (
-                  <div key={m.id} className="flex min-h-32 flex-col justify-between rounded-2xl bg-gradient-to-br from-primary to-primary/70 p-4 text-primary-foreground">
-                    <span className="flex size-10 items-center justify-center rounded-full bg-primary-foreground/15"><Sparkles className="size-5" /></span>
-                    <div className="min-w-0">
-                      <p className="line-clamp-2 font-semibold leading-tight">{m.title}</p>
-                      <p className="text-sm opacity-80">{m.memory_date!.slice(0, 4)}</p>
-                    </div>
+          </header>
+
+          <nav aria-label="Profile sections" className="mt-3 flex flex-col items-center text-xl">
+            <a href="#profile-memories" className="flex min-h-11 items-center px-4 text-foreground">Memories</a>
+            <a href="#legacy-contacts" className="flex min-h-11 items-center px-4 text-muted-foreground hover:text-foreground">Legacy Contacts</a>
+            <Link to="/echo/$memberId" params={{ memberId: me.userId }} className="flex min-h-11 items-center gap-2 px-4 text-muted-foreground hover:text-foreground">
+              <Eye className="size-5" /> View Profile
+            </Link>
+          </nav>
+
+          <div className="px-6">
+            <section className="mt-6">
+              <h2 className="text-2xl font-medium text-primary">About {firstName}</h2>
+              <p className="mt-2 whitespace-pre-line text-lg leading-snug">
+                {p?.bio || "Add a few words about yourself with Edit Profile."}
+              </p>
+              <dl className="mt-4 grid gap-1">
+                {details.map(([k, v]) => (
+                  <div key={k} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3">
+                    <dt className="text-muted-foreground">{k}</dt>
+                    <dd className="truncate">{v}</dd>
                   </div>
                 ))}
-              </div>
-            ) : (
-              <p className="mt-2 text-muted-foreground">Memories you add with a date will appear here as milestones.</p>
-            )}
-          </section>
+              </dl>
+            </section>
+
+            <section id="profile-memories" className="mt-9 scroll-mt-24">
+              <h2 className="text-2xl font-medium text-primary">Memories</h2>
+              {recent.length ? (
+                <ul className="mt-2 divide-y divide-border">
+                  {recent.map((m) => (
+                    <li key={m.id}>
+                      <Link to="/dashboard" className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-lg leading-tight">{m.title}</p>
+                          <p className="truncate text-sm capitalize text-muted-foreground">
+                            {[m.memory_date?.slice(0, 4), m.privacy === "private" ? "Only me" : m.privacy].filter(Boolean).join(" · ")}
+                          </p>
+                        </div>
+                        <ChevronRight className="size-5 text-muted-foreground" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-muted-foreground">Your memories will appear here once you add the first one.</p>
+              )}
+              <Button asChild variant="ghost" className="mt-4 h-12 w-full rounded-full border border-border text-lg text-primary">
+                <Link to="/dashboard">{memories.length ? `Open all ${memories.length.toLocaleString()} memories` : "Add your first memory"}</Link>
+              </Button>
+            </section>
+
+            <LegacyContacts ownEmail={me.email} locked={p?.status === "deceased"} />
+          </div>
         </div>
-        <div className="px-5"><LegacyContacts ownEmail={me.email} locked={p?.status === "deceased"} /></div>
       </div>
     );
   }
 
   return (
+    <div className="profile-noir min-h-[calc(100dvh-4rem)] bg-background text-foreground">
     <div className="mx-auto max-w-2xl px-5 py-12">
       {!setup && (
         <Button variant="ghost" size="sm" className="mb-4" onClick={() => {
@@ -190,7 +249,7 @@ function ProfilePage() {
         <h1 className="text-4xl font-semibold">{fullName || "Your details"}</h1>
         <StatusBadge status={p?.status} />
       </div>
-      <form onSubmit={save} className="glass-panel mt-8 grid gap-5 rounded-3xl p-6 md:p-8">
+      <form onSubmit={save} className="mt-8 grid gap-5 rounded-3xl border border-border bg-card p-6 md:p-8">
         <label className="group flex cursor-pointer items-center gap-4">
           <span className="relative size-24 overflow-hidden rounded-full bg-aurora">
             {preview && <img src={preview} alt="Your profile picture" className="size-full object-cover" />}
@@ -228,7 +287,7 @@ function ProfilePage() {
               <SelectTrigger className="h-11" aria-label="Country">
                 <SelectValue placeholder="Choose country" />
               </SelectTrigger>
-              <SelectContent className="max-h-72">
+              <SelectContent className="profile-noir max-h-72">
                 {COUNTRIES.map((c) => (
                   <SelectItem key={c.code} value={c.code}>
                     {c.name}
@@ -244,7 +303,7 @@ function ProfilePage() {
             <SelectTrigger className="h-11" aria-label="Reading language">
               <SelectValue placeholder="Choose language" />
             </SelectTrigger>
-            <SelectContent className="max-h-72">
+            <SelectContent className="profile-noir max-h-72">
               {LANGUAGES.map((l) => (
                 <SelectItem key={l.code} value={l.code}>
                   {l.name}
@@ -263,6 +322,7 @@ function ProfilePage() {
         </Button>
       </form>
       {!setup && <LegacyContacts ownEmail={me.email} locked={p?.status === "deceased"} />}
+    </div>
     </div>
   );
 }

@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { BookOpen, Clapperboard, Landmark, User, Users } from "lucide-react";
+import { Clapperboard, Landmark, User, Users } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 
 const tabs = [
   { to: "/community", label: "Community", icon: Users },
   { to: "/archive", label: "Archive", icon: Landmark },
   { to: "/videos", label: "Videos", icon: Clapperboard },
-  { to: "/dashboard", label: "Memories", icon: BookOpen },
   { to: "/profile", label: "Profile", icon: User },
 ] as const;
 
@@ -20,7 +19,7 @@ export function MobileTabBar() {
       className="tab-bar fixed inset-x-0 bottom-0 z-40 select-none lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <div className="mx-auto grid h-[4.5rem] max-w-xl grid-cols-5 px-1">
+      <div className="mx-auto grid h-[4.5rem] max-w-xl grid-cols-4 px-1">
         {tabs.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}

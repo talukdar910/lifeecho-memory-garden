@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { Hourglass, Loader2, Trash2, UserPlus } from "lucide-react";
+import { CirclePlus, Loader2, Trash2, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +16,7 @@ export function LegacyContacts({ ownEmail, locked }: { ownEmail: string; locked?
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
+  const [adding, setAdding] = useState(false);
 
   async function add(e: FormEvent) {
     e.preventDefault();
@@ -32,6 +33,7 @@ export function LegacyContacts({ ownEmail, locked }: { ownEmail: string; locked?
       if (error) throw error;
       setName("");
       setEmail("");
+      setAdding(false);
       toast.success("Legacy contact added.");
       await qc.invalidateQueries({ queryKey: ["legacy-contacts"] });
     } catch (err) {
@@ -49,60 +51,67 @@ export function LegacyContacts({ ownEmail, locked }: { ownEmail: string; locked?
   }
 
   return (
-    <section id="legacy-contacts" className="glass-panel mt-8 scroll-mt-24 rounded-3xl p-6 md:p-8">
-      <div className="flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-full bg-aurora text-primary-foreground">
-          <Hourglass className="size-5" />
-        </span>
-        <div>
-          <h2 className="text-2xl font-semibold">Legacy contacts</h2>
-          <p className="text-sm text-muted-foreground">
-            Only these people can open your Legacy memories, and only after your passing is formally verified.
-          </p>
-        </div>
-      </div>
+    <section id="legacy-contacts" className="mt-9 scroll-mt-24">
+      <h2 className="text-2xl font-medium text-primary">Legacy Contacts</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Only these people can open your Legacy memories, and only after your passing is formally verified.
+      </p>
 
       {contacts.length > 0 ? (
-        <ul className="mt-6 divide-y divide-border rounded-2xl border border-border">
-          {contacts.map((c) => (
-            <li key={c.id} className="flex items-center justify-between gap-3 px-4 py-3">
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium">{c.contact_name || c.contact_email}</p>
-                {c.contact_name && <p className="truncate text-xs text-muted-foreground">{c.contact_email}</p>}
-              </div>
-              {!locked && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="size-8 text-muted-foreground hover:text-destructive"
-                  onClick={() => remove(c.id)}
-                  aria-label={`Remove ${c.contact_name || c.contact_email}`}
-                >
-                  <Trash2 />
-                </Button>
-              )}
-            </li>
-          ))}
+        <ul className="mt-4 divide-y divide-border">
+          {contacts.map((c) => {
+            const label = c.contact_name || c.contact_email;
+            return (
+              <li key={c.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-3">
+                <span aria-hidden className="flex size-12 items-center justify-center rounded-full border border-primary/70 bg-card text-lg font-semibold text-primary">
+                  {label.trim().charAt(0).toUpperCase()}
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-lg leading-tight">{label}</p>
+                  {c.contact_name && <p className="truncate text-sm text-muted-foreground">{c.contact_email}</p>}
+                </div>
+                {!locked && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-11 text-muted-foreground hover:text-destructive"
+                    onClick={() => remove(c.id)}
+                    aria-label={`Remove ${label}`}
+                  >
+                    <Trash2 />
+                  </Button>
+                )}
+              </li>
+            );
+          })}
         </ul>
       ) : (
-        <p className="mt-6 rounded-2xl border border-dashed border-border px-4 py-5 text-sm text-muted-foreground">
-          No legacy contacts yet. Add the family members or friends you trust.
-        </p>
+        <p className="mt-4 text-muted-foreground">No legacy contacts yet. Add the family members or friends you trust.</p>
       )}
 
-      {!locked && (
-        <form onSubmit={add} className="mt-6 grid gap-3 sm:grid-cols-[1fr_1.3fr_auto] sm:items-end">
+      {!locked && !adding && (
+        <Button variant="hero" className="mt-5 h-12 w-full rounded-full text-lg" onClick={() => setAdding(true)}>
+          <CirclePlus /> Add Legacy Contact
+        </Button>
+      )}
+      {!locked && adding && (
+        <form onSubmit={add} className="mt-5 grid gap-3 rounded-2xl border border-border bg-card p-4">
           <div className="grid gap-2">
             <Label htmlFor="lc-name">Name (optional)</Label>
-            <Input id="lc-name" value={name} onChange={(e) => setName(e.target.value)} className="h-11" placeholder="Amira" />
+            <Input id="lc-name" value={name} onChange={(e) => setName(e.target.value)} className="h-11" />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="lc-email">Their email</Label>
-            <Input id="lc-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="h-11" placeholder="amira@example.com" />
+            <Input id="lc-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="h-11" />
           </div>
-          <Button type="submit" variant="hero" className="h-11 rounded-full" disabled={busy}>
-            {busy ? <Loader2 className="animate-spin" /> : <UserPlus />} Add
-          </Button>
+          <div className="grid grid-cols-2 gap-3">
+            <Button type="button" variant="ghost" className="h-11 rounded-full" onClick={() => setAdding(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="hero" className="h-11 rounded-full" disabled={busy}>
+              {busy ? <Loader2 className="animate-spin" /> : <UserPlus />} Add
+            </Button>
+          </div>
         </form>
       )}
       <p className="mt-4 text-xs text-muted-foreground">
