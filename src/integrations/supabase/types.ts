@@ -621,6 +621,30 @@ export type Database = {
           },
         ]
       }
+      message_pushes: {
+        Row: {
+          created_at: string
+          message_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          message_id: string
+        }
+        Update: {
+          created_at?: string
+          message_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_pushes_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: true
+            referencedRelation: "messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       message_reports: {
         Row: {
           created_at: string
@@ -751,6 +775,31 @@ export type Database = {
         }
         Relationships: []
       }
+      push_devices: {
+        Row: {
+          created_at: string
+          platform: string
+          token: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          platform: string
+          token: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          platform?: string
+          token?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -801,6 +850,18 @@ export type Database = {
         Returns: boolean
       }
       can_view_media: { Args: { _path: string }; Returns: boolean }
+      claim_message_push: {
+        Args: { _message: string; _sender: string }
+        Returns: {
+          body: string
+          conversation_id: string
+          group_title: string
+          is_group: boolean
+          sender_id: string
+          sender_name: string
+          token: string
+        }[]
+      }
       community_feed: {
         Args: { _before?: string; _limit?: number }
         Returns: {
@@ -940,6 +1001,11 @@ export type Database = {
           status: string
         }[]
       }
+      register_push_device: {
+        Args: { _platform: string; _token: string }
+        Returns: undefined
+      }
+      remove_push_device: { Args: { _token: string }; Returns: undefined }
       report_memory: {
         Args: { _memory_id: string; _reason: string }
         Returns: undefined

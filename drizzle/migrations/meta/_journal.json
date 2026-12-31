@@ -92,6 +92,13 @@
       "when": 1798736586922,
       "tag": "0012_add_group_members",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798739152291,
+      "tag": "0013_message_push_devices",
+      "breakpoints": true
     }
   ]
 }
