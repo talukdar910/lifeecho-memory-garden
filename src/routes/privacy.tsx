@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/site";
 
 const URL = siteUrl("/privacy");
 const TITLE = "Privacy Policy — Atternis Life";
-const DESC = "What Atternis Life keeps, who can see your memories, and how to delete your account and data on the website and in the phone app.";
+const DESC = "What Atternis Life keeps, who can see your memories and messages, and how to delete your account and data on the website and in the phone app.";
 const CONTACT = "mustofaaazeenfr@gmail.com";
 
 const sections: { title: string; body: string[] }[] = [
@@ -13,6 +13,8 @@ const sections: { title: string; body: string[] }[] = [
       "Your account details: full name, email address, date of birth, country and profile picture.",
       "The memories you add: their text, photos, videos and audio, with the visibility you choose for each one.",
       "What you do with other members' public memories: likes, comments, reports, and the members you block.",
+      "Your private messages: the text you send in private and group chats, who is in each chat, when messages were sent and whether you have read them.",
+      "In the phone app, if you turn on notifications: a notification identifier for your phone, so that new-message notifications can reach it. It is removed when you sign out or delete your account.",
     ],
   },
   {
@@ -24,6 +26,14 @@ const sections: { title: string; body: string[] }[] = [
     ],
   },
   {
+    title: "Who can see your messages",
+    body: [
+      "Messages are visible only to the members of that chat. Someone added to a group later sees its messages from the moment they joined.",
+      "If a member reports a message, the Atternis Life team can read the reported message to review it.",
+      "When a new message arrives, a notification with the sender's name and the start of the message is delivered to the recipient's phone through Google's Firebase Cloud Messaging service.",
+    ],
+  },
+  {
     title: "How your information is used",
     body: [
       "Your information is used to run Atternis Life: to sign you in, show your memories to the people you chose, and keep the community safe.",
@@ -32,10 +42,21 @@ const sections: { title: string; body: string[] }[] = [
     ],
   },
   {
+    title: "Other services and visit statistics",
+    body: [
+      "If you sign in with Google or Apple, that service confirms who you are and shares your name and email address with Atternis Life.",
+      "The website loads its typeface from Google Fonts, so your browser contacts Google when a page opens.",
+      "We use Lovable's analytics to see how the website is used. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify visitors. Lovable collects this data for us. Lovable's privacy policy at lovable.dev/privacy explains how it handles it.",
+      "It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year.",
+      "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.",
+      "Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.",
+    ],
+  },
+  {
     title: "Deleting your account and data",
     body: [
       "In the phone app: open Profile, choose Delete account, and confirm. On the website, write to the address below from the email address of your account.",
-      "Deleting your account ends sign-in and removes your Only me and Public memories with their photos, videos and audio, and your likes, comments and contributions to memorials.",
+      "Deleting your account ends sign-in and removes your Only me and Public memories with their photos, videos and audio, your likes, comments and contributions to memorials, the messages you sent, and your phone's notification identifier.",
       "Memories you marked Legacy are kept for the contacts you designated. To have these removed as well, change them to Only me before deleting your account, or write to the address below.",
     ],
   },

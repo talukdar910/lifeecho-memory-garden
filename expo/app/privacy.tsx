@@ -23,8 +23,12 @@ const sections = [
     body: "Likes and comments you leave on public memories are kept with those memories. Reports go to the Atternis Life team. Members you block are known only to you.",
   },
   {
+    title: "Messages and notifications",
+    body: "Messages are kept so the members of a chat can read them, and only they can. A reported message can be read by the Atternis Life team. If you turn on notifications, a notification identifier for this phone is kept until you sign out or delete your account.",
+  },
+  {
     title: "Deleting your account",
-    body: "You can delete your account from your profile. Sign-in ends and your Only me and Public memories, likes and comments are removed. Memories you marked Legacy are kept for your designated contacts.",
+    body: "You can delete your account from your profile. Sign-in ends and your Only me and Public memories, likes, comments and sent messages are removed. Memories you marked Legacy are kept for your designated contacts.",
   },
 ];
 
