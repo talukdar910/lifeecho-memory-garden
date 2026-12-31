@@ -1859,6 +1859,48 @@
       }
     },
     {
+      "name": "registerPushDevice",
+      "method": "POST",
+      "path": "/api/public/push-devices",
+      "file": "src/routes/api/public/push-devices.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 4096
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "android"
+            ]
+          }
+        },
+        "required": [
+          "token",
+          "platform"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "removeLegacyContact",
       "method": "DELETE",
       "path": "/api/public/legacy-contacts",
@@ -1876,6 +1918,41 @@
         },
         "required": [
           "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removePushDevice",
+      "method": "DELETE",
+      "path": "/api/public/push-devices",
+      "file": "src/routes/api/public/push-devices.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "token"
         ]
       },
       "output": {
@@ -2369,7 +2446,8 @@
     "src/assets/sample-candlelight.mp4.asset.json": "sha256:142ec1db0ddbaa1f0121358e2b3b826fa29b0752c31f13c0a8a5496fa6b65809",
     "src/assets/sample-chapel.mp4.asset.json": "sha256:6adc3e56facb3121dc08ced79b3ef755bb269920ec01bdb8a142207204e2a976",
     "src/assets/sample-faded.mp4.asset.json": "sha256:14bc7b5da9d2feadf5e5289020e6843338242c2cb15348daaabd5847cd939740",
-    "src/lib/account-deletion.server.ts": "sha256:1459f618cea47acde499200c3fa3690616e2d1f499ccf8b8508e95c6419cc714",
+    "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
+    "src/lib/account-deletion.server.ts": "sha256:9c9ef8015790e62e26d9a20400ed20811df903451c4c0ef28261503f488d9bef",
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/memory.ts": "sha256:ea0b548cf88fdf6e282bede4aded61932d909c95832b3efd277a289ed5c7560b",
@@ -2377,6 +2455,7 @@
     "src/lib/locales.ts": "sha256:0622be58b43663dfb4e99415367d30af36aa455393dccda7dd15e1d2f9a6dddd",
     "src/lib/media-links.ts": "sha256:faf31cf7d5888b9fa4f4071bc43bb1a90357e266df6b243b40afc94b9aa94a90",
     "src/lib/memory-rules.ts": "sha256:a06865084eb4ec4cec72b2c779325f801107c3d1f0bc13e2c3bf4e12245c6048",
+    "src/lib/message-push.server.ts": "sha256:97ce0084482d161f5ca5095df7ce6d4f0db27b66790c5f9e82bc411c7e519448",
     "src/lib/message-rules.ts": "sha256:1fb9f0d70005d850c1a45da920142fc1f484a0f96d1f7b58b082481a312322d1",
     "src/lib/sample-videos.ts": "sha256:479445efbbbd334da519e6cd9136b08b23ef77f31424d252abe542ee62761981",
     "src/lib/site.ts": "sha256:2d429c28294facb9ab9b171ce3cd3bc7f065cb29d36e5ca18dff75a6eddaa728",
@@ -2386,7 +2465,7 @@
     "src/routes/api/public/archive-profile.ts": "sha256:f60fe288cde4dbcd2658c77b695bf481531cd5c813a093ab86642d0c88efb23c",
     "src/routes/api/public/archive-profiles.ts": "sha256:c79af0c746408aad392dd6c209942b07383003451cada0cb5c014a8ce3a591bd",
     "src/routes/api/public/community-feed.ts": "sha256:2655f79a88fc95d5939fb1ca1bcd99e5795c6269187f0571cc392fa03643aa8a",
-    "src/routes/api/public/conversation-messages.ts": "sha256:11e85872c9935d2c735dc4d0660ff4fba1ab99f8f863accd49786383f3a03290",
+    "src/routes/api/public/conversation-messages.ts": "sha256:d1e3e9fbdd79b28459cc20ac7db09fb885a67f255178d2a3630c8b29981fbbe0",
     "src/routes/api/public/conversation-read.ts": "sha256:31c42d8583e7b4167dd6f9d52c57dec788a82eb0d1b5aa26078321cb9fc27326",
     "src/routes/api/public/conversations.$id.ts": "sha256:fda439c70f0c3fd4053d53d3e58464a14bb436c42784aea63c528d04dc22bc48",
     "src/routes/api/public/conversations.ts": "sha256:8be94c5e568e2bc07d4a576b92ed7b6f8674e8b19585c083c99107c3903f6755",
@@ -2402,6 +2481,7 @@
     "src/routes/api/public/messageable-members.ts": "sha256:6501945d5947a60728517ce06872b029342c956484eb314c61f5afc9bc55717b",
     "src/routes/api/public/my-memories.$id.ts": "sha256:3ed856dd4e06f3b7ae144ed02bcc31569b9c68be3900d8bbe0ca48daf2cee86f",
     "src/routes/api/public/my-memories.ts": "sha256:888a43cfb200926648796a953add0b058680c8bc7359b801711adfa9e33682af",
+    "src/routes/api/public/push-devices.ts": "sha256:f6c9276fa59188f1cf40f569cc29fd7b91f5a645ea39e99d4b56be7abdde32f6",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
     "src/start.ts": "sha256:f3679c32558fb8ae503ed1d14393d10d7b8f13124769fe6cd00a862a18414679"
   }

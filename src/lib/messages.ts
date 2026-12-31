@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { infiniteQueryOptions, queryOptions, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { notifyNewMessage } from "@/lib/message-push.functions";
 import type { Database } from "@/integrations/supabase/types";
 
 type Fn = Database["public"]["Functions"];
@@ -73,8 +74,10 @@ export async function startConversation(memberIds: string[], title: string | nul
 }
 
 export async function sendMessage(conversationId: string, body: string) {
-  const { error } = await supabase.rpc("send_message", { _conversation: conversationId, _body: body });
+  const { data, error } = await supabase.rpc("send_message", { _conversation: conversationId, _body: body });
   if (error) throw error;
+  // Phone notifications for the others in the chat; the message is sent either way.
+  void notifyNewMessage({ data: { messageId: data } }).catch(() => undefined);
 }
 
 export async function markConversationRead(conversationId: string) {

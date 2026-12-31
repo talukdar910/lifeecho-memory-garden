@@ -426,6 +426,17 @@ export function markConversationRead(input: MarkConversationReadInput): Promise<
   return api.post<MarkConversationReadOutput>(`/api/public/conversation-read`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as MarkConversationReadOutput);
 }
 
+export interface RegisterPushDeviceInput {
+  token: string;
+  platform: "android";
+}
+export interface RegisterPushDeviceOutput {
+  ok: true | "__unknown__";
+}
+export function registerPushDevice(input: RegisterPushDeviceInput): Promise<RegisterPushDeviceOutput> {
+  return api.post<RegisterPushDeviceOutput>(`/api/public/push-devices`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as RegisterPushDeviceOutput);
+}
+
 export interface RemoveLegacyContactInput {
   id: string;
 }
@@ -434,6 +445,16 @@ export interface RemoveLegacyContactOutput {
 }
 export function removeLegacyContact(input: RemoveLegacyContactInput): Promise<RemoveLegacyContactOutput> {
   return api.delete<RemoveLegacyContactOutput>(`/api/public/legacy-contacts` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as RemoveLegacyContactOutput);
+}
+
+export interface RemovePushDeviceInput {
+  token: string;
+}
+export interface RemovePushDeviceOutput {
+  ok: true | "__unknown__";
+}
+export function removePushDevice(input: RemovePushDeviceInput): Promise<RemovePushDeviceOutput> {
+  return api.delete<RemovePushDeviceOutput>(`/api/public/push-devices` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as RemovePushDeviceOutput);
 }
 
 export interface ReportMemoryInput {

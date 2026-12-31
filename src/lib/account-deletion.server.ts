@@ -49,6 +49,7 @@ export async function deleteMemberAccount(userId: string): Promise<{ keptLegacyM
     supabaseAdmin.from("memory_comments").delete().eq("author_id", userId),
     supabaseAdmin.from("member_blocks").delete().eq("blocker_id", userId),
     supabaseAdmin.from("member_blocks").delete().eq("blocked_id", userId),
+    supabaseAdmin.from("push_devices").delete().eq("user_id", userId),
   ]) {
     const { error } = await step;
     if (error) throw error;

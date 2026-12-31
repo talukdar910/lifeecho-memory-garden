@@ -4,6 +4,7 @@ import { z } from "zod/v4";
 import { apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
 import { ChatMessage } from "@/lib/api-schemas/message";
 import { signMediaPaths } from "@/lib/media-links";
+import { pushNewMessage } from "@/lib/message-push.server";
 import { MAX_MESSAGE_LENGTH } from "@/lib/message-rules";
 
 const PAGE_SIZE = 50;
@@ -43,10 +44,11 @@ export const Route = createFileRoute("/api/public/conversation-messages")({
         name: "sendConversationMessage",
         input: z.object({ conversationId: z.uuid(), body: z.string().trim().min(1).max(MAX_MESSAGE_LENGTH) }),
         output: z.object({ messageId: z.uuid() }),
-        handler: async ({ input, supabase }) => {
+        handler: async ({ input, supabase, userId }) => {
           const { data, error } = await supabase.rpc("send_message", { _conversation: input.conversationId, _body: input.body });
           if (error?.code === "42501") throw apiError(403, "This member can no longer receive messages");
           if (error) throw error;
+          if (userId) await pushNewMessage(data, userId);
           return { messageId: data };
         },
       }),

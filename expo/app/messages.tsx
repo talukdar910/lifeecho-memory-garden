@@ -9,6 +9,8 @@ import { ListMessage, ListSkeleton } from "@/components/list-states";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { listConversations, type ListConversationsOutput } from "@/lib/api.gen";
+import { useNotificationPermission } from "@/lib/os/notifications";
+import { prepareMessageChannel, pushSupported } from "@/lib/push";
 import { readable } from "@/lib/layout";
 import { useHeaderOptions } from "@/lib/screen";
 import { symbolProps } from "@/lib/symbols";
@@ -59,6 +61,7 @@ export default function MessagesScreen() {
         data={conversations}
         keyExtractor={(c) => c.id}
         contentContainerStyle={{ ...readable, padding: space.margin, gap: space.stack }}
+        ListHeaderComponent={status === "ready" ? <NotificationsPrompt /> : undefined}
         ListEmptyComponent={
           status === "loading" ? (
             <ListSkeleton rows={4} />
@@ -83,6 +86,29 @@ export default function MessagesScreen() {
           <Button onPress={() => router.push("/new-chat")}>New chat</Button>
         </View>
       </View>
+    </View>
+  );
+}
+
+/** Asked here, where its use is plain: on the phone, a card offers notifications until the member decides. */
+function NotificationsPrompt() {
+  const { state, ask, openSettings } = useNotificationPermission();
+  if (!pushSupported || (state !== "undetermined" && state !== "denied")) return null;
+  const denied = state === "denied";
+  return (
+    <View className="gap-stack rounded-2xl border-hairline border-border bg-card p-[16px]">
+      <Text face="display">Know when someone writes to you</Text>
+      <Text className="text-muted-foreground">
+        {denied
+          ? "Notifications are turned off for Atternis Life. Turn them on in your phone's settings to hear about new messages."
+          : "Get a notification when a new message arrives, even when the app is closed."}
+      </Text>
+      <Button
+        variant="tinted"
+        onPress={() => (denied ? void openSettings() : void prepareMessageChannel().then(ask).catch(() => undefined))}
+      >
+        {denied ? "Open settings" : "Turn on notifications"}
+      </Button>
     </View>
   );
 }

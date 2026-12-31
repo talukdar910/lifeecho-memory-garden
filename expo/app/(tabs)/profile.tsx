@@ -11,6 +11,7 @@ import { getMyProfile, type GetMyProfileOutput } from "@/lib/api.gen";
 import { countryName } from "@/lib/countries";
 import { formatDate } from "@/lib/format";
 import { useTabContentStyle } from "@/lib/screen";
+import { forgetThisPhone } from "@/lib/push";
 import { signOut } from "@/lib/supabase-auth";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
@@ -43,7 +44,7 @@ export default function ProfileScreen() {
     { label: "Legacy contacts", onPress: () => router.push("/legacy-contacts"), destructive: false },
     { label: "Blocked members", onPress: () => router.push("/blocked"), destructive: false },
     { label: "Privacy", onPress: () => router.push("/privacy"), destructive: false },
-    { label: "Sign out", onPress: () => void signOut(), destructive: false },
+    { label: "Sign out", onPress: () => void forgetThisPhone().catch(() => undefined).then(signOut), destructive: false },
     { label: "Delete account", onPress: () => router.push("/delete-account"), destructive: true },
   ];
 

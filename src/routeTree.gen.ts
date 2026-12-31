@@ -46,6 +46,7 @@ import { Route as ApiPublicMemoryReportsRouteImport } from './routes/api/public/
 import { Route as ApiPublicMessageReportsRouteImport } from './routes/api/public/message-reports'
 import { Route as ApiPublicMessageableMembersRouteImport } from './routes/api/public/messageable-members'
 import { Route as ApiPublicMyMemoriesRouteImport } from './routes/api/public/my-memories'
+import { Route as ApiPublicPushDevicesRouteImport } from './routes/api/public/push-devices'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
 import { Route as ApiPublicMyMemoriesIdRouteImport } from './routes/api/public/my-memories.$id'
@@ -242,6 +243,11 @@ const ApiPublicMyMemoriesRoute = ApiPublicMyMemoriesRouteImport.update({
   path: '/api/public/my-memories',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPushDevicesRoute = ApiPublicPushDevicesRouteImport.update({
+  id: '/api/public/push-devices',
+  path: '/api/public/push-devices',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -294,6 +300,7 @@ export interface FileRoutesByFullPath {
   '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
   '/api/public/messageable-members': typeof ApiPublicMessageableMembersRoute
   '/api/public/my-memories': typeof ApiPublicMyMemoriesRouteWithChildren
+  '/api/public/push-devices': typeof ApiPublicPushDevicesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/archive/': typeof AuthenticatedArchiveIndexRoute
   '/messages/': typeof AuthenticatedMessagesIndexRoute
@@ -335,6 +342,7 @@ export interface FileRoutesByTo {
   '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
   '/api/public/messageable-members': typeof ApiPublicMessageableMembersRoute
   '/api/public/my-memories': typeof ApiPublicMyMemoriesRouteWithChildren
+  '/api/public/push-devices': typeof ApiPublicPushDevicesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/archive': typeof AuthenticatedArchiveIndexRoute
   '/messages': typeof AuthenticatedMessagesIndexRoute
@@ -378,6 +386,7 @@ export interface FileRoutesById {
   '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
   '/api/public/messageable-members': typeof ApiPublicMessageableMembersRoute
   '/api/public/my-memories': typeof ApiPublicMyMemoriesRouteWithChildren
+  '/api/public/push-devices': typeof ApiPublicPushDevicesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/archive/': typeof AuthenticatedArchiveIndexRoute
   '/_authenticated/messages/': typeof AuthenticatedMessagesIndexRoute
@@ -421,6 +430,7 @@ export interface FileRouteTypes {
     | '/api/public/message-reports'
     | '/api/public/messageable-members'
     | '/api/public/my-memories'
+    | '/api/public/push-devices'
     | '/api/public/version'
     | '/archive/'
     | '/messages/'
@@ -462,6 +472,7 @@ export interface FileRouteTypes {
     | '/api/public/message-reports'
     | '/api/public/messageable-members'
     | '/api/public/my-memories'
+    | '/api/public/push-devices'
     | '/api/public/version'
     | '/archive'
     | '/messages'
@@ -504,6 +515,7 @@ export interface FileRouteTypes {
     | '/api/public/message-reports'
     | '/api/public/messageable-members'
     | '/api/public/my-memories'
+    | '/api/public/push-devices'
     | '/api/public/version'
     | '/_authenticated/archive/'
     | '/_authenticated/messages/'
@@ -539,6 +551,7 @@ export interface RootRouteChildren {
   ApiPublicMessageReportsRoute: typeof ApiPublicMessageReportsRoute
   ApiPublicMessageableMembersRoute: typeof ApiPublicMessageableMembersRoute
   ApiPublicMyMemoriesRoute: typeof ApiPublicMyMemoriesRouteWithChildren
+  ApiPublicPushDevicesRoute: typeof ApiPublicPushDevicesRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -803,6 +816,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMyMemoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/push-devices': {
+      id: '/api/public/push-devices'
+      path: '/api/public/push-devices'
+      fullPath: '/api/public/push-devices'
+      preLoaderRoute: typeof ApiPublicPushDevicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -910,6 +930,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMessageReportsRoute: ApiPublicMessageReportsRoute,
   ApiPublicMessageableMembersRoute: ApiPublicMessageableMembersRoute,
   ApiPublicMyMemoriesRoute: ApiPublicMyMemoriesRouteWithChildren,
+  ApiPublicPushDevicesRoute: ApiPublicPushDevicesRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
