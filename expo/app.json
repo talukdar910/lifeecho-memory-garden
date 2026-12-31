@@ -40,6 +40,7 @@
     ],
     "android": {
       "package": "app.atternislife.cvddh4",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"

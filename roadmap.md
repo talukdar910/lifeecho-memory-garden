@@ -48,5 +48,6 @@
 - [x] Add people to an existing group (website and phone app); newcomers see messages from when they joined
 - [x] New-message alerts inside the website and phone app
 - [x] Phone push notifications for new messages through Firebase Cloud Messaging (Android): server sending, phone registration, tap opens the chat
-- [ ] Push notifications: add the google-services.json for package app.atternislife.cvddh4 (the uploaded one is for com.atternislife.app), then a new Android build and a check on a real phone
+- [x] Push notifications: google-services.json for package app.atternislife.cvddh4 added to the phone app
+- [ ] Push notifications: check delivery on a real phone (waits on a new Android build and the website being published)
 - [ ] Later for messaging: photos in messages
