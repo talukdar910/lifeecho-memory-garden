@@ -43,3 +43,6 @@
 - [x] Public privacy policy page on the website for the store listing
 - [ ] Phone app: Google and Apple sign-in, video and voice recording uploads, translation of memories
 - [ ] Phone app: publish the website, then check the app on a real Android phone before sending it to Google Play
+
+- [x] Messaging: private and group chats on the website and phone app, with unread counts, reporting, blocking and admin review
+- [ ] Later for messaging: adding members to an existing group, photos in messages, message notifications

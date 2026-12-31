@@ -78,6 +78,13 @@
       "when": 1797601943290,
       "tag": "0010_member_blocks",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798735539799,
+      "tag": "0011_member_messaging",
+      "breakpoints": true
     }
   ]
 }

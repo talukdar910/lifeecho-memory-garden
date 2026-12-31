@@ -54,6 +54,29 @@ export async function deleteMemberAccount(userId: string): Promise<{ keptLegacyM
     if (error) throw error;
   }
 
+  // Messages: the member's own messages and reports go; chats left with nobody in them go too.
+  const { data: chats, error: chatsError } = await supabaseAdmin.from("conversation_members").select("conversation_id").eq("user_id", userId);
+  if (chatsError) throw chatsError;
+  for (const step of [
+    supabaseAdmin.from("message_reports").delete().eq("reporter_id", userId),
+    supabaseAdmin.from("messages").delete().eq("sender_id", userId),
+    supabaseAdmin.from("conversation_members").delete().eq("user_id", userId),
+  ]) {
+    const { error } = await step;
+    if (error) throw error;
+  }
+  for (let i = 0; i < chats.length; i += BATCH) {
+    const ids = chats.slice(i, i + BATCH).map((row) => row.conversation_id);
+    const { data: remaining, error } = await supabaseAdmin.from("conversation_members").select("conversation_id").in("conversation_id", ids);
+    if (error) throw error;
+    const kept = new Set(remaining.map((row) => row.conversation_id));
+    const empty = ids.filter((id) => !kept.has(id));
+    if (empty.length) {
+      const { error: removeError } = await supabaseAdmin.from("conversations").delete().in("id", empty);
+      if (removeError) throw removeError;
+    }
+  }
+
   const { count, error: countError } = await supabaseAdmin
     .from("life_memories")
     .select("id", { count: "exact", head: true })

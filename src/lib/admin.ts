@@ -114,3 +114,13 @@ export const auditLogQuery = () =>
       return data.map((r) => ({ ...r, actorName: r.actor_id ? (names[r.actor_id] ?? "Member") : "System" }));
     },
   });
+
+export const adminMessageReportsQuery = () =>
+  queryOptions({
+    queryKey: ["admin", "message-reports"],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("admin_message_reports");
+      if (error) throw error;
+      return data ?? [];
+    },
+  });

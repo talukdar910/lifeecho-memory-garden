@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { Check, EyeOff, Loader2, RotateCcw } from "lucide-react";
+import { Check, EyeOff, Loader2, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { adminContentReportsQuery } from "@/lib/admin";
+import { adminContentReportsQuery, adminMessageReportsQuery } from "@/lib/admin";
 import { PRIVACY_LABEL, type Privacy } from "@/lib/memory-rules";
 
 const STATUS_LABEL: Record<string, string> = { open: "Open", actioned: "Memory hidden", dismissed: "Dismissed" };
@@ -34,9 +34,11 @@ export function AdminReports() {
   }
 
   if (isLoading) return <Loader2 className="animate-spin text-muted-foreground" />;
-  if (!reports.length) return <p className="text-sm text-muted-foreground">No memories have been reported.</p>;
   return (
     <div className="grid gap-4">
+      <MessageReports />
+      <h2 className="text-2xl font-semibold">Reported memories</h2>
+      {!reports.length && <p className="text-sm text-muted-foreground">No memories have been reported.</p>}
       {reports.map((r) => {
         const m = r.life_memories;
         return (
@@ -79,5 +81,50 @@ export function AdminReports() {
         );
       })}
     </div>
+  );
+}
+
+function MessageReports() {
+  const qc = useQueryClient();
+  const { data: reports = [], isLoading } = useQuery(adminMessageReportsQuery());
+  const [busy, setBusy] = useState<string | null>(null);
+
+  async function resolve(id: string, remove: boolean) {
+    setBusy(id);
+    const { error } = await supabase.rpc("resolve_message_report", { _report_id: id, _remove_message: remove });
+    setBusy(null);
+    if (error) return void toast.error(error.message);
+    toast.success(remove ? "Message removed for everyone." : "Report dismissed.");
+    await qc.invalidateQueries({ queryKey: ["admin"] });
+  }
+
+  return (
+    <>
+      <h2 className="text-2xl font-semibold">Reported messages</h2>
+      {isLoading && <Loader2 className="animate-spin text-muted-foreground" />}
+      {!isLoading && !reports.length && <p className="text-sm text-muted-foreground">No messages have been reported.</p>}
+      {reports.map((r) => (
+        <article key={r.id} className="glass-panel rounded-2xl p-5">
+          <p className="text-xs font-semibold tracking-wider text-primary uppercase">
+            {r.status === "open" ? "Open" : "Dismissed"} · {format(new Date(r.created_at), "d MMM yyyy, HH:mm")}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">Message from {r.sender_name ?? "Former member"}</p>
+          <p className="mt-2 text-lg whitespace-pre-line">{r.message_body}</p>
+          <p className="mt-3 rounded-xl bg-secondary px-4 py-3 text-sm">
+            <span className="font-medium">{r.reporter_name ?? "Member"}:</span> {r.reason}
+          </p>
+          {r.status === "open" && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button size="sm" variant="hero" className="rounded-full" disabled={busy === r.id} onClick={() => resolve(r.id, true)}>
+                {busy === r.id ? <Loader2 className="animate-spin" /> : <Trash2 />} Remove message
+              </Button>
+              <Button size="sm" variant="outline" className="rounded-full" disabled={busy === r.id} onClick={() => resolve(r.id, false)}>
+                <Check /> Dismiss
+              </Button>
+            </div>
+          )}
+        </article>
+      ))}
+    </>
   );
 }

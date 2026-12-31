@@ -1,0 +1,140 @@
+import { useEffect } from "react";
+import { infiniteQueryOptions, queryOptions, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
+
+type Fn = Database["public"]["Functions"];
+export type Conversation = Fn["conversation_list"]["Returns"][number];
+export type ChatMessage = Fn["conversation_messages"]["Returns"][number];
+export type ChatMember = Fn["conversation_member_list"]["Returns"][number];
+export type MessageableMember = Fn["messageable_members"]["Returns"][number];
+
+export const MESSAGE_PAGE_SIZE = 50;
+
+export const conversationsQuery = () =>
+  queryOptions({
+    queryKey: ["conversations"],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("conversation_list");
+      if (error) throw error;
+      return data ?? [];
+    },
+    staleTime: 15_000,
+  });
+
+export const conversationMessagesQuery = (conversationId: string) =>
+  infiniteQueryOptions({
+    queryKey: ["messages", conversationId],
+    initialPageParam: null as string | null,
+    queryFn: async ({ pageParam }) => {
+      const { data, error } = await supabase.rpc("conversation_messages", {
+        _conversation: conversationId,
+        _limit: MESSAGE_PAGE_SIZE,
+        ...(pageParam ? { _before: pageParam } : {}),
+      });
+      if (error) throw error;
+      return data ?? [];
+    },
+    // Pages arrive newest first; the next page is the one before the oldest message shown.
+    getNextPageParam: (rows) => (rows.length === MESSAGE_PAGE_SIZE ? rows.at(-1)?.created_at : undefined),
+  });
+
+export const conversationMembersQuery = (conversationId: string) =>
+  queryOptions({
+    queryKey: ["conversation-members", conversationId],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("conversation_member_list", { _conversation: conversationId });
+      if (error) throw error;
+      return data ?? [];
+    },
+    staleTime: 60_000,
+  });
+
+export const messageableMembersQuery = (search: string) =>
+  queryOptions({
+    queryKey: ["messageable-members", search],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("messageable_members", { _search: search, _limit: 30 });
+      if (error) throw error;
+      return data ?? [];
+    },
+    staleTime: 30_000,
+  });
+
+export async function startConversation(memberIds: string[], title: string | null) {
+  const isGroup = memberIds.length >= 2;
+  const { data, error } = await supabase.rpc("start_conversation", {
+    _member_ids: memberIds,
+    _is_group: isGroup,
+    ...(isGroup && title ? { _title: title } : {}),
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function sendMessage(conversationId: string, body: string) {
+  const { error } = await supabase.rpc("send_message", { _conversation: conversationId, _body: body });
+  if (error) throw error;
+}
+
+export async function markConversationRead(conversationId: string) {
+  const { error } = await supabase.rpc("mark_conversation_read", { _conversation: conversationId });
+  if (error) throw error;
+}
+
+export async function leaveConversation(conversationId: string) {
+  const { error } = await supabase.rpc("leave_conversation", { _conversation: conversationId });
+  if (error) throw error;
+}
+
+export async function reportMessage(messageId: string, reason: string) {
+  const { error } = await supabase.rpc("report_message", { _message_id: messageId, _reason: reason });
+  if (error) throw error;
+}
+
+export async function blockMember(memberId: string) {
+  const { error } = await supabase
+    .from("member_blocks")
+    .upsert({ blocked_id: memberId }, { onConflict: "blocker_id,blocked_id", ignoreDuplicates: true });
+  if (error) throw error;
+}
+
+/**
+ * Refreshes chats when a message arrives. With a conversation it follows that chat; without one it follows every chat
+ * the member is in (row-level security limits what arrives).
+ */
+export function useMessagesRealtime(conversationId: string | null, enabled = true) {
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    if (!enabled) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const refresh = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        void queryClient.invalidateQueries({ queryKey: ["conversations"] });
+        if (conversationId) void queryClient.invalidateQueries({ queryKey: ["messages", conversationId] });
+      }, 150);
+    };
+    const channel = supabase
+      .channel(`messages-${conversationId ?? "all"}-${Math.random().toString(36).slice(2)}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "messages",
+          ...(conversationId ? { filter: `conversation_id=eq.${conversationId}` } : {}),
+        },
+        refresh,
+      )
+      .subscribe();
+    return () => {
+      clearTimeout(timer);
+      void supabase.removeChannel(channel);
+    };
+  }, [queryClient, conversationId, enabled]);
+}
+
+export function unreadTotal(conversations: readonly Conversation[] | undefined): number {
+  return (conversations ?? []).reduce((sum, c) => sum + Number(c.unread_count ?? 0), 0);
+}

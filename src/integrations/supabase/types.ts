@@ -234,6 +234,64 @@ export type Database = {
         }
         Relationships: []
       }
+      conversation_members: {
+        Row: {
+          conversation_id: string
+          joined_at: string
+          last_read_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_id: string
+          joined_at?: string
+          last_read_at?: string
+          user_id: string
+        }
+        Update: {
+          conversation_id?: string
+          joined_at?: string
+          last_read_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversation_members_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversations: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          is_group: boolean
+          last_message_at: string
+          title: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          is_group?: boolean
+          last_message_at?: string
+          title?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          is_group?: boolean
+          last_message_at?: string
+          title?: string | null
+        }
+        Relationships: []
+      }
       death_reports: {
         Row: {
           created_at: string
@@ -563,6 +621,81 @@ export type Database = {
           },
         ]
       }
+      message_reports: {
+        Row: {
+          created_at: string
+          id: string
+          message_id: string
+          reason: string
+          reporter_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message_id: string
+          reason: string
+          reporter_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message_id?: string
+          reason?: string
+          reporter_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_reports_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           archived_at: string | null
@@ -642,9 +775,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_message_reports: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          id: string
+          message_body: string
+          message_id: string
+          reason: string
+          reporter_name: string
+          sender_name: string
+          status: string
+        }[]
+      }
       admin_set_admin: {
         Args: { _make_admin: boolean; _user_id: string }
         Returns: undefined
+      }
+      can_message_member: {
+        Args: { _me: string; _other: string }
+        Returns: boolean
       }
       can_view_media: { Args: { _path: string }; Returns: boolean }
       community_feed: {
@@ -667,6 +817,42 @@ export type Database = {
           title: string
         }[]
       }
+      conversation_list: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          is_group: boolean
+          last_body: string
+          last_message_at: string
+          last_sender_id: string
+          last_sender_name: string
+          member_count: number
+          other_avatar: string
+          other_id: string
+          other_name: string
+          title: string
+          unread_count: number
+        }[]
+      }
+      conversation_member_list: {
+        Args: { _conversation: string }
+        Returns: {
+          avatar_path: string
+          full_name: string
+          user_id: string
+        }[]
+      }
+      conversation_messages: {
+        Args: { _before?: string; _conversation: string; _limit?: number }
+        Returns: {
+          body: string
+          created_at: string
+          id: string
+          sender_avatar: string
+          sender_id: string
+          sender_name: string
+        }[]
+      }
       has_public_memories: { Args: { _owner: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -681,8 +867,13 @@ export type Database = {
         Args: { _archived: string; _death: string; _status: string }
         Returns: boolean
       }
+      is_living_member: { Args: { _id: string }; Returns: boolean }
       is_public_memory: { Args: { _id: string }; Returns: boolean }
       is_verified_archived: { Args: { _person: string }; Returns: boolean }
+      leave_conversation: {
+        Args: { _conversation: string }
+        Returns: undefined
+      }
       living_lives: {
         Args: { _limit?: number }
         Returns: {
@@ -697,6 +888,11 @@ export type Database = {
           public_count: number
         }[]
       }
+      mark_conversation_read: {
+        Args: { _conversation: string }
+        Returns: undefined
+      }
+      members_blocked: { Args: { _a: string; _b: string }; Returns: boolean }
       memory_comment_list: {
         Args: { _memory: string }
         Returns: {
@@ -705,6 +901,15 @@ export type Database = {
           author_name: string
           body: string
           created_at: string
+          id: string
+        }[]
+      }
+      messageable_members: {
+        Args: { _limit?: number; _search?: string }
+        Returns: {
+          avatar_path: string
+          country: string
+          full_name: string
           id: string
         }[]
       }
@@ -735,13 +940,25 @@ export type Database = {
         Args: { _memory_id: string; _reason: string }
         Returns: undefined
       }
+      report_message: {
+        Args: { _message_id: string; _reason: string }
+        Returns: undefined
+      }
       resolve_content_report: {
         Args: { _hide_memory: boolean; _report_id: string }
+        Returns: undefined
+      }
+      resolve_message_report: {
+        Args: { _remove_message: boolean; _report_id: string }
         Returns: undefined
       }
       review_death_report: {
         Args: { _approve: boolean; _note: string; _report_id: string }
         Returns: undefined
+      }
+      send_message: {
+        Args: { _body: string; _conversation: string }
+        Returns: string
       }
       set_archive_published: {
         Args: { _entry_id: string; _published: boolean }
@@ -750,6 +967,10 @@ export type Database = {
       set_memory_hidden: {
         Args: { _hidden: boolean; _memory_id: string }
         Returns: undefined
+      }
+      start_conversation: {
+        Args: { _is_group?: boolean; _member_ids: string[]; _title?: string }
+        Returns: string
       }
       submit_death_report: {
         Args: {
@@ -761,6 +982,10 @@ export type Database = {
           _relationship: string
         }
         Returns: string
+      }
+      user_conversation_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
       }
     }
     Enums: {

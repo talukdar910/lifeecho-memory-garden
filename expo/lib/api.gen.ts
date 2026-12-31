@@ -194,6 +194,17 @@ export function getMyProfile(): Promise<GetMyProfileOutput> {
   return api.get<GetMyProfileOutput>(`/api/public/me`);
 }
 
+export interface LeaveConversationInput {
+  id: string;
+}
+export interface LeaveConversationOutput {
+  ok: true | "__unknown__";
+}
+export function leaveConversation(input: LeaveConversationInput): Promise<LeaveConversationOutput> {
+  const { id, ...rest } = input;
+  return api.delete<LeaveConversationOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as LeaveConversationOutput);
+}
+
 export interface ListArchiveProfilesInput {
   afterNumber?: number;
 }
@@ -250,6 +261,62 @@ export function listCommunityFeed(input: ListCommunityFeedInput = {}): Promise<L
   return api.get<ListCommunityFeedOutput>(`/api/public/community-feed` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface ListConversationMembersInput {
+  id: string;
+}
+export interface ListConversationMembersOutput {
+  members: {
+    id: string;
+    name: string;
+    avatarUrl: string | null;
+    me: boolean;
+  }[];
+}
+export function listConversationMembers(input: ListConversationMembersInput): Promise<ListConversationMembersOutput> {
+  const { id, ...rest } = input;
+  return api.get<ListConversationMembersOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface ListConversationMessagesInput {
+  conversationId: string;
+  before?: string;
+}
+export interface ListConversationMessagesOutput {
+  messages: {
+    id: string;
+    senderId: string;
+    senderName: string;
+    senderAvatarUrl: string | null;
+    body: string;
+    createdAt: string;
+    mine: boolean;
+  }[];
+  nextBefore: string | null;
+}
+export function listConversationMessages(input: ListConversationMessagesInput): Promise<ListConversationMessagesOutput> {
+  return api.get<ListConversationMessagesOutput>(`/api/public/conversation-messages` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListConversationsOutput {
+  conversations: {
+    id: string;
+    isGroup: boolean;
+    name: string;
+    avatarUrl: string | null;
+    otherMemberId: string | null;
+    memberCount: number;
+    lastMessage: string | null;
+    lastMessageMine: boolean;
+    lastSenderName: string | null;
+    lastMessageAt: string;
+    unreadCount: number;
+  }[];
+  unreadTotal: number;
+}
+export function listConversations(): Promise<ListConversationsOutput> {
+  return api.get<ListConversationsOutput>(`/api/public/conversations`);
+}
+
 export interface ListLegacyContactsOutput {
   contacts: {
     id: string;
@@ -296,6 +363,21 @@ export function listMemoryComments(input: ListMemoryCommentsInput): Promise<List
   return api.get<ListMemoryCommentsOutput>(`/api/public/memory-comments` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface ListMessageableMembersInput {
+  search?: string;
+}
+export interface ListMessageableMembersOutput {
+  members: {
+    id: string;
+    name: string;
+    country: string | null;
+    avatarUrl: string | null;
+  }[];
+}
+export function listMessageableMembers(input: ListMessageableMembersInput = {}): Promise<ListMessageableMembersOutput> {
+  return api.get<ListMessageableMembersOutput>(`/api/public/messageable-members` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface ListMyMemoriesInput {
   offset?: number;
 }
@@ -316,6 +398,16 @@ export interface ListMyMemoriesOutput {
 }
 export function listMyMemories(input: ListMyMemoriesInput = {}): Promise<ListMyMemoriesOutput> {
   return api.get<ListMyMemoriesOutput>(`/api/public/my-memories` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface MarkConversationReadInput {
+  conversationId: string;
+}
+export interface MarkConversationReadOutput {
+  ok: true | "__unknown__";
+}
+export function markConversationRead(input: MarkConversationReadInput): Promise<MarkConversationReadOutput> {
+  return api.post<MarkConversationReadOutput>(`/api/public/conversation-read`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as MarkConversationReadOutput);
 }
 
 export interface RemoveLegacyContactInput {
@@ -339,6 +431,28 @@ export function reportMemory(input: ReportMemoryInput): Promise<ReportMemoryOutp
   return api.post<ReportMemoryOutput>(`/api/public/memory-reports`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as ReportMemoryOutput);
 }
 
+export interface ReportMessageInput {
+  messageId: string;
+  reason: string;
+}
+export interface ReportMessageOutput {
+  ok: true | "__unknown__";
+}
+export function reportMessage(input: ReportMessageInput): Promise<ReportMessageOutput> {
+  return api.post<ReportMessageOutput>(`/api/public/message-reports`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as ReportMessageOutput);
+}
+
+export interface SendConversationMessageInput {
+  conversationId: string;
+  body: string;
+}
+export interface SendConversationMessageOutput {
+  messageId: string;
+}
+export function sendConversationMessage(input: SendConversationMessageInput): Promise<SendConversationMessageOutput> {
+  return api.post<SendConversationMessageOutput>(`/api/public/conversation-messages`, input);
+}
+
 export interface SetMemoryLikeInput {
   memoryId: string;
   liked: boolean;
@@ -348,6 +462,21 @@ export interface SetMemoryLikeOutput {
 }
 export function setMemoryLike(input: SetMemoryLikeInput): Promise<SetMemoryLikeOutput> {
   return api.post<SetMemoryLikeOutput>(`/api/public/memory-likes`, input);
+}
+
+export interface StartConversationInput {
+  /**
+   * @minItems 1
+   * @maxItems 49
+   */
+  memberIds: string[];
+  groupName?: string;
+}
+export interface StartConversationOutput {
+  conversationId: string;
+}
+export function startConversation(input: StartConversationInput): Promise<StartConversationOutput> {
+  return api.post<StartConversationOutput>(`/api/public/conversations`, input);
 }
 
 export interface UnblockMemberInput {

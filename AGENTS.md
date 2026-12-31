@@ -68,3 +68,4 @@ use the editor.
 
 - The phone app (`expo/`) reads and writes only through operations in `src/routes/api/public/`, and shares the website's accounts and data; why: installed phone builds depend on those operations staying stable.
 - Phone uploads go straight to storage through a one-time place from `createMediaUpload`, never through an operation's body; files the website itself serves reach the phone as full public addresses via `siteFileUrl`; why: server memory is small and preview addresses need a sign-in the phone lacks.
+- Messaging writes go only through security-definer RPCs (`start_conversation`, `send_message`, `leave_conversation`, `report_message`); chat tables are read-only under RLS and names come from RPCs; limits live in `src/lib/message-rules.ts`; why: members cannot read each other's profiles and blocks must be enforced in the database. The website gets live messages from `postgres_changes` on `messages`; the phone polls its operations.

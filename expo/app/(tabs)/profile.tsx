@@ -38,6 +38,7 @@ export default function ProfileScreen() {
 
   const name = profile?.name ?? "Member";
   const rows = [
+    { label: "Messages", onPress: () => router.push("/messages"), destructive: false },
     { label: "Edit profile", onPress: () => router.push("/edit-profile"), destructive: false },
     { label: "Legacy contacts", onPress: () => router.push("/legacy-contacts"), destructive: false },
     { label: "Blocked members", onPress: () => router.push("/blocked"), destructive: false },

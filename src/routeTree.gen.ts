@@ -25,11 +25,16 @@ import { Route as AuthenticatedVideosRouteImport } from './routes/_authenticated
 import { Route as EchoMemberIdRouteImport } from './routes/echo.$memberId'
 import { Route as AuthenticatedArchiveIndexRouteImport } from './routes/_authenticated/archive.index'
 import { Route as AuthenticatedArchiveNumberRouteImport } from './routes/_authenticated/archive.$number'
+import { Route as AuthenticatedMessagesIndexRouteImport } from './routes/_authenticated/messages.index'
+import { Route as AuthenticatedMessagesConversationIdRouteImport } from './routes/_authenticated/messages.$conversationId'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicAppLinksRouteImport } from './routes/api/public/app-links'
 import { Route as ApiPublicArchiveProfileRouteImport } from './routes/api/public/archive-profile'
 import { Route as ApiPublicArchiveProfilesRouteImport } from './routes/api/public/archive-profiles'
 import { Route as ApiPublicCommunityFeedRouteImport } from './routes/api/public/community-feed'
+import { Route as ApiPublicConversationMessagesRouteImport } from './routes/api/public/conversation-messages'
+import { Route as ApiPublicConversationReadRouteImport } from './routes/api/public/conversation-read'
+import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
 import { Route as ApiPublicLegacyContactsRouteImport } from './routes/api/public/legacy-contacts'
 import { Route as ApiPublicLivingVideosRouteImport } from './routes/api/public/living-videos'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
@@ -38,8 +43,11 @@ import { Route as ApiPublicMemberBlocksRouteImport } from './routes/api/public/m
 import { Route as ApiPublicMemoryCommentsRouteImport } from './routes/api/public/memory-comments'
 import { Route as ApiPublicMemoryLikesRouteImport } from './routes/api/public/memory-likes'
 import { Route as ApiPublicMemoryReportsRouteImport } from './routes/api/public/memory-reports'
+import { Route as ApiPublicMessageReportsRouteImport } from './routes/api/public/message-reports'
+import { Route as ApiPublicMessageableMembersRouteImport } from './routes/api/public/messageable-members'
 import { Route as ApiPublicMyMemoriesRouteImport } from './routes/api/public/my-memories'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
 import { Route as ApiPublicMyMemoriesIdRouteImport } from './routes/api/public/my-memories.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -123,6 +131,18 @@ const AuthenticatedArchiveNumberRoute =
     path: '/archive/$number',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMessagesIndexRoute =
+  AuthenticatedMessagesIndexRouteImport.update({
+    id: '/messages/',
+    path: '/messages/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMessagesConversationIdRoute =
+  AuthenticatedMessagesConversationIdRouteImport.update({
+    id: '/messages/$conversationId',
+    path: '/messages/$conversationId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
   id: '/api/public/account',
   path: '/api/public/account',
@@ -147,6 +167,23 @@ const ApiPublicArchiveProfilesRoute =
 const ApiPublicCommunityFeedRoute = ApiPublicCommunityFeedRouteImport.update({
   id: '/api/public/community-feed',
   path: '/api/public/community-feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicConversationMessagesRoute =
+  ApiPublicConversationMessagesRouteImport.update({
+    id: '/api/public/conversation-messages',
+    path: '/api/public/conversation-messages',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicConversationReadRoute =
+  ApiPublicConversationReadRouteImport.update({
+    id: '/api/public/conversation-read',
+    path: '/api/public/conversation-read',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
+  id: '/api/public/conversations',
+  path: '/api/public/conversations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicLegacyContactsRoute = ApiPublicLegacyContactsRouteImport.update({
@@ -189,6 +226,17 @@ const ApiPublicMemoryReportsRoute = ApiPublicMemoryReportsRouteImport.update({
   path: '/api/public/memory-reports',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMessageReportsRoute = ApiPublicMessageReportsRouteImport.update({
+  id: '/api/public/message-reports',
+  path: '/api/public/message-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMessageableMembersRoute =
+  ApiPublicMessageableMembersRouteImport.update({
+    id: '/api/public/messageable-members',
+    path: '/api/public/messageable-members',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicMyMemoriesRoute = ApiPublicMyMemoriesRouteImport.update({
   id: '/api/public/my-memories',
   path: '/api/public/my-memories',
@@ -199,6 +247,12 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicConversationsIdRoute =
+  ApiPublicConversationsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicConversationsRoute,
+  } as any)
 const ApiPublicMyMemoriesIdRoute = ApiPublicMyMemoriesIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -220,11 +274,15 @@ export interface FileRoutesByFullPath {
   '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/messages/$conversationId': typeof AuthenticatedMessagesConversationIdRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/app-links': typeof ApiPublicAppLinksRoute
   '/api/public/archive-profile': typeof ApiPublicArchiveProfileRoute
   '/api/public/archive-profiles': typeof ApiPublicArchiveProfilesRoute
   '/api/public/community-feed': typeof ApiPublicCommunityFeedRoute
+  '/api/public/conversation-messages': typeof ApiPublicConversationMessagesRoute
+  '/api/public/conversation-read': typeof ApiPublicConversationReadRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/legacy-contacts': typeof ApiPublicLegacyContactsRoute
   '/api/public/living-videos': typeof ApiPublicLivingVideosRoute
   '/api/public/me': typeof ApiPublicMeRoute
@@ -233,9 +291,13 @@ export interface FileRoutesByFullPath {
   '/api/public/memory-comments': typeof ApiPublicMemoryCommentsRoute
   '/api/public/memory-likes': typeof ApiPublicMemoryLikesRoute
   '/api/public/memory-reports': typeof ApiPublicMemoryReportsRoute
+  '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
+  '/api/public/messageable-members': typeof ApiPublicMessageableMembersRoute
   '/api/public/my-memories': typeof ApiPublicMyMemoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/archive/': typeof AuthenticatedArchiveIndexRoute
+  '/messages/': typeof AuthenticatedMessagesIndexRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
   '/api/public/my-memories/$id': typeof ApiPublicMyMemoriesIdRoute
 }
 export interface FileRoutesByTo {
@@ -253,11 +315,15 @@ export interface FileRoutesByTo {
   '/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/messages/$conversationId': typeof AuthenticatedMessagesConversationIdRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/app-links': typeof ApiPublicAppLinksRoute
   '/api/public/archive-profile': typeof ApiPublicArchiveProfileRoute
   '/api/public/archive-profiles': typeof ApiPublicArchiveProfilesRoute
   '/api/public/community-feed': typeof ApiPublicCommunityFeedRoute
+  '/api/public/conversation-messages': typeof ApiPublicConversationMessagesRoute
+  '/api/public/conversation-read': typeof ApiPublicConversationReadRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/legacy-contacts': typeof ApiPublicLegacyContactsRoute
   '/api/public/living-videos': typeof ApiPublicLivingVideosRoute
   '/api/public/me': typeof ApiPublicMeRoute
@@ -266,9 +332,13 @@ export interface FileRoutesByTo {
   '/api/public/memory-comments': typeof ApiPublicMemoryCommentsRoute
   '/api/public/memory-likes': typeof ApiPublicMemoryLikesRoute
   '/api/public/memory-reports': typeof ApiPublicMemoryReportsRoute
+  '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
+  '/api/public/messageable-members': typeof ApiPublicMessageableMembersRoute
   '/api/public/my-memories': typeof ApiPublicMyMemoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/archive': typeof AuthenticatedArchiveIndexRoute
+  '/messages': typeof AuthenticatedMessagesIndexRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
   '/api/public/my-memories/$id': typeof ApiPublicMyMemoriesIdRoute
 }
 export interface FileRoutesById {
@@ -288,11 +358,15 @@ export interface FileRoutesById {
   '/_authenticated/videos': typeof AuthenticatedVideosRoute
   '/echo/$memberId': typeof EchoMemberIdRoute
   '/_authenticated/archive/$number': typeof AuthenticatedArchiveNumberRoute
+  '/_authenticated/messages/$conversationId': typeof AuthenticatedMessagesConversationIdRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/app-links': typeof ApiPublicAppLinksRoute
   '/api/public/archive-profile': typeof ApiPublicArchiveProfileRoute
   '/api/public/archive-profiles': typeof ApiPublicArchiveProfilesRoute
   '/api/public/community-feed': typeof ApiPublicCommunityFeedRoute
+  '/api/public/conversation-messages': typeof ApiPublicConversationMessagesRoute
+  '/api/public/conversation-read': typeof ApiPublicConversationReadRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/legacy-contacts': typeof ApiPublicLegacyContactsRoute
   '/api/public/living-videos': typeof ApiPublicLivingVideosRoute
   '/api/public/me': typeof ApiPublicMeRoute
@@ -301,9 +375,13 @@ export interface FileRoutesById {
   '/api/public/memory-comments': typeof ApiPublicMemoryCommentsRoute
   '/api/public/memory-likes': typeof ApiPublicMemoryLikesRoute
   '/api/public/memory-reports': typeof ApiPublicMemoryReportsRoute
+  '/api/public/message-reports': typeof ApiPublicMessageReportsRoute
+  '/api/public/messageable-members': typeof ApiPublicMessageableMembersRoute
   '/api/public/my-memories': typeof ApiPublicMyMemoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/archive/': typeof AuthenticatedArchiveIndexRoute
+  '/_authenticated/messages/': typeof AuthenticatedMessagesIndexRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
   '/api/public/my-memories/$id': typeof ApiPublicMyMemoriesIdRoute
 }
 export interface FileRouteTypes {
@@ -323,11 +401,15 @@ export interface FileRouteTypes {
     | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
+    | '/messages/$conversationId'
     | '/api/public/account'
     | '/api/public/app-links'
     | '/api/public/archive-profile'
     | '/api/public/archive-profiles'
     | '/api/public/community-feed'
+    | '/api/public/conversation-messages'
+    | '/api/public/conversation-read'
+    | '/api/public/conversations'
     | '/api/public/legacy-contacts'
     | '/api/public/living-videos'
     | '/api/public/me'
@@ -336,9 +418,13 @@ export interface FileRouteTypes {
     | '/api/public/memory-comments'
     | '/api/public/memory-likes'
     | '/api/public/memory-reports'
+    | '/api/public/message-reports'
+    | '/api/public/messageable-members'
     | '/api/public/my-memories'
     | '/api/public/version'
     | '/archive/'
+    | '/messages/'
+    | '/api/public/conversations/$id'
     | '/api/public/my-memories/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -356,11 +442,15 @@ export interface FileRouteTypes {
     | '/videos'
     | '/echo/$memberId'
     | '/archive/$number'
+    | '/messages/$conversationId'
     | '/api/public/account'
     | '/api/public/app-links'
     | '/api/public/archive-profile'
     | '/api/public/archive-profiles'
     | '/api/public/community-feed'
+    | '/api/public/conversation-messages'
+    | '/api/public/conversation-read'
+    | '/api/public/conversations'
     | '/api/public/legacy-contacts'
     | '/api/public/living-videos'
     | '/api/public/me'
@@ -369,9 +459,13 @@ export interface FileRouteTypes {
     | '/api/public/memory-comments'
     | '/api/public/memory-likes'
     | '/api/public/memory-reports'
+    | '/api/public/message-reports'
+    | '/api/public/messageable-members'
     | '/api/public/my-memories'
     | '/api/public/version'
     | '/archive'
+    | '/messages'
+    | '/api/public/conversations/$id'
     | '/api/public/my-memories/$id'
   id:
     | '__root__'
@@ -390,11 +484,15 @@ export interface FileRouteTypes {
     | '/_authenticated/videos'
     | '/echo/$memberId'
     | '/_authenticated/archive/$number'
+    | '/_authenticated/messages/$conversationId'
     | '/api/public/account'
     | '/api/public/app-links'
     | '/api/public/archive-profile'
     | '/api/public/archive-profiles'
     | '/api/public/community-feed'
+    | '/api/public/conversation-messages'
+    | '/api/public/conversation-read'
+    | '/api/public/conversations'
     | '/api/public/legacy-contacts'
     | '/api/public/living-videos'
     | '/api/public/me'
@@ -403,9 +501,13 @@ export interface FileRouteTypes {
     | '/api/public/memory-comments'
     | '/api/public/memory-likes'
     | '/api/public/memory-reports'
+    | '/api/public/message-reports'
+    | '/api/public/messageable-members'
     | '/api/public/my-memories'
     | '/api/public/version'
     | '/_authenticated/archive/'
+    | '/_authenticated/messages/'
+    | '/api/public/conversations/$id'
     | '/api/public/my-memories/$id'
   fileRoutesById: FileRoutesById
 }
@@ -423,6 +525,9 @@ export interface RootRouteChildren {
   ApiPublicArchiveProfileRoute: typeof ApiPublicArchiveProfileRoute
   ApiPublicArchiveProfilesRoute: typeof ApiPublicArchiveProfilesRoute
   ApiPublicCommunityFeedRoute: typeof ApiPublicCommunityFeedRoute
+  ApiPublicConversationMessagesRoute: typeof ApiPublicConversationMessagesRoute
+  ApiPublicConversationReadRoute: typeof ApiPublicConversationReadRoute
+  ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
   ApiPublicLegacyContactsRoute: typeof ApiPublicLegacyContactsRoute
   ApiPublicLivingVideosRoute: typeof ApiPublicLivingVideosRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
@@ -431,6 +536,8 @@ export interface RootRouteChildren {
   ApiPublicMemoryCommentsRoute: typeof ApiPublicMemoryCommentsRoute
   ApiPublicMemoryLikesRoute: typeof ApiPublicMemoryLikesRoute
   ApiPublicMemoryReportsRoute: typeof ApiPublicMemoryReportsRoute
+  ApiPublicMessageReportsRoute: typeof ApiPublicMessageReportsRoute
+  ApiPublicMessageableMembersRoute: typeof ApiPublicMessageableMembersRoute
   ApiPublicMyMemoriesRoute: typeof ApiPublicMyMemoriesRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
@@ -549,6 +656,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedArchiveNumberRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/messages/': {
+      id: '/_authenticated/messages/'
+      path: '/messages'
+      fullPath: '/messages/'
+      preLoaderRoute: typeof AuthenticatedMessagesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/messages/$conversationId': {
+      id: '/_authenticated/messages/$conversationId'
+      path: '/messages/$conversationId'
+      fullPath: '/messages/$conversationId'
+      preLoaderRoute: typeof AuthenticatedMessagesConversationIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/account': {
       id: '/api/public/account'
       path: '/api/public/account'
@@ -582,6 +703,27 @@ declare module '@tanstack/react-router' {
       path: '/api/public/community-feed'
       fullPath: '/api/public/community-feed'
       preLoaderRoute: typeof ApiPublicCommunityFeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversation-messages': {
+      id: '/api/public/conversation-messages'
+      path: '/api/public/conversation-messages'
+      fullPath: '/api/public/conversation-messages'
+      preLoaderRoute: typeof ApiPublicConversationMessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversation-read': {
+      id: '/api/public/conversation-read'
+      path: '/api/public/conversation-read'
+      fullPath: '/api/public/conversation-read'
+      preLoaderRoute: typeof ApiPublicConversationReadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversations': {
+      id: '/api/public/conversations'
+      path: '/api/public/conversations'
+      fullPath: '/api/public/conversations'
+      preLoaderRoute: typeof ApiPublicConversationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/legacy-contacts': {
@@ -640,6 +782,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMemoryReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/message-reports': {
+      id: '/api/public/message-reports'
+      path: '/api/public/message-reports'
+      fullPath: '/api/public/message-reports'
+      preLoaderRoute: typeof ApiPublicMessageReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/messageable-members': {
+      id: '/api/public/messageable-members'
+      path: '/api/public/messageable-members'
+      fullPath: '/api/public/messageable-members'
+      preLoaderRoute: typeof ApiPublicMessageableMembersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/my-memories': {
       id: '/api/public/my-memories'
       path: '/api/public/my-memories'
@@ -653,6 +809,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/version'
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversations/$id': {
+      id: '/api/public/conversations/$id'
+      path: '/$id'
+      fullPath: '/api/public/conversations/$id'
+      preLoaderRoute: typeof ApiPublicConversationsIdRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
     }
     '/api/public/my-memories/$id': {
       id: '/api/public/my-memories/$id'
@@ -672,7 +835,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedVerifyRoute: typeof AuthenticatedVerifyRoute
   AuthenticatedVideosRoute: typeof AuthenticatedVideosRoute
   AuthenticatedArchiveNumberRoute: typeof AuthenticatedArchiveNumberRoute
+  AuthenticatedMessagesConversationIdRoute: typeof AuthenticatedMessagesConversationIdRoute
   AuthenticatedArchiveIndexRoute: typeof AuthenticatedArchiveIndexRoute
+  AuthenticatedMessagesIndexRoute: typeof AuthenticatedMessagesIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -683,11 +848,28 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedVerifyRoute: AuthenticatedVerifyRoute,
   AuthenticatedVideosRoute: AuthenticatedVideosRoute,
   AuthenticatedArchiveNumberRoute: AuthenticatedArchiveNumberRoute,
+  AuthenticatedMessagesConversationIdRoute:
+    AuthenticatedMessagesConversationIdRoute,
   AuthenticatedArchiveIndexRoute: AuthenticatedArchiveIndexRoute,
+  AuthenticatedMessagesIndexRoute: AuthenticatedMessagesIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface ApiPublicConversationsRouteChildren {
+  ApiPublicConversationsIdRoute: typeof ApiPublicConversationsIdRoute
+}
+
+const ApiPublicConversationsRouteChildren: ApiPublicConversationsRouteChildren =
+  {
+    ApiPublicConversationsIdRoute: ApiPublicConversationsIdRoute,
+  }
+
+const ApiPublicConversationsRouteWithChildren =
+  ApiPublicConversationsRoute._addFileChildren(
+    ApiPublicConversationsRouteChildren,
+  )
 
 interface ApiPublicMyMemoriesRouteChildren {
   ApiPublicMyMemoriesIdRoute: typeof ApiPublicMyMemoriesIdRoute
@@ -714,6 +896,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicArchiveProfileRoute: ApiPublicArchiveProfileRoute,
   ApiPublicArchiveProfilesRoute: ApiPublicArchiveProfilesRoute,
   ApiPublicCommunityFeedRoute: ApiPublicCommunityFeedRoute,
+  ApiPublicConversationMessagesRoute: ApiPublicConversationMessagesRoute,
+  ApiPublicConversationReadRoute: ApiPublicConversationReadRoute,
+  ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
   ApiPublicLegacyContactsRoute: ApiPublicLegacyContactsRoute,
   ApiPublicLivingVideosRoute: ApiPublicLivingVideosRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
@@ -722,6 +907,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMemoryCommentsRoute: ApiPublicMemoryCommentsRoute,
   ApiPublicMemoryLikesRoute: ApiPublicMemoryLikesRoute,
   ApiPublicMemoryReportsRoute: ApiPublicMemoryReportsRoute,
+  ApiPublicMessageReportsRoute: ApiPublicMessageReportsRoute,
+  ApiPublicMessageableMembersRoute: ApiPublicMessageableMembersRoute,
   ApiPublicMyMemoriesRoute: ApiPublicMyMemoriesRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }

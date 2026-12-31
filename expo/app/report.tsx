@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import { blockMember, reportMemory, unblockMember } from "@/lib/api.gen";
+import { blockMember, reportMemory, reportMessage, unblockMember } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { useHeaderOptions } from "@/lib/screen";
 import { space } from "@/lib/theme";
@@ -14,18 +14,21 @@ import { space } from "@/lib/theme";
 export default function ReportScreen() {
   const header = useHeaderOptions("Report or block");
   const toast = useToast();
-  const { memoryId, authorId, authorName } = useLocalSearchParams<{ memoryId: string; authorId: string; authorName: string }>();
+  const { memoryId, messageId, authorId, authorName } = useLocalSearchParams<{ memoryId?: string; messageId?: string; authorId: string; authorName: string }>();
+  const thing = messageId ? "message" : "memory";
   const name = authorName || "this member";
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
 
   const send = async () => {
-    if (reason.trim().length < 3) return setProblem("Say in a few words what is wrong with this memory.");
+    if (reason.trim().length < 3) return setProblem(`Say in a few words what is wrong with this ${thing}.`);
     setBusy(true);
     setProblem("");
     try {
-      await reportMemory({ memoryId, reason: reason.trim() });
+      if (messageId) await reportMessage({ messageId, reason: reason.trim() });
+      else if (memoryId) await reportMemory({ memoryId, reason: reason.trim() });
+      else return;
       toast.show({ message: "Report sent to the Atternis Life team" });
       router.back();
     } catch {
@@ -60,11 +63,12 @@ export default function ReportScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ ...readable, padding: space.margin, gap: space.inset }}
       >
+        {messageId || memoryId ? (
         <View className="gap-stack">
-          <Text variant="subtitle">Report this memory</Text>
+          <Text variant="subtitle">{`Report this ${thing}`}</Text>
           <Text className="text-muted-foreground">The Atternis Life team reviews it. {name} won't see who reported it.</Text>
           <Input
-            accessibilityLabel="What is wrong with this memory"
+            accessibilityLabel={`What is wrong with this ${thing}`}
             value={reason}
             onChangeText={setReason}
             multiline
@@ -76,6 +80,7 @@ export default function ReportScreen() {
             Send report
           </Button>
         </View>
+        ) : null}
         {problem ? (
           <Text className="text-destructive" accessibilityLiveRegion="polite">
             {problem}
@@ -83,7 +88,7 @@ export default function ReportScreen() {
         ) : null}
         <View className="mt-group gap-stack">
           <Text variant="subtitle">Block {name}</Text>
-          <Text className="text-muted-foreground">Their memories no longer appear in your Community. They aren't told.</Text>
+          <Text className="text-muted-foreground">Their memories and messages no longer reach you, and they can't message you. They aren't told.</Text>
           <Button variant="tinted" disabled={busy} onPress={() => void block()}>
             {`Block ${name}`}
           </Button>

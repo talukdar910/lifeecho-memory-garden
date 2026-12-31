@@ -1,0 +1,136 @@
+import { router, Stack, useFocusEffect } from "expo-router";
+import { SymbolView } from "expo-symbols";
+import { useCallback, useState } from "react";
+import { FlatList, Pressable, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Avatar } from "@/components/avatar";
+import { ListMessage, ListSkeleton } from "@/components/list-states";
+import { Button } from "@/components/ui/Button";
+import { Text } from "@/components/ui/Text";
+import { listConversations, type ListConversationsOutput } from "@/lib/api.gen";
+import { readable } from "@/lib/layout";
+import { useHeaderOptions } from "@/lib/screen";
+import { symbolProps } from "@/lib/symbols";
+import { space, useThemeColors } from "@/lib/theme";
+
+type Conversation = ListConversationsOutput["conversations"][number];
+
+const REFRESH_MS = 15_000;
+
+/** The time for today's messages, the day for older ones. */
+function whenLabel(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const today = new Date().toDateString() === date.toDateString();
+  return today
+    ? date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
+    : date.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+}
+
+export default function MessagesScreen() {
+  const header = useHeaderOptions("Messages");
+  const insets = useSafeAreaInsets();
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
+
+  const load = useCallback(async () => {
+    try {
+      setConversations((await listConversations()).conversations);
+      setStatus("ready");
+    } catch {
+      setStatus((current) => (current === "ready" ? "ready" : "error"));
+    }
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      void load();
+      const timer = setInterval(() => void load(), REFRESH_MS);
+      return () => clearInterval(timer);
+    }, [load]),
+  );
+
+  return (
+    <View className="flex-1 bg-background">
+      <Stack.Screen options={header} />
+      <FlatList
+        className="flex-1"
+        data={conversations}
+        keyExtractor={(c) => c.id}
+        contentContainerStyle={{ ...readable, padding: space.margin, gap: space.stack }}
+        ListEmptyComponent={
+          status === "loading" ? (
+            <ListSkeleton rows={4} />
+          ) : status === "error" ? (
+            <ListMessage
+              title="Your messages didn't load"
+              detail="Check your connection and try again."
+              action={{ label: "Try again", onPress: () => { setStatus("loading"); void load(); } }}
+            />
+          ) : (
+            <ListMessage
+              title="No chats yet"
+              detail="Chats with other members appear here."
+              action={{ label: "Start a chat", onPress: () => router.push("/new-chat") }}
+            />
+          )
+        }
+        renderItem={({ item }) => <ConversationRow conversation={item} />}
+      />
+      <View className="border-t-hairline border-border bg-background" style={{ paddingTop: space.stack, paddingBottom: insets.bottom + space.stack }}>
+        <View style={{ ...readable, paddingHorizontal: space.margin }}>
+          <Button onPress={() => router.push("/new-chat")}>New chat</Button>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function ConversationRow({ conversation: c }: { conversation: Conversation }) {
+  const colors = useThemeColors();
+  const preview = c.lastMessage
+    ? `${c.lastMessageMine ? "You: " : c.isGroup && c.lastSenderName ? `${c.lastSenderName}: ` : ""}${c.lastMessage}`
+    : c.isGroup
+      ? `${c.memberCount} members`
+      : "No messages yet";
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${c.name}${c.unreadCount ? `, ${c.unreadCount} unread` : ""}`}
+      className="min-h-[64px] flex-row items-center gap-item active:opacity-70"
+      onPress={() =>
+        router.push({
+          pathname: "/chat",
+          params: { conversationId: c.id, name: c.name, group: c.isGroup ? "1" : "0", otherMemberId: c.otherMemberId ?? "" },
+        })
+      }
+    >
+      {c.isGroup ? (
+        <View className="h-[44px] w-[44px] items-center justify-center rounded-full bg-secondary">
+          <SymbolView {...symbolProps("person.2")} size={22} tintColor={colors.primary} />
+        </View>
+      ) : (
+        <Avatar url={c.avatarUrl} name={c.name} />
+      )}
+      <View className="flex-1">
+        <Text face="display" numberOfLines={1}>
+          {c.name}
+        </Text>
+        <Text numberOfLines={1} className={c.unreadCount ? "text-foreground" : "text-muted-foreground"}>
+          {preview}
+        </Text>
+      </View>
+      <View className="items-end gap-inline">
+        {c.lastMessage ? <Text variant="caption">{whenLabel(c.lastMessageAt)}</Text> : null}
+        {c.unreadCount ? (
+          <View className="min-w-[24px] items-center rounded-full bg-primary px-[6px]">
+            <Text variant="caption" className="text-primary-foreground">
+              {c.unreadCount > 99 ? "99+" : String(c.unreadCount)}
+            </Text>
+          </View>
+        ) : null}
+      </View>
+    </Pressable>
+  );
+}

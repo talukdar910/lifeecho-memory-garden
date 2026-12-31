@@ -8,7 +8,7 @@ import { ListMessage, ListSkeleton } from "@/components/list-states";
 import { MemoryMedia } from "@/components/memory-media";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import { listCommunityFeed, setMemoryLike, type ListCommunityFeedOutput } from "@/lib/api.gen";
+import { listCommunityFeed, listConversations, setMemoryLike, type ListCommunityFeedOutput } from "@/lib/api.gen";
 import { countryName } from "@/lib/countries";
 import { formatDate } from "@/lib/format";
 import { useTabContentStyle } from "@/lib/screen";
@@ -25,6 +25,8 @@ export default function CommunityScreen() {
   const [next, setNext] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const loadingMore = useRef(false);
+  const [unread, setUnread] = useState(0);
+  const colors = useThemeColors();
 
   const load = useCallback(async () => {
     try {
@@ -40,6 +42,9 @@ export default function CommunityScreen() {
   useFocusEffect(
     useCallback(() => {
       void load();
+      listConversations()
+        .then((result) => setUnread(result.unreadTotal))
+        .catch(() => undefined);
     }, [load]),
   );
 
@@ -91,9 +96,24 @@ export default function CommunityScreen() {
       onEndReached={() => void loadMore()}
       onEndReachedThreshold={0.6}
       ListHeaderComponent={
-        <Text variant="title" accessibilityRole="header">
-          Community
-        </Text>
+        <View className="flex-row items-center justify-between gap-item">
+          <Text variant="title" accessibilityRole="header" className="flex-1">
+            Community
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={unread ? `Messages, ${unread} unread` : "Messages"}
+            className="min-h-[44px] min-w-[44px] flex-row items-center justify-center gap-inline rounded-full bg-secondary px-3 active:opacity-70"
+            onPress={() => router.push("/messages")}
+          >
+            <SymbolView {...symbolProps("message")} size={22} tintColor={colors.primary} />
+            {unread ? (
+              <Text variant="caption" className="text-primary">
+                {unread > 99 ? "99+" : String(unread)}
+              </Text>
+            ) : null}
+          </Pressable>
+        </View>
       }
       ListEmptyComponent={
         status === "loading" ? (

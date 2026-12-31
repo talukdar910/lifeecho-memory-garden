@@ -3,6 +3,7 @@ import { Landmark, Menu, LogOut } from "lucide-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { isAdminQuery } from "@/lib/archive";
+import { conversationsQuery, unreadTotal } from "@/lib/messages";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth, useSignOut } from "@/lib/auth-context";
@@ -13,6 +14,7 @@ const memberLinks = [
   { to: "/community", label: "Community" },
   { to: "/archive", label: "Memory Archive" },
   { to: "/videos", label: "Living Videos" },
+  { to: "/messages", label: "Messages" },
   { to: "/verify", label: "Report a passing" },
   { to: "/profile", label: "Profile" },
 ] as const;
@@ -23,6 +25,8 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const installState = useInstallApp();
   const { data: isAdmin } = useQuery({ ...isAdminQuery(), enabled: !!user });
+  const { data: conversations } = useQuery({ ...conversationsQuery(), enabled: !!user, refetchInterval: 60_000 });
+  const unread = unreadTotal(conversations);
   const links = user && isAdmin ? [...memberLinks, { to: "/admin", label: "Admin" } as const] : memberLinks;
 
   return (
@@ -39,7 +43,7 @@ export function SiteHeader() {
                 className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors hover:text-foreground ${l.to === "/archive" ? "border border-memorial-line text-memorial-gold" : "text-muted-foreground"}`}
                 activeProps={{ className: "bg-secondary text-foreground" }}
               >
-                {l.to === "/archive" && <Landmark className="size-4" />}{l.label}
+                {l.to === "/archive" && <Landmark className="size-4" />}{l.label}{l.to === "/messages" && unread > 0 && <span className="ml-1 rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">{unread}<span className="sr-only"> unread</span></span>}
               </Link>
             ))}
         </nav>
@@ -84,7 +88,7 @@ export function SiteHeader() {
                       className="rounded-xl px-4 py-3 text-base text-muted-foreground hover:bg-secondary hover:text-foreground"
                       activeProps={{ className: "bg-secondary text-foreground" }}
                     >
-                      {l.label}
+                      {l.label}{l.to === "/messages" && unread > 0 && <span className="ml-1 rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">{unread}<span className="sr-only"> unread</span></span>}
                     </Link>
                   ))}
                   <Button variant="glass" className="mt-4" onClick={signOut}>
