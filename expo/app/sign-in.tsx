@@ -77,6 +77,12 @@ export default function SignInScreen() {
         <Button disabled={busy} onPress={() => void submit()}>
           {busy ? "Signing in…" : "Sign in"}
         </Button>
+        <Button variant="ghost" disabled={busy} onPress={() => router.push("/forgot-password")}>
+          Forgot password?
+        </Button>
+        <Button variant="ghost" disabled={busy} onPress={() => router.replace("/sign-up")}>
+          Create an account
+        </Button>
       </ScrollView>
     </KeyboardAvoidingView>
   );

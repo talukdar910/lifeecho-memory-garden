@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
-import { apiGet, apiHandlers, apiPost } from "@/lib/api-route";
+import { apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
 import { MyMemory } from "@/lib/api-schemas/memory";
-import { DEFAULT_PRIVACY } from "@/lib/memory-rules";
+import { DEFAULT_PRIVACY, isTextKind, MEMORY_KINDS } from "@/lib/memory-rules";
 import { signMediaPaths } from "@/lib/media-links";
 
 const PAGE_SIZE = 30;
@@ -47,17 +47,33 @@ export const Route = createFileRoute("/api/public/my-memories")({
         name: "createMemory",
         input: z.object({
           title: z.string().trim().min(1).max(120),
-          body: z.string().trim().min(1).max(5000),
+          body: z.string().trim().max(5000).optional(),
           privacy: z.enum(["private", "legacy", "public"]).optional(),
+          kind: z.enum(MEMORY_KINDS).optional(),
+          /** A path from createMediaUpload with purpose "memory"; required for photo, video and audio. */
+          mediaPath: z.string().optional(),
         }),
         output: MyMemory,
         handler: async ({ input, supabase, userId }) => {
+          const kind = input.kind ?? "story";
+          const text = isTextKind(kind);
+          if (text && !input.body) throw apiError(400, "Write a few words about this memory.");
+          if (text && input.mediaPath) throw apiError(400, "A written memory has no attachment.");
+          if (!text && !input.mediaPath?.startsWith(`${userId}/memories/`)) throw apiError(400, "Attach the file for this memory.");
           const { data, error } = await supabase
             .from("life_memories")
-            .insert({ owner_id: userId, kind: "story", title: input.title, body: input.body, privacy: input.privacy ?? DEFAULT_PRIVACY })
+            .insert({
+              owner_id: userId,
+              kind,
+              title: input.title,
+              body: input.body || null,
+              media_path: input.mediaPath ?? null,
+              privacy: input.privacy ?? DEFAULT_PRIVACY,
+            })
             .select("id, title, body, kind, emotion, privacy, media_path, memory_date, created_at")
             .single();
           if (error) throw error;
+          const link = await signMediaPaths(supabase, [data.media_path]);
           return {
             id: data.id,
             title: data.title,
@@ -65,7 +81,7 @@ export const Route = createFileRoute("/api/public/my-memories")({
             kind: data.kind,
             emotion: data.emotion,
             privacy: data.privacy,
-            mediaUrl: null,
+            mediaUrl: link(data.media_path),
             memoryDate: data.memory_date,
             createdAt: data.created_at,
           };

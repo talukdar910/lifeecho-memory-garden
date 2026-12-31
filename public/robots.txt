@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://lifeecho-memory-garden.lovable.app/sitemap.xml
+Sitemap: https://atternis-life.lovable.app/sitemap.xml

@@ -1,7 +1,10 @@
 import { Stack } from "expo-router";
-import { ScrollView, View } from "react-native";
+import { useState } from "react";
+import { Linking, ScrollView, View } from "react-native";
 
+import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
+import { getAppLinks } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { useHeaderOptions } from "@/lib/screen";
 import { space } from "@/lib/theme";
@@ -27,6 +30,16 @@ const sections = [
 
 export default function PrivacyScreen() {
   const header = useHeaderOptions("Privacy");
+  const [problem, setProblem] = useState("");
+  const openPolicy = async () => {
+    setProblem("");
+    try {
+      const { privacyUrl } = await getAppLinks();
+      await Linking.openURL(privacyUrl);
+    } catch {
+      setProblem("The policy didn't open. Check your connection and try again.");
+    }
+  };
   return (
     <>
       <Stack.Screen options={header} />
@@ -37,6 +50,16 @@ export default function PrivacyScreen() {
             <Text className="text-muted-foreground">{section.body}</Text>
           </View>
         ))}
+        <View className="gap-stack">
+          <Button variant="tinted" onPress={() => void openPolicy()}>
+            Read the full privacy policy
+          </Button>
+          {problem ? (
+            <Text className="text-destructive" accessibilityLiveRegion="polite">
+              {problem}
+            </Text>
+          ) : null}
+        </View>
       </ScrollView>
     </>
   );

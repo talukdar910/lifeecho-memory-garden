@@ -13,6 +13,8 @@ export function SiteFooter() {
         <div className="text-center md:text-right">
           <p>© {new Date().getFullYear()} Atternis Life · Founded by Talukdar Mustofa Aazeen</p>
           <Link to="/about" className="underline-offset-4 hover:text-foreground hover:underline">About Us</Link>
+          <span aria-hidden> · </span>
+          <Link to="/privacy" className="underline-offset-4 hover:text-foreground hover:underline">Privacy</Link>
         </div>
       </div>
     </footer>

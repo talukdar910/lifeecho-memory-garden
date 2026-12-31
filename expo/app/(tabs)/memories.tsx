@@ -1,20 +1,23 @@
-import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
+import { SymbolView } from "expo-symbols";
 import { useCallback, useRef, useState } from "react";
-import { FlatList, View } from "react-native";
+import { FlatList, Pressable, View } from "react-native";
 
 import { ListMessage, ListSkeleton } from "@/components/list-states";
+import { MemoryMedia } from "@/components/memory-media";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { listMyMemories, type ListMyMemoriesOutput } from "@/lib/api.gen";
 import { formatDate, PRIVACY_LABEL } from "@/lib/format";
 import { useTabContentStyle } from "@/lib/screen";
-import { radius, space } from "@/lib/theme";
+import { symbolProps } from "@/lib/symbols";
+import { space, useThemeColors } from "@/lib/theme";
 
 type Memory = ListMyMemoriesOutput["memories"][number];
 
 export default function MemoriesScreen() {
   const contentStyle = useTabContentStyle();
+  const colors = useThemeColors();
   const [memories, setMemories] = useState<Memory[]>([]);
   const [total, setTotal] = useState(0);
   const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
@@ -77,7 +80,7 @@ export default function MemoriesScreen() {
               <Text variant="caption">{total === 1 ? "1 memory kept" : `${total} memories kept`}</Text>
             ) : null}
           </View>
-          {status === "ready" && total > 0 ? <Button onPress={newMemory}>Write a memory</Button> : null}
+          {status === "ready" && total > 0 ? <Button onPress={newMemory}>Add a memory</Button> : null}
         </View>
       }
       ListEmptyComponent={
@@ -92,27 +95,29 @@ export default function MemoriesScreen() {
         ) : (
           <ListMessage
             title="Your first memory goes here"
-            detail="Write down a moment worth keeping. Only you see it until you decide otherwise."
-            action={{ label: "Write a memory", onPress: newMemory }}
+            detail="Write down a moment or add a photo worth keeping. Only you see it until you decide otherwise."
+            action={{ label: "Add a memory", onPress: newMemory }}
           />
         )
       }
       renderItem={({ item }) => (
         <View className="gap-stack">
-          <Text variant="caption">
-            {[formatDate(item.memoryDate ?? item.createdAt), PRIVACY_LABEL[item.privacy] ?? "Other"].filter(Boolean).join(" · ")}
-          </Text>
+          <View className="flex-row items-center gap-item">
+            <Text variant="caption" className="flex-1">
+              {[formatDate(item.memoryDate ?? item.createdAt), PRIVACY_LABEL[item.privacy] ?? "Other"].filter(Boolean).join(" · ")}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Change or delete ${item.title}`}
+              className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full active:bg-secondary"
+              onPress={() => router.push({ pathname: "/edit-memory", params: { id: item.id, title: item.title, privacy: item.privacy } })}
+            >
+              <SymbolView {...symbolProps("ellipsis")} size={22} tintColor={colors.mutedForeground} />
+            </Pressable>
+          </View>
           <Text variant="subtitle">{item.title}</Text>
           {item.body ? <Text numberOfLines={6}>{item.body}</Text> : null}
-          {item.kind === "photo" && item.mediaUrl ? (
-            <Image
-              source={{ uri: item.mediaUrl }}
-              style={{ width: "100%", aspectRatio: 4 / 3, borderRadius: radius.card }}
-              contentFit="cover"
-              transition={200}
-              accessibilityLabel={item.title}
-            />
-          ) : null}
+          <MemoryMedia kind={item.kind} url={item.mediaUrl} title={item.title} />
         </View>
       )}
     />

@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useRef, useState } from "react";
@@ -6,17 +5,17 @@ import { FlatList, Pressable, View } from "react-native";
 
 import { Avatar } from "@/components/avatar";
 import { ListMessage, ListSkeleton } from "@/components/list-states";
+import { MemoryMedia } from "@/components/memory-media";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { listCommunityFeed, setMemoryLike, type ListCommunityFeedOutput } from "@/lib/api.gen";
+import { countryName } from "@/lib/countries";
 import { formatDate } from "@/lib/format";
 import { useTabContentStyle } from "@/lib/screen";
 import { symbolProps } from "@/lib/symbols";
-import { radius, space, useThemeColors } from "@/lib/theme";
+import { space, useThemeColors } from "@/lib/theme";
 
 type Post = ListCommunityFeedOutput["posts"][number];
-
-const MEDIA_NOTE: Record<string, string> = { video: "Video memory", audio: "Voice memory" };
 
 export default function CommunityScreen() {
   const contentStyle = useTabContentStyle();
@@ -116,8 +115,7 @@ export default function CommunityScreen() {
 
 function PostRow({ post, onLike }: { post: Post; onLike: () => void }) {
   const colors = useThemeColors();
-  const meta = [post.authorCountry, formatDate(post.createdAt)].filter(Boolean).join(" · ");
-  const note = MEDIA_NOTE[post.kind];
+  const meta = [countryName(post.authorCountry), formatDate(post.createdAt)].filter(Boolean).join(" · ");
   return (
     <View className="gap-item">
       <View className="flex-row items-center gap-item">
@@ -143,16 +141,7 @@ function PostRow({ post, onLike }: { post: Post; onLike: () => void }) {
       </View>
       <Text variant="subtitle">{post.title}</Text>
       {post.body ? <Text>{post.body}</Text> : null}
-      {post.kind === "photo" && post.mediaUrl ? (
-        <Image
-          source={{ uri: post.mediaUrl }}
-          style={{ width: "100%", aspectRatio: 4 / 3, borderRadius: radius.card }}
-          contentFit="cover"
-          transition={200}
-          accessibilityLabel={post.title}
-        />
-      ) : null}
-      {note ? <Text variant="caption">{note}</Text> : null}
+      <MemoryMedia kind={post.kind} url={post.mediaUrl} title={post.title} />
       <View className="flex-row items-center gap-inset">
         <Pressable
           accessibilityRole="button"
@@ -168,7 +157,15 @@ function PostRow({ post, onLike }: { post: Post; onLike: () => void }) {
           />
           <Text variant="caption">{String(post.likeCount)}</Text>
         </Pressable>
-        <Text variant="caption">{post.commentCount === 1 ? "1 comment" : `${post.commentCount} comments`}</Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={post.commentCount === 1 ? "1 comment" : `${post.commentCount} comments`}
+          className="min-h-[44px] min-w-[44px] flex-row items-center gap-stack active:opacity-70"
+          onPress={() => router.push({ pathname: "/comments", params: { memoryId: post.id, title: post.title } })}
+        >
+          <SymbolView {...symbolProps("bubble")} size={21} tintColor={colors.mutedForeground} />
+          <Text variant="caption">{String(post.commentCount)}</Text>
+        </Pressable>
       </View>
     </View>
   );

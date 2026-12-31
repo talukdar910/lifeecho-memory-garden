@@ -7,6 +7,7 @@ export const accentTint = palette.dark.secondary;
 export const tabs = [
   { name: "index", title: "Community", sf: { default: "person.2", selected: "person.2.fill" }, md: "group" },
   { name: "archive", title: "Archive", sf: { default: "building.columns", selected: "building.columns.fill" }, md: "account_balance" },
+  { name: "videos", title: "Videos", sf: { default: "play.rectangle", selected: "play.rectangle.fill" }, md: "play_circle" },
   { name: "memories", title: "Memories", sf: { default: "book", selected: "book.fill" }, md: "menu_book" },
   { name: "profile", title: "Profile", sf: { default: "person", selected: "person.fill" }, md: "person" },
 ] as const;

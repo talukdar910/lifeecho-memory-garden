@@ -1,11 +1,12 @@
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
-import { FlatList, View } from "react-native";
+import { FlatList, Pressable, View } from "react-native";
 
 import { Avatar } from "@/components/avatar";
 import { ListMessage, ListSkeleton } from "@/components/list-states";
 import { Text } from "@/components/ui/Text";
 import { listArchiveProfiles, type ListArchiveProfilesOutput } from "@/lib/api.gen";
+import { countryName } from "@/lib/countries";
 import { lifeYears } from "@/lib/format";
 import { useTabContentStyle } from "@/lib/screen";
 import { space } from "@/lib/theme";
@@ -88,7 +89,12 @@ export default function ArchiveScreen() {
       renderItem={({ item }) => {
         const years = lifeYears(item.dateOfBirth, item.dateOfDeath);
         return (
-          <View className="flex-row items-center gap-inset">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Open the memorial of ${item.fullName}`}
+            className="min-h-[60px] flex-row items-center gap-inset active:opacity-70"
+            onPress={() => router.push({ pathname: "/memorial/[number]", params: { number: String(item.profileNumber) } })}
+          >
             <Avatar url={item.avatarUrl} name={item.fullName} size={60} />
             <View className="flex-1">
               <Text variant="subtitle" numberOfLines={2}>
@@ -96,10 +102,10 @@ export default function ArchiveScreen() {
               </Text>
               {years ? <Text className="text-primary">{years}</Text> : null}
               <Text variant="caption" numberOfLines={1}>
-                {[`Profile ${String(item.profileNumber).padStart(3, "0")}`, item.country].filter(Boolean).join(" · ")}
+                {[`Profile ${String(item.profileNumber).padStart(3, "0")}`, countryName(item.country)].filter(Boolean).join(" · ")}
               </Text>
             </View>
-          </View>
+          </Pressable>
         );
       }}
     />

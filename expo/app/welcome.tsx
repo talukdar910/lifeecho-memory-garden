@@ -67,7 +67,10 @@ export default function OpeningScreen() {
       </View>
 
       <View className="flex-1" />
-      <Button className="mt-group" onPress={() => router.push("/sign-in")}>
+      <Button className="mt-group" onPress={() => router.push("/sign-up")}>
+        Create account
+      </Button>
+      <Button variant="tinted" className="mt-item" onPress={() => router.push("/sign-in")}>
         Sign in
       </Button>
       <Text

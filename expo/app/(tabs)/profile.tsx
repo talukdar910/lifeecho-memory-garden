@@ -5,8 +5,10 @@ import { Pressable, ScrollView, View } from "react-native";
 
 import { Avatar } from "@/components/avatar";
 import { ListMessage } from "@/components/list-states";
+import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { getMyProfile, type GetMyProfileOutput } from "@/lib/api.gen";
+import { countryName } from "@/lib/countries";
 import { formatDate } from "@/lib/format";
 import { useTabContentStyle } from "@/lib/screen";
 import { signOut } from "@/lib/supabase-auth";
@@ -36,6 +38,8 @@ export default function ProfileScreen() {
 
   const name = profile?.name ?? "Member";
   const rows = [
+    { label: "Edit profile", onPress: () => router.push("/edit-profile"), destructive: false },
+    { label: "Legacy contacts", onPress: () => router.push("/legacy-contacts"), destructive: false },
     { label: "Blocked members", onPress: () => router.push("/blocked"), destructive: false },
     { label: "Privacy", onPress: () => router.push("/privacy"), destructive: false },
     { label: "Sign out", onPress: () => void signOut(), destructive: false },
@@ -58,9 +62,17 @@ export default function ProfileScreen() {
             <Text variant="caption">{profile.archived ? "Remembered" : "Alive & active"}</Text>
           </View>
           <Text variant="caption" className="text-center">
-            {[profile.country, profile.memberSince ? `Member since ${formatDate(profile.memberSince)}` : ""].filter(Boolean).join(" · ")}
+            {[countryName(profile.country), profile.memberSince ? `Member since ${formatDate(profile.memberSince)}` : ""].filter(Boolean).join(" · ")}
           </Text>
           {profile.bio ? <Text className="mt-stack text-center">{profile.bio}</Text> : null}
+          {profile.missing.length > 0 ? (
+            <View className="mt-inset items-center gap-stack">
+              <Text className="text-center text-muted-foreground">{`Still to add: ${profile.missing.join(", ")}.`}</Text>
+              <Button variant="tinted" onPress={() => router.push("/edit-profile")}>
+                Finish your profile
+              </Button>
+            </View>
+          ) : null}
         </View>
       ) : failed ? (
         <ListMessage title="Your profile didn't load" detail="Check your connection and try again." action={{ label: "Try again", onPress: () => void load() }} />
