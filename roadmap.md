@@ -51,3 +51,6 @@
 - [x] Push notifications: google-services.json for package app.atternislife.cvddh4 added to the phone app
 - [ ] Push notifications: check delivery on a real phone (waits on a new Android build and the website being published)
 - [ ] Later for messaging: photos in messages
+- [x] Google Play listing: store icon and banner made, messaging added to the store description
+- [ ] Google Play listing: phone screenshots with made-up people (2 to 8 needed; waits on the owner asking for them)
+- [ ] Google Play: owner starts the build from Publish → Play Store (Android) and finishes the release in Play Console
