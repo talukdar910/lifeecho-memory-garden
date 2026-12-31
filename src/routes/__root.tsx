@@ -100,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "creator", content: "Talukdar Mustofa Aazeen" },
       { name: "google-site-verification", content: "NZqMqn1fjTR7pWZ6kO_MaJrI6pBOgyHRagRqEqGbufU" },
       { property: "og:site_name", content: "Atternis Life" },
-      { name: "theme-color", content: "#0b1413" },
+      { name: "theme-color", content: "#0b0a09" },
       { property: "og:title", content: "Atternis Life — Your Life. Your Emotions. Your Legacy." },
       {
         property: "og:description",

@@ -8,8 +8,8 @@
   "lang": "en",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1413",
-  "theme_color": "#0b1413",
+  "background_color": "#0b0a09",
+  "theme_color": "#0b0a09",
   "icons": [
     {
       "src": "/apple-touch-icon.png",

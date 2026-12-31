@@ -3,40 +3,40 @@
 @tailwind utilities;
 
 /* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. Atternis Life is dark in both
-   appearances: emerald-black stone with the matte gold of the emblem. */
+   appearances: near-black stone with warm beige lettering. */
 @layer base {
   :root {
-    --background: 11 20 19;
-    --foreground: 242 245 243;
-    --card: 19 32 29;
-    --card-foreground: 242 245 243;
-    --primary: 212 180 106;
-    --primary-foreground: 26 20 5;
-    --secondary: 27 42 39;
-    --secondary-foreground: 242 245 243;
-    --muted: 27 42 39;
-    --muted-foreground: 169 184 179;
+    --background: 11 10 9;
+    --foreground: 243 240 234;
+    --card: 21 20 18;
+    --card-foreground: 243 240 234;
+    --primary: 214 194 154;
+    --primary-foreground: 23 21 18;
+    --secondary: 30 28 25;
+    --secondary-foreground: 243 240 234;
+    --muted: 30 28 25;
+    --muted-foreground: 181 169 147;
     --destructive: 255 107 94;
     --destructive-foreground: 31 6 3;
-    --border: 37 52 47;
-    --input: 27 42 39;
+    --border: 46 42 36;
+    --input: 30 28 25;
   }
 
   .dark:root {
-    --background: 11 20 19;
-    --foreground: 242 245 243;
-    --card: 19 32 29;
-    --card-foreground: 242 245 243;
-    --primary: 212 180 106;
-    --primary-foreground: 26 20 5;
-    --secondary: 27 42 39;
-    --secondary-foreground: 242 245 243;
-    --muted: 27 42 39;
-    --muted-foreground: 169 184 179;
+    --background: 11 10 9;
+    --foreground: 243 240 234;
+    --card: 21 20 18;
+    --card-foreground: 243 240 234;
+    --primary: 214 194 154;
+    --primary-foreground: 23 21 18;
+    --secondary: 30 28 25;
+    --secondary-foreground: 243 240 234;
+    --muted: 30 28 25;
+    --muted-foreground: 181 169 147;
     --destructive: 255 107 94;
     --destructive-foreground: 31 6 3;
-    --border: 37 52 47;
-    --input: 27 42 39;
+    --border: 46 42 36;
+    --input: 30 28 25;
   }
 }
 

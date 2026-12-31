@@ -49,7 +49,7 @@ function Index() {
         <img
           src={heroTree}
           alt="A glowing tree of life with points of light rising into the night sky"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom opacity-60 md:object-[center_75%]"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom opacity-60 grayscale sepia-[0.35] md:object-[center_75%]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-background/50 to-background" />
         <div className="pointer-events-none opacity-40"><Particles /></div>
