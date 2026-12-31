@@ -8,7 +8,7 @@ import { useToast } from "@/components/ui/Toast";
 import { deleteMyAccount } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { useHeaderOptions } from "@/lib/screen";
-import { signOut } from "@/lib/supabase-auth";
+import { supabase } from "@/integrations/supabase/client";
 import { space } from "@/lib/theme";
 
 const effects = [
@@ -29,7 +29,8 @@ export default function DeleteAccountScreen() {
     setProblem("");
     try {
       await deleteMyAccount();
-      await signOut();
+      // The account no longer exists, so only this phone's saved sign-in is cleared.
+      await supabase.auth.signOut({ scope: "local" });
       toast.show({ message: "Your account was deleted" });
       router.replace("/welcome");
     } catch {

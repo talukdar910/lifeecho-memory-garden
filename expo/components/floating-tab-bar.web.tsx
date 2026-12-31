@@ -88,6 +88,7 @@ export function FloatingTabBar({
             alignItems: "center",
             gap: 12,
             maxWidth: "100%",
+            ...(routes.length > 4 ? { width: "100%" as const } : null),
           }}
         >
           <View
@@ -100,6 +101,7 @@ export function FloatingTabBar({
                 padding: 4,
                 gap: 2,
                 flexShrink: 1,
+                flexGrow: routes.length > 4 ? 1 : 0,
                 borderRadius: BAR_HEIGHT / 2,
               },
             ]}
@@ -131,9 +133,13 @@ export function FloatingTabBar({
                   accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
                   onPress={onPress}
                   style={{
-                    minWidth: 76,
+                    // Five places share a phone's width: they shrink to equal shares instead of running off the edge.
+                    minWidth: routes.length > 4 ? 0 : 76,
+                    flexGrow: routes.length > 4 ? 1 : 0,
+                    flexShrink: 1,
+                    flexBasis: routes.length > 4 ? 0 : "auto",
                     minHeight: 44,
-                    paddingHorizontal: 14,
+                    paddingHorizontal: routes.length > 4 ? 0 : 14,
                     borderRadius: (BAR_HEIGHT - 8) / 2,
                     alignItems: "center",
                     justifyContent: "center",

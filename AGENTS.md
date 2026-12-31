@@ -65,3 +65,6 @@ use the editor.
 - Community post actions live in `PostInteractions`, write through the signed-in browser client under RLS, and invalidate the feed and affected comment list after success; why: keep counters and saved interactions in sync without fake local reactions.
 - Profile overview reads saved profile data, while Edit Profile retains the existing form; milestones display dated member memories, never invented life events, to preserve authentic member information.
 - Site address: `SITE_URL` in `src/lib/site.ts` and the Sitemap line in `public/robots.txt`.
+
+- The phone app (`expo/`) reads and writes only through operations in `src/routes/api/public/`, and shares the website's accounts and data; why: installed phone builds depend on those operations staying stable.
+- Phone uploads go straight to storage through a one-time place from `createMediaUpload`, never through an operation's body; files the website itself serves reach the phone as full public addresses via `siteFileUrl`; why: server memory is small and preview addresses need a sign-in the phone lacks.

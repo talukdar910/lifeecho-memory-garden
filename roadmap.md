@@ -39,6 +39,7 @@
 - [x] Home-screen app polish: Android adaptive icon, app-like touch behaviour
 - [x] Check phone, tablet and desktop layouts signed in (top bar fixed on tablets)
 - [x] Phone app foundation: Atternis Life name, icon, colours, serif font, opening screen
-- [ ] Phone app: sign-in with the website account, then Community, Archive, Videos, Memories, Profile (waits on the account connection that is generated at the start of the next request)
-- [ ] Phone app: Google Play listing, privacy policy and account deletion before submission
-- [ ] Phone app: in-app account deletion that removes sign-in and keeps Legacy memories for designated contacts
+- [x] Phone app: create account, sign in, forgot password; Community with likes, comments, report and block; Archive with memorial pages; Living Videos; My memories with photos, visibility and delete; Profile editing with picture; Legacy contacts; privacy; account deletion that keeps Legacy memories
+- [x] Public privacy policy page on the website for the store listing
+- [ ] Phone app: Google and Apple sign-in, video and voice recording uploads, translation of memories
+- [ ] Phone app: publish the website, then check the app on a real Android phone before sending it to Google Play
