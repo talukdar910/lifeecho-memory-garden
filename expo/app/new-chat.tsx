@@ -1,4 +1,4 @@
-import { router, Stack } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useEffect, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
@@ -9,7 +9,14 @@ import { ListMessage, ListSkeleton } from "@/components/list-states";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
-import { listMessageableMembers, startConversation, type ListMessageableMembersOutput } from "@/lib/api.gen";
+import { useToast } from "@/components/ui/Toast";
+import {
+  addConversationMembers,
+  listConversationMembers,
+  listMessageableMembers,
+  startConversation,
+  type ListMessageableMembersOutput,
+} from "@/lib/api.gen";
 import { countryName } from "@/lib/countries";
 import { readable } from "@/lib/layout";
 import { useHeaderOptions } from "@/lib/screen";
@@ -19,7 +26,12 @@ import { space, useThemeColors } from "@/lib/theme";
 type Member = ListMessageableMembersOutput["members"][number];
 
 export default function NewChatScreen() {
-  const header = useHeaderOptions("New chat");
+  // With `addTo`, this screen adds people to that group instead of starting a chat.
+  const { addTo, groupTitle } = useLocalSearchParams<{ addTo?: string; groupTitle?: string }>();
+  const adding = !!addTo;
+  const header = useHeaderOptions(adding ? "Add people" : "New chat");
+  const toast = useToast();
+  const [alreadyIn, setAlreadyIn] = useState<string[]>([]);
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState("");
@@ -30,7 +42,15 @@ export default function NewChatScreen() {
   const [groupName, setGroupName] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
-  const group = chosen.length >= 2;
+  const group = !adding && chosen.length >= 2;
+  const shown = members.filter((m) => !alreadyIn.includes(m.id));
+
+  useEffect(() => {
+    if (!addTo) return;
+    listConversationMembers({ id: addTo })
+      .then((result) => setAlreadyIn(result.members.map((m) => m.id)))
+      .catch(() => undefined);
+  }, [addTo]);
 
   useEffect(() => {
     let current = true;
@@ -51,6 +71,21 @@ export default function NewChatScreen() {
 
   const toggle = (member: Member) =>
     setChosen((list) => (list.some((m) => m.id === member.id) ? list.filter((m) => m.id !== member.id) : [...list, member]));
+
+  const add = async () => {
+    if (!addTo || !chosen.length) return;
+    setBusy(true);
+    setProblem("");
+    try {
+      await addConversationMembers({ id: addTo, memberIds: chosen.map((m) => m.id) });
+      toast.show({ message: chosen.length === 1 ? `${chosen[0]?.name ?? "Member"} added` : `${chosen.length} people added` });
+      router.back();
+    } catch {
+      setProblem("Nobody was added. One of these members may no longer be reachable, or the group is full.");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const create = async () => {
     if (group && !groupName.trim()) return setProblem("Give the group a name.");
@@ -84,13 +119,17 @@ export default function NewChatScreen() {
       <Stack.Screen options={header} />
       <FlatList
         className="flex-1 bg-background"
-        data={members}
+        data={shown}
         keyExtractor={(m) => m.id}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ ...readable, padding: space.margin, gap: space.stack }}
         ListHeaderComponent={
           <View className="gap-stack pb-item">
-            <Text className="text-muted-foreground">Choose one member for a private chat, or several to start a group.</Text>
+            <Text className="text-muted-foreground">
+              {adding
+                ? `They join ${groupTitle || "the group"} now and see its messages from this moment on.`
+                : "Choose one member for a private chat, or several to start a group."}
+            </Text>
             <Input accessibilityLabel="Find a member" placeholder="Find a member" value={search} onChangeText={setSearch} autoCorrect={false} />
             {chosen.length ? <Text variant="caption">{`Chosen: ${chosen.map((m) => m.name).join(", ")}`}</Text> : null}
           </View>
@@ -106,8 +145,8 @@ export default function NewChatScreen() {
             />
           ) : (
             <ListMessage
-              title={search.trim() ? "No member matches that name" : "No members to message yet"}
-              detail="Members who share in Community appear here."
+              title={search.trim() ? "No member matches that name" : adding ? "Nobody else to add" : "No members to message yet"}
+              detail={adding ? "Everyone you can message is already in this group." : "Members who share in Community appear here."}
             />
           )
         }
@@ -147,8 +186,8 @@ export default function NewChatScreen() {
               {problem}
             </Text>
           ) : null}
-          <Button disabled={busy || chosen.length === 0} onPress={() => void create()}>
-            {busy ? "Starting…" : group ? "Create group" : "Start chat"}
+          <Button disabled={busy || chosen.length === 0} onPress={() => void (adding ? add() : create())}>
+            {adding ? (busy ? "Adding…" : "Add to group") : busy ? "Starting…" : group ? "Create group" : "Start chat"}
           </Button>
         </View>
       </View>

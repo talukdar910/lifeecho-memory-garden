@@ -45,4 +45,7 @@
 - [ ] Phone app: publish the website, then check the app on a real Android phone before sending it to Google Play
 
 - [x] Messaging: private and group chats on the website and phone app, with unread counts, reporting, blocking and admin review
-- [ ] Later for messaging: adding members to an existing group, photos in messages, message notifications
+- [x] Add people to an existing group (website and phone app); newcomers see messages from when they joined
+- [x] New-message alerts inside the website and phone app
+- [ ] Phone push notifications for new messages (arrive when the app is closed) — waits on the owner creating a Firebase project and connecting Firebase Cloud Messaging
+- [ ] Later for messaging: photos in messages

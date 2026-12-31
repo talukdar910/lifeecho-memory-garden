@@ -3,6 +3,51 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "addConversationMembers",
+      "method": "POST",
+      "path": "/api/public/conversations/$id",
+      "file": "src/routes/api/public/conversations.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "memberIds": {
+            "minItems": 1,
+            "maxItems": 49,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "memberIds"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "added": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "added"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "addLegacyContact",
       "method": "POST",
       "path": "/api/public/legacy-contacts",
@@ -2332,7 +2377,7 @@
     "src/lib/locales.ts": "sha256:0622be58b43663dfb4e99415367d30af36aa455393dccda7dd15e1d2f9a6dddd",
     "src/lib/media-links.ts": "sha256:faf31cf7d5888b9fa4f4071bc43bb1a90357e266df6b243b40afc94b9aa94a90",
     "src/lib/memory-rules.ts": "sha256:a06865084eb4ec4cec72b2c779325f801107c3d1f0bc13e2c3bf4e12245c6048",
-    "src/lib/message-rules.ts": "sha256:1b46e5493d1a328a485a9e3406b22f03e9fbb3c347c541c7a4d2120bfebc758e",
+    "src/lib/message-rules.ts": "sha256:1fb9f0d70005d850c1a45da920142fc1f484a0f96d1f7b58b082481a312322d1",
     "src/lib/sample-videos.ts": "sha256:479445efbbbd334da519e6cd9136b08b23ef77f31424d252abe542ee62761981",
     "src/lib/site.ts": "sha256:2d429c28294facb9ab9b171ce3cd3bc7f065cb29d36e5ca18dff75a6eddaa728",
     "src/lib/supabase-auth-api.server.ts": "sha256:ef4eb2aba0cab401a98c3f07bc1e8b3a748971547d926c8e2f48db452efbd640",
@@ -2343,7 +2388,7 @@
     "src/routes/api/public/community-feed.ts": "sha256:2655f79a88fc95d5939fb1ca1bcd99e5795c6269187f0571cc392fa03643aa8a",
     "src/routes/api/public/conversation-messages.ts": "sha256:11e85872c9935d2c735dc4d0660ff4fba1ab99f8f863accd49786383f3a03290",
     "src/routes/api/public/conversation-read.ts": "sha256:31c42d8583e7b4167dd6f9d52c57dec788a82eb0d1b5aa26078321cb9fc27326",
-    "src/routes/api/public/conversations.$id.ts": "sha256:6f534f263df259d4e53045ac89f11f15220a27e31eb958e287a86e944eba3838",
+    "src/routes/api/public/conversations.$id.ts": "sha256:fda439c70f0c3fd4053d53d3e58464a14bb436c42784aea63c528d04dc22bc48",
     "src/routes/api/public/conversations.ts": "sha256:8be94c5e568e2bc07d4a576b92ed7b6f8674e8b19585c083c99107c3903f6755",
     "src/routes/api/public/legacy-contacts.ts": "sha256:5d8dee882a5746193241d52808d4767b57de61de79493be246ae2f23a12ab71d",
     "src/routes/api/public/living-videos.ts": "sha256:b4b56bc2d6e33477254972f92e5cfd220dcdd9b1f5b3a3b6de53abfc87b9ecd5",

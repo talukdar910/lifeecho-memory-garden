@@ -15,6 +15,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { MessageAlerts } from "../components/message-alerts";
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
@@ -106,6 +107,7 @@ export default function RootLayout() {
                       }}
                     />
                   </ExpandHost>
+                  <MessageAlerts />
                 </LovableApiGate>
                 <ToastHost />
               </ThemeProvider>

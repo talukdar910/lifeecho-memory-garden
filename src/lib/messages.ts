@@ -82,6 +82,13 @@ export async function markConversationRead(conversationId: string) {
   if (error) throw error;
 }
 
+/** Adds people to a group; returns how many joined. */
+export async function addConversationMembers(conversationId: string, memberIds: string[]) {
+  const { data, error } = await supabase.rpc("add_conversation_members", { _conversation: conversationId, _member_ids: memberIds });
+  if (error) throw error;
+  return data;
+}
+
 export async function leaveConversation(conversationId: string) {
   const { error } = await supabase.rpc("leave_conversation", { _conversation: conversationId });
   if (error) throw error;

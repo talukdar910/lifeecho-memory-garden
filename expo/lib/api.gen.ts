@@ -35,6 +35,22 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface AddConversationMembersInput {
+  id: string;
+  /**
+   * @minItems 1
+   * @maxItems 49
+   */
+  memberIds: string[];
+}
+export interface AddConversationMembersOutput {
+  added: number;
+}
+export function addConversationMembers(input: AddConversationMembersInput): Promise<AddConversationMembersOutput> {
+  const { id, ...rest } = input;
+  return api.post<AddConversationMembersOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}`, rest);
+}
+
 export interface AddLegacyContactInput {
   email: string;
   name?: string;

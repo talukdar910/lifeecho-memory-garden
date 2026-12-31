@@ -2,11 +2,12 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { createFileRoute, Link, notFound, useNavigate, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useQuery, useQueryClient, useSuspenseInfiniteQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { ArrowLeft, Ban, Flag, Loader2, LogOut, MoreHorizontal, Send } from "lucide-react";
+import { ArrowLeft, Ban, Flag, Loader2, LogOut, MoreHorizontal, Send, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Textarea } from "@/components/ui/textarea";
+import { AddMembersDialog } from "@/components/lifeecho/add-members-dialog";
 import { MemberAvatar } from "@/components/lifeecho/member-avatar";
 import { ensureCompleteProfile, useMediaUrls } from "@/lib/archive";
 import { useAuth } from "@/lib/auth-context";
@@ -88,6 +89,7 @@ function ChatPage() {
     : "Chat";
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const [adding, setAdding] = useState(false);
   const end = useRef<HTMLDivElement>(null);
   const newestId = messages.at(-1)?.id;
 
@@ -188,7 +190,10 @@ function ChatPage() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {isGroup ? (
-                <DropdownMenuItem onSelect={() => void leave()}><LogOut /> Leave group</DropdownMenuItem>
+                <>
+                  <DropdownMenuItem onSelect={() => setAdding(true)}><UserPlus /> Add people</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => void leave()}><LogOut /> Leave group</DropdownMenuItem>
+                </>
               ) : (
                 <DropdownMenuItem onSelect={() => void block()}><Ban /> Block {name}</DropdownMenuItem>
               )}
@@ -196,6 +201,16 @@ function ChatPage() {
           </DropdownMenu>
         )}
       </div>
+
+      {isGroup && (
+        <AddMembersDialog
+          conversationId={conversationId}
+          groupName={name}
+          memberIds={members.map((m) => m.user_id)}
+          open={adding}
+          onOpenChange={setAdding}
+        />
+      )}
 
       <div className="flex min-h-[50dvh] flex-col gap-3 py-5" aria-live="polite">
         {hasNextPage && (

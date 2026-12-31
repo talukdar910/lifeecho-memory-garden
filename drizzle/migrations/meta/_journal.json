@@ -85,6 +85,13 @@
       "when": 1798735539799,
       "tag": "0011_member_messaging",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798736586922,
+      "tag": "0012_add_group_members",
+      "breakpoints": true
     }
   ]
 }

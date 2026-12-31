@@ -775,6 +775,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_conversation_members: {
+        Args: { _conversation: string; _member_ids: string[] }
+        Returns: number
+      }
       admin_message_reports: {
         Args: Record<PropertyKey, never>
         Returns: {

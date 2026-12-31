@@ -1,6 +1,6 @@
 import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -93,12 +93,15 @@ export default function ChatScreen() {
     }, [refresh]),
   );
 
-  useEffect(() => {
-    if (!isGroup) return;
-    listConversationMembers({ id: conversationId })
-      .then(({ members }) => setMemberNames(["You", ...members.filter((m) => !m.me).map((m) => m.name)].join(", ")))
-      .catch(() => undefined);
-  }, [conversationId, isGroup]);
+  // On focus, so people added from the Add people screen show up on the way back.
+  useFocusEffect(
+    useCallback(() => {
+      if (!isGroup) return;
+      listConversationMembers({ id: conversationId })
+        .then(({ members }) => setMemberNames(["You", ...members.filter((m) => !m.me).map((m) => m.name)].join(", ")))
+        .catch(() => undefined);
+    }, [conversationId, isGroup]),
+  );
 
   const loadEarlier = async () => {
     if (!earlier || loadingEarlier.current) return;
@@ -152,13 +155,20 @@ export default function ChatScreen() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
       <Stack.Screen options={header} />
       <View className="border-b-hairline border-border bg-background">
-        <View className="flex-row items-center gap-item" style={{ ...readable, paddingHorizontal: space.margin, paddingVertical: space.inline }}>
-          <Text variant="caption" numberOfLines={1} className="flex-1">
-            {isGroup ? memberNames || "Group chat" : "Private chat"}
-          </Text>
+        <View style={{ ...readable, paddingHorizontal: space.margin, paddingVertical: space.inline }}>
+          <View className="flex-row items-center gap-item">
+            <Text variant="caption" numberOfLines={1} className="flex-1">
+              {isGroup ? memberNames || "Group chat" : "Private chat"}
+            </Text>
+            {!isGroup && otherMemberId ? (
+              <Button variant="ghost" onPress={() => router.push({ pathname: "/report", params: { authorId: otherMemberId, authorName: title } })}>
+                Block
+              </Button>
+            ) : null}
+          </View>
           {isGroup ? (
             confirmLeave ? (
-              <View className="flex-row gap-stack">
+              <View className="flex-row justify-end gap-stack">
                 <Button variant="destructive" disabled={busy} onPress={() => void leave()}>
                   Leave
                 </Button>
@@ -167,14 +177,15 @@ export default function ChatScreen() {
                 </Button>
               </View>
             ) : (
-              <Button variant="ghost" onPress={() => setConfirmLeave(true)}>
-                Leave group
-              </Button>
+              <View className="flex-row justify-between gap-stack">
+                <Button variant="ghost" onPress={() => router.push({ pathname: "/new-chat", params: { addTo: conversationId, groupTitle: title } })}>
+                  Add people
+                </Button>
+                <Button variant="ghost" onPress={() => setConfirmLeave(true)}>
+                  Leave group
+                </Button>
+              </View>
             )
-          ) : otherMemberId ? (
-            <Button variant="ghost" onPress={() => router.push({ pathname: "/report", params: { authorId: otherMemberId, authorName: title } })}>
-              Block
-            </Button>
           ) : null}
         </View>
       </View>
