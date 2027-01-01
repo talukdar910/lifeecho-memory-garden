@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useMediaUrls } from "@/lib/archive";
 import { countryName } from "@/lib/locales";
 import { getPublicEcho } from "@/lib/public-echo.functions";
+import cover from "@/assets/profile-cover.webp.asset.json";
 
 export const Route = createFileRoute("/echo/$memberId")({
   loader: async ({ params }) => {
@@ -51,30 +52,48 @@ function PublicEcho() {
   const { user } = useAuth();
   const { data: urls } = useMediaUrls([m.avatar_path, ...memories.map((x) => x.media_path)]);
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12">
-      <section className="flex flex-col gap-6 md:flex-row md:items-center">
-        <div className="size-28 shrink-0 overflow-hidden rounded-full bg-aurora">
-          {m.avatar_path && urls?.[m.avatar_path] && (
-            <img src={urls[m.avatar_path]} alt={m.full_name ?? ""} className="size-full object-cover" />
-          )}
-        </div>
-        <div>
+    <div className="profile-noir min-h-[calc(100dvh-4rem)] bg-background text-foreground">
+      {/* Same cover and centred header as the member's own profile. */}
+      <header className="relative mx-auto max-w-2xl overflow-hidden px-5 pt-10 text-center">
+        <img src={cover.url} alt="" aria-hidden draggable={false} fetchPriority="high" className="pointer-events-none absolute inset-x-0 top-0 h-72 w-full select-none object-cover opacity-60 md:mask-[linear-gradient(90deg,transparent,black_18%,black_82%,transparent)]" />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-72 bg-linear-to-b from-transparent via-transparent to-background" />
+        <div className="relative">
           <p className="eyebrow inline-flex items-center gap-1.5">
             <Globe2 className="size-3.5" /> Public memories
           </p>
-          <h1 className="mt-2 text-4xl font-semibold md:text-5xl">{m.full_name}</h1>
-          <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-            <StatusBadge status={m.status} />
-            <span>
-              {[countryName(m.country), `Member since ${format(new Date(m.member_since), "MMMM yyyy")}`]
-                .filter(Boolean)
-                .join(" · ")}
-            </span>
+          <div className="profile-portrait mx-auto mt-4 size-44 overflow-hidden rounded-full border-2 border-background bg-card">
+            {m.avatar_path && urls?.[m.avatar_path] && (
+              <img src={urls[m.avatar_path]} alt={m.full_name ?? ""} className="size-full object-cover" />
+            )}
           </div>
+          <h1 className="mt-5 text-4xl font-semibold text-primary">{m.full_name}</h1>
+          <div className="mt-2"><StatusBadge status={m.status} /></div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {[countryName(m.country), `Member since ${format(new Date(m.member_since), "MMMM yyyy")}`]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          <svg aria-hidden viewBox="0 0 400 40" preserveAspectRatio="none" className="mt-4 h-9 w-full text-primary">
+            <defs>
+              <linearGradient id="echo-chevron" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="currentColor" stopOpacity="0" />
+                <stop offset="0.5" stopColor="currentColor" />
+                <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,2 200,30 400,2 200,38" fill="url(#echo-chevron)" />
+          </svg>
         </div>
-      </section>
-      {m.bio && <p className="mt-8 max-w-3xl text-lg leading-relaxed whitespace-pre-line">{m.bio}</p>}
-      <div className="mt-12 columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
+      </header>
+      {m.bio && (
+        <section className="mx-auto mt-6 max-w-2xl px-6">
+          <h2 className="text-2xl font-medium text-primary">About {(m.full_name ?? "").trim().split(/\s+/)[0] || "this member"}</h2>
+          <p className="mt-2 whitespace-pre-line text-lg leading-snug">{m.bio}</p>
+        </section>
+      )}
+      <div className="mx-auto max-w-6xl px-5 pb-12">
+      {memories.length > 0 && <h2 className="mx-auto mt-9 max-w-2xl px-1 text-2xl font-medium text-primary">Memories</h2>}
+      <div className="mt-4 columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
         {memories.map((x) => (
           <MemoryCard
             key={x.id}
@@ -98,6 +117,7 @@ function PublicEcho() {
           </Button>
         </div>
       )}
+      </div>
     </div>
   );
 }
