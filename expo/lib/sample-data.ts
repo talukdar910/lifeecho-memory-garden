@@ -312,6 +312,15 @@ export const listArchiveProfiles: typeof real.listArchiveProfiles = (input) =>
   on ? Promise.resolve({ profiles: archive, nextAfterNumber: null }) : real.listArchiveProfiles(input);
 export const getArchiveProfile: typeof real.getArchiveProfile = (input) =>
   on ? Promise.resolve(memorial(input.profileNumber)) : real.getArchiveProfile(input);
+export const listLegacyContacts: typeof real.listLegacyContacts = () =>
+  on
+    ? Promise.resolve({
+        contacts: [
+          { id: "sample-contact-1", name: "Nora Marlowe", email: "nora.marlowe@example.com" },
+          { id: "sample-contact-2", name: "Daniel Marlowe", email: "daniel.marlowe@example.com" },
+        ],
+      })
+    : real.listLegacyContacts();
 export const getMyProfile: typeof real.getMyProfile = () => (on ? Promise.resolve(profile()) : real.getMyProfile());
 export const listLivingVideos: typeof real.listLivingVideos = () => (on ? Promise.resolve({ videos: [] }) : real.listLivingVideos());
 export const listLivingMembers: typeof real.listLivingMembers = () =>
