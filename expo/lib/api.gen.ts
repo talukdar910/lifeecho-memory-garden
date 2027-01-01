@@ -347,6 +347,18 @@ export function listLegacyContacts(): Promise<ListLegacyContactsOutput> {
   return api.get<ListLegacyContactsOutput>(`/api/public/legacy-contacts`);
 }
 
+export interface ListLivingMembersOutput {
+  members: {
+    id: string;
+    name: string;
+    avatarUrl: string | null;
+    publicCount: number;
+  }[];
+}
+export function listLivingMembers(): Promise<ListLivingMembersOutput> {
+  return api.get<ListLivingMembersOutput>(`/api/public/living-members`);
+}
+
 export interface ListLivingVideosOutput {
   videos: {
     id: string;

@@ -5,6 +5,7 @@ import { AppState } from "react-native";
 import { useToast } from "@/components/ui/Toast";
 import { listConversations } from "@/lib/sample-data";
 import { messageAlertLine, newMessageAlerts } from "@/lib/message-alerts";
+import { setUnreadTotal } from "@/lib/unread";
 import { useSignedIn } from "@/lib/use-signed-in";
 
 const CHECK_MS = 15_000;
@@ -25,7 +26,8 @@ export function MessageAlerts() {
     const check = async () => {
       if (AppState.currentState !== "active") return;
       try {
-        const { conversations } = await listConversations();
+        const { conversations, unreadTotal } = await listConversations();
+        setUnreadTotal(unreadTotal);
         if (stopped) return;
         const here = where.current;
         const openId = here.pathname === "/chat" ? (here.conversationId ?? null) : null;

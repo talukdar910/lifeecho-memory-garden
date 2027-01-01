@@ -42,7 +42,7 @@ export default function VideosScreen() {
   return (
     <FlatList
       className="flex-1 bg-background"
-      contentInsetAdjustmentBehavior="automatic"
+      contentInsetAdjustmentBehavior="never"
       data={videos}
       keyExtractor={(video) => video.id}
       contentContainerStyle={{ ...contentStyle, gap: space.group }}

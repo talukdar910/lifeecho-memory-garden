@@ -1499,6 +1499,60 @@
       }
     },
     {
+      "name": "listLivingMembers",
+      "method": "GET",
+      "path": "/api/public/living-members",
+      "file": "src/routes/api/public/living-members.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "avatarUrl": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "publicCount": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "avatarUrl",
+                "publicCount"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "members"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listLivingVideos",
       "method": "GET",
       "path": "/api/public/living-videos",
@@ -2512,6 +2566,7 @@
     "src/routes/api/public/conversations.$id.ts": "sha256:fda439c70f0c3fd4053d53d3e58464a14bb436c42784aea63c528d04dc22bc48",
     "src/routes/api/public/conversations.ts": "sha256:8be94c5e568e2bc07d4a576b92ed7b6f8674e8b19585c083c99107c3903f6755",
     "src/routes/api/public/legacy-contacts.ts": "sha256:5d8dee882a5746193241d52808d4767b57de61de79493be246ae2f23a12ab71d",
+    "src/routes/api/public/living-members.ts": "sha256:5e86f0462ec09d7c84f866c24e92db3527e47850af7bf03b9f6ceabe6d1f204e",
     "src/routes/api/public/living-videos.ts": "sha256:b4b56bc2d6e33477254972f92e5cfd220dcdd9b1f5b3a3b6de53abfc87b9ecd5",
     "src/routes/api/public/me.ts": "sha256:150f53c5d44a4a159c1030993798306d4a03a8ff5427d921437a9fb6dfd1c221",
     "src/routes/api/public/media-uploads.ts": "sha256:07d5a18bd2503088983893cb6c49cb1d4d77ba9f3594bbbd963295daee20597a",

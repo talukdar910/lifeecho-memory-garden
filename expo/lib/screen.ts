@@ -6,15 +6,15 @@ import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { readable } from "./layout";
 import { fonts, space, useThemeColors } from "./theme";
 
-/** Scroll content padding for a tab's root screen: the native tab bars inset iOS themselves. */
+/** Scroll content padding for a tab's root screen: below the status bar, and clear of the floating bottom bar. */
 export function useTabContentStyle() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   return {
     ...readable,
     paddingHorizontal: space.margin,
-    paddingTop: (Platform.OS === "ios" ? 0 : insets.top) + space.inset,
-    paddingBottom: (Platform.OS === "web" ? clearance : 0) + space.group,
+    paddingTop: insets.top + space.inset,
+    paddingBottom: clearance + space.group,
   };
 }
 

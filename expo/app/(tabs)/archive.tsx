@@ -60,7 +60,7 @@ export default function ArchiveScreen() {
   return (
     <FlatList
       className="flex-1 bg-background"
-      contentInsetAdjustmentBehavior="automatic"
+      contentInsetAdjustmentBehavior="never"
       data={profiles}
       keyExtractor={(profile) => profile.id}
       contentContainerStyle={{ ...contentStyle, gap: space.margin }}

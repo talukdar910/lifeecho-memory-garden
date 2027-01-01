@@ -47,6 +47,12 @@ export const palette = {
   },
 } as const;
 
+/** A palette colour at part strength, for lines, glows and see-through plates. */
+export function alpha(hex: string, opacity: number): string {
+  const n = Number.parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${opacity})`;
+}
+
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];
 

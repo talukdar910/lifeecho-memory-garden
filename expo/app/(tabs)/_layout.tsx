@@ -1,24 +1,26 @@
 import { Redirect } from "expo-router";
-import { NativeTabs } from "expo-router/native-tabs";
+import { Tabs } from "expo-router/js-tabs";
 import { View } from "react-native";
 
-import { usePlatformTabsOptions } from "@/components/native";
-import { accent, accentTint, tabs } from "@/lib/tabs";
+import { FloatingTabBar } from "@/components/floating-tab-bar";
+import { tabs } from "@/lib/tabs";
+import { useThemeColors } from "@/lib/theme";
 import { useSignedIn } from "@/lib/use-signed-in";
 
+// One bottom bar on iPhone, Android and Quick view: the floating bar the website uses, instead of each system's own.
 export default function TabsLayout() {
   const signedIn = useSignedIn();
-  const options = usePlatformTabsOptions();
+  const colors = useThemeColors();
   if (signedIn === "loading") return <View className="flex-1 bg-background" />;
   if (signedIn === "no") return <Redirect href="/welcome" />;
   return (
-    <NativeTabs {...options} tintColor={accent} indicatorColor={accentTint} labelVisibilityMode="labeled">
+    <Tabs
+      screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.background } }}
+      tabBar={(props) => <FloatingTabBar {...props} />}
+    >
       {tabs.map((tab) => (
-        <NativeTabs.Trigger key={tab.name} name={tab.name}>
-          <NativeTabs.Trigger.Icon sf={tab.sf} md={tab.md} />
-          <NativeTabs.Trigger.Label>{tab.title}</NativeTabs.Trigger.Label>
-        </NativeTabs.Trigger>
+        <Tabs.Screen key={tab.name} name={tab.name} options={{ title: tab.title }} />
       ))}
-    </NativeTabs>
+    </Tabs>
   );
 }

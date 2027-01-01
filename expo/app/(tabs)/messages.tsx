@@ -11,6 +11,7 @@ import { type ListConversationsOutput } from "@/lib/api.gen";
 import { listConversations } from "@/lib/sample-data";
 import { useNotificationPermission } from "@/lib/os/notifications";
 import { prepareMessageChannel, pushSupported } from "@/lib/push";
+import { setUnreadTotal } from "@/lib/unread";
 import { useTabContentStyle } from "@/lib/screen";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
@@ -37,7 +38,9 @@ export default function MessagesScreen() {
 
   const load = useCallback(async () => {
     try {
-      setConversations((await listConversations()).conversations);
+      const result = await listConversations();
+      setConversations(result.conversations);
+      setUnreadTotal(result.unreadTotal);
       setStatus("ready");
     } catch {
       setStatus((current) => (current === "ready" ? "ready" : "error"));
@@ -55,7 +58,7 @@ export default function MessagesScreen() {
   return (
     <FlatList
       className="flex-1 bg-background"
-      contentInsetAdjustmentBehavior="automatic"
+      contentInsetAdjustmentBehavior="never"
       data={conversations}
       keyExtractor={(c) => c.id}
       contentContainerStyle={{ ...contentStyle, gap: space.stack }}

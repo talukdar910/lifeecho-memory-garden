@@ -36,6 +36,7 @@ import { Route as ApiPublicConversationMessagesRouteImport } from './routes/api/
 import { Route as ApiPublicConversationReadRouteImport } from './routes/api/public/conversation-read'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
 import { Route as ApiPublicLegacyContactsRouteImport } from './routes/api/public/legacy-contacts'
+import { Route as ApiPublicLivingMembersRouteImport } from './routes/api/public/living-members'
 import { Route as ApiPublicLivingVideosRouteImport } from './routes/api/public/living-videos'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicMediaUploadsRouteImport } from './routes/api/public/media-uploads'
@@ -192,6 +193,11 @@ const ApiPublicLegacyContactsRoute = ApiPublicLegacyContactsRouteImport.update({
   path: '/api/public/legacy-contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLivingMembersRoute = ApiPublicLivingMembersRouteImport.update({
+  id: '/api/public/living-members',
+  path: '/api/public/living-members',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicLivingVideosRoute = ApiPublicLivingVideosRouteImport.update({
   id: '/api/public/living-videos',
   path: '/api/public/living-videos',
@@ -290,6 +296,7 @@ export interface FileRoutesByFullPath {
   '/api/public/conversation-read': typeof ApiPublicConversationReadRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/legacy-contacts': typeof ApiPublicLegacyContactsRoute
+  '/api/public/living-members': typeof ApiPublicLivingMembersRoute
   '/api/public/living-videos': typeof ApiPublicLivingVideosRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/media-uploads': typeof ApiPublicMediaUploadsRoute
@@ -332,6 +339,7 @@ export interface FileRoutesByTo {
   '/api/public/conversation-read': typeof ApiPublicConversationReadRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/legacy-contacts': typeof ApiPublicLegacyContactsRoute
+  '/api/public/living-members': typeof ApiPublicLivingMembersRoute
   '/api/public/living-videos': typeof ApiPublicLivingVideosRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/media-uploads': typeof ApiPublicMediaUploadsRoute
@@ -376,6 +384,7 @@ export interface FileRoutesById {
   '/api/public/conversation-read': typeof ApiPublicConversationReadRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/legacy-contacts': typeof ApiPublicLegacyContactsRoute
+  '/api/public/living-members': typeof ApiPublicLivingMembersRoute
   '/api/public/living-videos': typeof ApiPublicLivingVideosRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/media-uploads': typeof ApiPublicMediaUploadsRoute
@@ -420,6 +429,7 @@ export interface FileRouteTypes {
     | '/api/public/conversation-read'
     | '/api/public/conversations'
     | '/api/public/legacy-contacts'
+    | '/api/public/living-members'
     | '/api/public/living-videos'
     | '/api/public/me'
     | '/api/public/media-uploads'
@@ -462,6 +472,7 @@ export interface FileRouteTypes {
     | '/api/public/conversation-read'
     | '/api/public/conversations'
     | '/api/public/legacy-contacts'
+    | '/api/public/living-members'
     | '/api/public/living-videos'
     | '/api/public/me'
     | '/api/public/media-uploads'
@@ -505,6 +516,7 @@ export interface FileRouteTypes {
     | '/api/public/conversation-read'
     | '/api/public/conversations'
     | '/api/public/legacy-contacts'
+    | '/api/public/living-members'
     | '/api/public/living-videos'
     | '/api/public/me'
     | '/api/public/media-uploads'
@@ -541,6 +553,7 @@ export interface RootRouteChildren {
   ApiPublicConversationReadRoute: typeof ApiPublicConversationReadRoute
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
   ApiPublicLegacyContactsRoute: typeof ApiPublicLegacyContactsRoute
+  ApiPublicLivingMembersRoute: typeof ApiPublicLivingMembersRoute
   ApiPublicLivingVideosRoute: typeof ApiPublicLivingVideosRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicMediaUploadsRoute: typeof ApiPublicMediaUploadsRoute
@@ -746,6 +759,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLegacyContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/living-members': {
+      id: '/api/public/living-members'
+      path: '/api/public/living-members'
+      fullPath: '/api/public/living-members'
+      preLoaderRoute: typeof ApiPublicLivingMembersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/living-videos': {
       id: '/api/public/living-videos'
       path: '/api/public/living-videos'
@@ -920,6 +940,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicConversationReadRoute: ApiPublicConversationReadRoute,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
   ApiPublicLegacyContactsRoute: ApiPublicLegacyContactsRoute,
+  ApiPublicLivingMembersRoute: ApiPublicLivingMembersRoute,
   ApiPublicLivingVideosRoute: ApiPublicLivingVideosRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicMediaUploadsRoute: ApiPublicMediaUploadsRoute,

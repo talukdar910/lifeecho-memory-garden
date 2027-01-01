@@ -59,8 +59,7 @@ use the editor.
 - Metadata uses the shared `post-metadata` utility, including descendants inside sans-serif post surfaces; why: reading-text overrides must not replace metadata typography.
 - Post/media elevation and paragraph spacing use shared semantic shadow and leading tokens; why: floating surfaces and reading rhythm stay consistent across screens.
 - Community RPCs exclude deceased/dated-passing/archived profiles and Archive owners; `weaveTimeline` additionally removes cached Archive-owner posts, while fictional lives stay in a separate authored collection rather than impersonating member accounts; why: Archive isolation and transparent storytelling.
-- `UpdateWatcher` (root) reloads tabs when script hashes change; no service worker.
-- `src/server.ts` sends no-store on HTML (hashed assets cached); why: refresh loads newest build.
+- `UpdateWatcher` (root) reloads tabs on new script hashes; `src/server.ts` sends no-store HTML; no service worker; why: refresh loads newest build.
 
 - Community post actions live in `PostInteractions`, write through the signed-in browser client under RLS, and invalidate the feed and affected comment list after success; why: keep counters and saved interactions in sync without fake local reactions.
 - Profile overview reads saved profile data, while Edit Profile retains the existing form; milestones display dated member memories, never invented life events, to preserve authentic member information.
@@ -72,5 +71,6 @@ use the editor.
 - New-message alerts compare unread counts from the chat list (`newMessageAlerts`); website on realtime, phone on a 15-second check (`expo/lib/message-alerts.ts` mirrors the rule); why: no alert for the open chat or for old unread messages.
 - Chat reads (`conversation_messages`, `conversation_list`, the `messages` policy) all filter by the member's `joined_at`; why: people added to a group later must not see earlier messages on any path.
 - Message push goes through `pushNewMessage` (`message-push.server.ts`): the sender's own request triggers it after `send_message`, `claim_message_push` (service role only) claims each message once and returns the phones, and `push_devices` is unreadable by members; why: device addresses stay private and no message notifies twice. Android channel `messages` and data keys are fixed.
-- Store screenshots use the sample mode in `expo/lib/sample-data.ts`; covered screens import their reads from it; why: never show real members.
+- Store screenshots use sample mode (`expo/lib/sample-data.ts`); covered screens read through it; why: never show real members.
 - Chat attachments: `{sender_id}/messages/{conversation_id}/{file}`; `send_message` validates, `can_view_media` gates reads; why: one storage gate.
+- Phone bottom bar: `FloatingTabBar` on JS `Tabs` on every platform, icons from `expo/lib/tabs.ts`; why: owner wants the website's floating bar, not native bars.

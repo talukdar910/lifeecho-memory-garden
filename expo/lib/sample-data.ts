@@ -314,3 +314,14 @@ export const getArchiveProfile: typeof real.getArchiveProfile = (input) =>
   on ? Promise.resolve(memorial(input.profileNumber)) : real.getArchiveProfile(input);
 export const getMyProfile: typeof real.getMyProfile = () => (on ? Promise.resolve(profile()) : real.getMyProfile());
 export const listLivingVideos: typeof real.listLivingVideos = () => (on ? Promise.resolve({ videos: [] }) : real.listLivingVideos());
+export const listLivingMembers: typeof real.listLivingMembers = () =>
+  on
+    ? Promise.resolve({
+        members: [
+          { id: marco.id, name: marco.name, avatarUrl: picture.marco, publicCount: 9 },
+          { id: amara.id, name: amara.name, avatarUrl: picture.amara, publicCount: 14 },
+          { id: me.id, name: me.name, avatarUrl: picture.elena, publicCount: 6 },
+          { id: "sample-jonas", name: "Jonas Marlowe", avatarUrl: null, publicCount: 1 },
+        ],
+      })
+    : real.listLivingMembers();
