@@ -8,6 +8,7 @@ import { ensureCompleteProfile, useMediaUrls } from "@/lib/archive";
 import { useAuth } from "@/lib/auth-context";
 import { conversationName } from "@/lib/message-rules";
 import { conversationsQuery, useMessagesRealtime } from "@/lib/messages";
+import cover from "@/assets/profile-cover.webp.asset.json";
 
 export const Route = createFileRoute("/_authenticated/messages/")({
   head: () => ({
@@ -48,6 +49,10 @@ function MessagesPage() {
   useMessagesRealtime(null);
 
   return (
+    <div className="relative isolate min-h-[calc(100dvh-4rem)] overflow-hidden">
+      {/* Same world map as the profile cover, dimmed so chat names stay readable. */}
+      <img src={cover.url} alt="" aria-hidden draggable={false} fetchPriority="high" className="pointer-events-none absolute inset-0 -z-10 size-full select-none object-cover opacity-45" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-background/30 via-background/60 to-background" />
     <div className="mx-auto max-w-2xl px-5 py-8 pb-28 lg:pb-12">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <h1 className="truncate font-display text-3xl font-semibold min-[360px]:text-4xl">Messages</h1>
@@ -93,6 +98,7 @@ function MessagesPage() {
           })}
         </ul>
       )}
+    </div>
     </div>
   );
 }
