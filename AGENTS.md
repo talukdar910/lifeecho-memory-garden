@@ -71,6 +71,6 @@ use the editor.
 - New-message alerts compare chat-list unread counts (`newMessageAlerts`; phone mirror in `expo/lib/message-alerts.ts`, 15-second check); why: no alert for the open chat or old unread.
 - Chat reads (`conversation_messages`, `conversation_list`, `messages` policy) filter by `joined_at`; why: later-added members never see earlier messages.
 - Message push goes through `pushNewMessage` (`message-push.server.ts`): the sender's own request triggers it after `send_message`, `claim_message_push` (service role only) claims each message once and returns the phones, and `push_devices` is unreadable by members; why: device addresses stay private and no message notifies twice. Android channel `messages` and data keys are fixed.
-- Store screenshots use sample mode (`expo/lib/sample-data.ts`); covered screens read through it; why: never show real members.
+- Store screenshots read through sample mode (`expo/lib/sample-data.ts`); why: never show real members.
 - Chat attachments: `{sender_id}/messages/{conversation_id}/{file}`; `send_message` validates, `can_view_media` gates reads.
-- Phone bottom bar: `FloatingTabBar` on JS `Tabs` on every platform, icons from `expo/lib/tabs.ts`; why: owner wants the website's floating bar, not native bars.
+- Phone bottom bar: `FloatingTabBar` on JS `Tabs` everywhere (`expo/lib/tabs.ts`); why: owner wants the website's bar, not native ones.
