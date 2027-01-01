@@ -13,6 +13,13 @@ const tabs = [
   { to: "/profile", label: "Profile", icon: ProfileIcon },
 ] as const;
 
+/** Room at the very end of the page so the footer's last line clears the floating bar. */
+export function MobileTabBarSpacer() {
+  const { user } = useAuth();
+  if (!user) return null;
+  return <div aria-hidden="true" className="pb-safe lg:hidden" />;
+}
+
 /** App-style bottom navigation for signed-in members on phones. */
 export function MobileTabBar() {
   const { user } = useAuth();
@@ -30,7 +37,7 @@ export function MobileTabBar() {
           <Link
             key={to}
             to={to}
-            className={`group flex flex-col items-center justify-center gap-1 px-0.5 text-center text-[0.6rem] leading-none font-semibold tracking-[0.04em] uppercase transition-transform active:scale-90 ${to === "/archive" ? "text-memorial-gold" : "text-muted-foreground"}`}
+            className={`group flex flex-col items-center justify-center gap-1 px-0.5 text-center text-[0.55rem] leading-none font-semibold uppercase min-[360px]:text-[0.6rem] min-[360px]:tracking-[0.04em] min-[400px]:text-[0.66rem] transition-transform active:scale-90 ${to === "/archive" ? "text-memorial-gold" : "text-muted-foreground"}`}
             activeProps={{ className: "text-primary tab-glow", "aria-current": "page" }}
           >
             <span className="relative flex h-8 w-14 items-center justify-center">
