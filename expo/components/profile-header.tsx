@@ -11,8 +11,8 @@ import { space, useThemeColors } from "@/lib/theme";
 
 // The same world map as the website's profile; it is part of the design and the same for every member.
 const cover = require("../assets/profile-cover.webp");
-const COVER_HEIGHT = 288;
-export const PORTRAIT = 168;
+const COVER_HEIGHT = 216;
+export const PORTRAIT = 112;
 
 /** The gold V-shaped line that closes the top of a profile, as on the website. */
 export function ProfileAccent() {
@@ -74,13 +74,13 @@ export function ProfileHeader({ name, avatarUrl, archived, paddingTop, top, badg
       </View>
       <View style={{ ...readable, paddingHorizontal: space.margin, paddingTop }} className="items-center">
         {top}
-        <View className="mt-stack">
+        <View className="mt-inline">
           <View className="rounded-full border-2 border-primary bg-card p-[3px]">
             <Avatar url={avatarUrl} name={name} size={PORTRAIT} />
           </View>
-          {badge ? <View style={{ position: "absolute", right: 0, bottom: 0 }}>{badge}</View> : null}
+          {badge ? <View style={{ position: "absolute", right: 0, bottom: -4 }}>{badge}</View> : null}
         </View>
-        <Text face="display" accessibilityRole="header" className="mt-inset text-center text-[36px] leading-[44px] text-primary">
+        <Text face="display" accessibilityRole="header" className="mt-item text-center text-[30px] leading-[38px] text-primary">
           {name}
         </Text>
         <View className="mt-stack">
@@ -91,7 +91,7 @@ export function ProfileHeader({ name, avatarUrl, archived, paddingTop, top, badg
             {meta}
           </Text>
         ) : null}
-        <View className="mt-inset w-full">
+        <View className="mt-item w-full">
           <ProfileAccent />
         </View>
       </View>

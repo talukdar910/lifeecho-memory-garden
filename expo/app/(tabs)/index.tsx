@@ -5,6 +5,7 @@ import { SymbolView } from "expo-symbols";
 import { useCallback, useRef, useState } from "react";
 import { FlatList, Pressable, View } from "react-native";
 
+import { AppBrand } from "@/components/app-brand";
 import { Avatar } from "@/components/avatar";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { ListMessage, ListSkeleton } from "@/components/list-states";
@@ -21,8 +22,6 @@ import { alpha, space, useThemeColors } from "@/lib/theme";
 
 type Post = ListCommunityFeedOutput["posts"][number];
 type Member = ListLivingMembersOutput["members"][number];
-
-const emblem = require("../../assets/icon.png");
 
 export default function CommunityScreen() {
   const contentStyle = useTabContentStyle();
@@ -158,15 +157,7 @@ function CommunityHeader({ members }: { members: Member[] }) {
   const colors = useThemeColors();
   return (
     <View className="gap-inset">
-      <View className="flex-row items-center gap-item" accessibilityRole="header" accessibilityLabel="Atternis Life">
-        <Image source={emblem} style={{ width: 40, height: 40, borderRadius: 10 }} contentFit="cover" />
-        <Text face="display" className="flex-1 text-[26px] leading-[32px]" numberOfLines={1}>
-          Atternis{" "}
-          <Text face="display" className="text-[26px] leading-[32px] text-primary">
-            Life
-          </Text>
-        </Text>
-      </View>
+      <AppBrand />
 
       <Pressable
         accessibilityRole="button"

@@ -322,7 +322,35 @@ export const listLegacyContacts: typeof real.listLegacyContacts = () =>
       })
     : real.listLegacyContacts();
 export const getMyProfile: typeof real.getMyProfile = () => (on ? Promise.resolve(profile()) : real.getMyProfile());
-export const listLivingVideos: typeof real.listLivingVideos = () => (on ? Promise.resolve({ videos: [] }) : real.listLivingVideos());
+export const listLivingVideos: typeof real.listLivingVideos = () =>
+  on
+    ? Promise.resolve({
+        videos: [
+          {
+            id: "sample-video-1",
+            authorName: amara.name,
+            title: "A candle for Grandma's birthday",
+            body: null,
+            videoUrl: `${FILES}/9276a325-84fb-4133-b235-faa4a6e6ac40/sample-candlelight.mp4`,
+            date: ago(3 * DAY),
+            location: "CA",
+            fictional: false,
+            memorialNumber: null,
+          },
+          {
+            id: "sample-video-2",
+            authorName: marco.name,
+            title: "The chapel of my childhood",
+            body: null,
+            videoUrl: `${FILES}/461a8875-dee1-48bb-8012-6b84a30828ae/sample-chapel.mp4`,
+            date: ago(5 * DAY),
+            location: "IT",
+            fictional: false,
+            memorialNumber: null,
+          },
+        ],
+      })
+    : real.listLivingVideos();
 export const listLivingMembers: typeof real.listLivingMembers = () =>
   on
     ? Promise.resolve({

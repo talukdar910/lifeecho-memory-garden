@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, type ScrollViewInstance, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { SiteCredit } from "@/components/app-brand";
 import { ListMessage } from "@/components/list-states";
 import { PORTRAIT, ProfileHeader } from "@/components/profile-header";
 import { Button } from "@/components/ui/Button";
@@ -115,7 +116,7 @@ export default function ProfileScreen() {
           name={name}
           avatarUrl={profile.avatarUrl}
           archived={profile.archived}
-          paddingTop={paddingTop}
+          paddingTop={insets.top + space.inline}
           top={
             <View className="w-full flex-row justify-end">
               <Pressable
@@ -133,13 +134,13 @@ export default function ProfileScreen() {
               accessibilityRole="button"
               accessibilityLabel="Change profile picture"
               disabled={savingPicture}
-              className="h-[48px] w-[48px] items-center justify-center rounded-full border-hairline border-primary bg-background active:opacity-70"
+              className="h-[44px] w-[44px] items-center justify-center rounded-full border-hairline border-primary bg-background active:opacity-70"
               onPress={() => void changePicture()}
             >
               {savingPicture ? (
                 <ActivityIndicator color={colors.primary} />
               ) : (
-                <SymbolView {...symbolProps("camera")} size={22} tintColor={colors.primary} />
+                <SymbolView {...symbolProps("camera")} size={20} tintColor={colors.primary} />
               )}
             </Pressable>
           }
@@ -153,7 +154,7 @@ export default function ProfileScreen() {
               action={{ label: "Try again", onPress: () => void load() }}
             />
           ) : (
-            <View className="mt-pause items-center gap-item" accessibilityLabel="Loading">
+            <View className="mt-group items-center gap-item" accessibilityLabel="Loading">
               <View className="rounded-full bg-muted" style={{ width: PORTRAIT, height: PORTRAIT }} />
               <View className="h-[28px] w-[180px] rounded-control bg-muted" />
             </View>
@@ -307,6 +308,10 @@ export default function ProfileScreen() {
               {row.label === "Sign out" ? null : <SymbolView {...symbolProps("chevron.right")} size={16} tintColor={colors.mutedForeground} />}
             </Pressable>
           ))}
+        </View>
+
+        <View className="mt-group">
+          <SiteCredit />
         </View>
       </View>
     </ScrollView>
