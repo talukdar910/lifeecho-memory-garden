@@ -1,13 +1,12 @@
 import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Avatar } from "@/components/avatar";
 import { ListMessage, ListSkeleton } from "@/components/list-states";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { ApiError, leaveConversation, markConversationRead, sendConversationMessage, type ListConversationMessagesOutput } from "@/lib/api.gen";
@@ -15,7 +14,7 @@ import { listConversationMembers, listConversationMessages } from "@/lib/sample-
 import { readable } from "@/lib/layout";
 import { useHeaderOptions } from "@/lib/screen";
 import { symbolProps } from "@/lib/symbols";
-import { space, useThemeColors } from "@/lib/theme";
+import { fonts, space, useThemeColors } from "@/lib/theme";
 
 type Message = ListConversationMessagesOutput["messages"][number];
 
@@ -205,18 +204,18 @@ export default function ChatScreen() {
           )
         }
         renderItem={({ item }) => (
-          <View className={item.mine ? "flex-row justify-end" : "flex-row items-end gap-stack"}>
+          <View className={item.mine ? "flex-row justify-end" : "flex-row items-start gap-stack"}>
             {!item.mine && isGroup ? <Avatar url={item.senderAvatarUrl} name={item.senderName} size={32} /> : null}
-            <View className={`max-w-[78%] rounded-card px-4 py-2 ${item.mine ? "bg-primary" : "bg-secondary"}`}>
-              {!item.mine && isGroup ? (
-                <Text variant="caption" className="text-primary" numberOfLines={1}>
-                  {item.senderName}
-                </Text>
-              ) : null}
-              <Text className={item.mine ? "text-primary-foreground" : "text-foreground"}>{item.body}</Text>
-              <Text variant="caption" className={item.mine ? "text-primary-foreground opacity-70" : undefined}>
-                {timeLabel(item.createdAt)}
-              </Text>
+            <View className={`max-w-[78%] gap-1 ${item.mine ? "items-end" : "items-start"}`}>
+              <View className="rounded-[8px] border border-primary bg-card px-4 py-2">
+                {!item.mine && isGroup ? (
+                  <Text variant="caption" className="text-primary" numberOfLines={1}>
+                    {item.senderName}
+                  </Text>
+                ) : null}
+                <Text className="text-foreground">{item.body}</Text>
+              </View>
+              <Text variant="caption">{timeLabel(item.createdAt)}</Text>
             </View>
             {!item.mine ? (
               <Pressable
@@ -227,7 +226,7 @@ export default function ChatScreen() {
                   router.push({ pathname: "/report", params: { messageId: item.id, authorId: item.senderId, authorName: item.senderName } })
                 }
               >
-                <SymbolView {...symbolProps("flag")} size={18} tintColor={colors.mutedForeground} />
+                <SymbolView {...symbolProps("flag")} size={18} tintColor={colors.primary} />
               </Pressable>
             ) : null}
           </View>
@@ -240,19 +239,28 @@ export default function ChatScreen() {
               {problem}
             </Text>
           ) : null}
-          <View className="flex-row items-end gap-stack">
-            <Input
+          <View className="flex-row items-end gap-stack rounded-[28px] border border-primary bg-card p-1 pl-4">
+            <TextInput
               accessibilityLabel="Your message"
-              placeholder="Write a message"
+              placeholder="Type a message…"
+              placeholderTextColor={colors.mutedForeground}
               value={draft}
               onChangeText={setDraft}
               multiline
               maxLength={2000}
-              className="max-h-[120px] flex-1"
+              className="max-h-[120px] min-h-[44px] flex-1 py-2 text-[17px] text-foreground"
+              style={{ fontFamily: fonts.regular }}
             />
-            <Button disabled={busy || !draft.trim()} onPress={() => void send()}>
-              {busy ? "Sending…" : "Send"}
-            </Button>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Send message"
+              accessibilityState={{ disabled: busy || !draft.trim() }}
+              disabled={busy || !draft.trim()}
+              className={`min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-primary active:opacity-80 ${busy || !draft.trim() ? "opacity-50" : ""}`}
+              onPress={() => void send()}
+            >
+              <SymbolView {...symbolProps("arrow.up")} size={22} tintColor={colors.primaryForeground} />
+            </Pressable>
           </View>
         </View>
       </View>

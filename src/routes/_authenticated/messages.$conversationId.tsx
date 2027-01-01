@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { createFileRoute, Link, notFound, useNavigate, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useQuery, useQueryClient, useSuspenseInfiniteQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { ArrowLeft, Ban, Flag, Loader2, LogOut, MoreHorizontal, Send, UserPlus } from "lucide-react";
+import { Ban, ChevronLeft, Flag, Loader2, LogOut, MoreHorizontal, SendHorizontal, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -171,22 +171,23 @@ function ChatPage() {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col px-5 pt-4">
-      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border/60 pb-3">
-        <Button asChild variant="ghost" size="icon" aria-label="Back to messages">
-          <Link to="/messages"><ArrowLeft /></Link>
+      <div className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border/60 pb-3">
+        <Button asChild variant="ghost" size="icon" className="text-primary" aria-label="Back to messages">
+          <Link to="/messages"><ChevronLeft strokeWidth={1.5} className="size-6" /></Link>
         </Button>
+        <MemberAvatar name={name} group={isGroup} size="size-10" />
         <div className="min-w-0">
-          <h1 className="truncate font-display text-2xl font-semibold">{name}</h1>
-          {isGroup && (
-            <p className="truncate text-sm text-muted-foreground">
-              {["You", ...members.filter((m) => m.user_id !== user?.id).map((m) => m.full_name ?? "Former member")].join(", ")}
-            </p>
-          )}
+          <h1 className="truncate font-display text-lg leading-tight font-semibold">{name}</h1>
+          <p className="truncate text-sm leading-tight text-muted-foreground">
+            {isGroup
+              ? ["You", ...members.filter((m) => m.user_id !== user?.id).map((m) => m.full_name ?? "Former member")].join(", ")
+              : "Private chat"}
+          </p>
         </div>
         {(isGroup || conversation?.other_id) && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Chat options"><MoreHorizontal /></Button>
+              <Button variant="ghost" size="icon" className="text-primary" aria-label="Chat options"><MoreHorizontal strokeWidth={1.5} /></Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {isGroup ? (
@@ -223,20 +224,20 @@ function ChatPage() {
           const mine = m.sender_id === user?.id;
           const sender = m.sender_name ?? "Former member";
           return (
-            <div key={m.id} className={`flex items-end gap-2 ${mine ? "flex-row-reverse" : ""}`}>
+            <div key={m.id} className={`flex items-start gap-2 ${mine ? "flex-row-reverse" : ""}`}>
               {!mine && isGroup && (
                 <MemberAvatar url={m.sender_avatar ? urls?.[m.sender_avatar] : undefined} name={sender} size="size-8" />
               )}
-              <div className={`max-w-[80%] min-w-0 rounded-2xl px-4 py-2 ${mine ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground"}`}>
-                {!mine && isGroup && <p className="text-sm font-semibold text-primary">{sender}</p>}
-                <p className="text-lg leading-snug break-words whitespace-pre-wrap">{m.body}</p>
-                <p className={`post-metadata text-xs ${mine ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
-                  {format(new Date(m.created_at), "d MMM, HH:mm")}
-                </p>
+              <div className={`flex max-w-[80%] min-w-0 flex-col gap-1 ${mine ? "items-end" : "items-start"}`}>
+                <div className="chat-bubble max-w-full rounded-md px-3.5 py-2 text-foreground">
+                  {!mine && isGroup && <p className="text-sm font-semibold text-primary">{sender}</p>}
+                  <p className="text-lg leading-snug break-words whitespace-pre-wrap">{m.body}</p>
+                </div>
+                <p className="post-metadata text-xs text-muted-foreground">{format(new Date(m.created_at), "d MMM, HH:mm")}</p>
               </div>
               {!mine && (
-                <Button variant="ghost" size="icon" className="shrink-0 text-muted-foreground" aria-label={`Report this message from ${sender}`} onClick={() => void report(m.id)}>
-                  <Flag className="size-4" />
+                <Button variant="ghost" size="icon" className="shrink-0 text-primary/60" aria-label={`Report this message from ${sender}`} onClick={() => void report(m.id)}>
+                  <Flag strokeWidth={1.5} className="size-4" />
                 </Button>
               )}
             </div>
@@ -247,20 +248,23 @@ function ChatPage() {
 
       <form
         onSubmit={submit}
-        className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 -mx-5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 border-t border-border/60 bg-background px-5 py-3 lg:bottom-0"
+        className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 -mx-5 border-t border-border/60 bg-background px-5 py-3 lg:bottom-0"
       >
+        <div className="chat-composer grid grid-cols-[minmax(0,1fr)_auto] items-end gap-1 rounded-[1.75rem] p-1 pl-4 focus-within:ring-1 focus-within:ring-primary">
         <Textarea
           aria-label="Your message"
+          placeholder="Type a message…"
           rows={1}
           value={draft}
           maxLength={MAX_MESSAGE_LENGTH}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={onKey}
-          className="max-h-40 min-h-11 resize-none text-lg"
+          className="max-h-40 min-h-11 resize-none border-0 bg-transparent px-0 py-2.5 text-lg shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
         <Button type="submit" variant="hero" size="icon" className="size-11 rounded-full" disabled={busy || !draft.trim()} aria-label="Send message">
-          {busy ? <Loader2 className="animate-spin" /> : <Send />}
+          {busy ? <Loader2 className="animate-spin" /> : <SendHorizontal strokeWidth={1.5} />}
         </Button>
+        </div>
       </form>
     </div>
   );

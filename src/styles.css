@@ -237,6 +237,18 @@
   background-image: var(--gradient-aurora);
 }
 
+/* Chat: fine gold outline bubbles and composer */
+@utility chat-bubble {
+  background: var(--gradient-card);
+  border: 1px solid color-mix(in oklab, var(--primary) 60%, transparent);
+  box-shadow: 0 0 14px -8px color-mix(in oklab, var(--primary) 70%, transparent), inset 0 1px 0 color-mix(in oklab, var(--primary-glow) 14%, transparent);
+}
+
+@utility chat-composer {
+  background: var(--gradient-card);
+  border: 1px solid color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
 @utility glass-panel {
   background: var(--gradient-card);
   border: 1px solid var(--color-border);
