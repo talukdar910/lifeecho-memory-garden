@@ -30,8 +30,7 @@ export const Route = createFileRoute("/_authenticated/verify")({
     ],
   }),
   loader: async ({ context }) => {
-    await ensureCompleteProfile(context.queryClient);
-    await context.queryClient.ensureQueryData(myDeathReportsQuery());
+    await Promise.all([ensureCompleteProfile(context.queryClient), context.queryClient.ensureQueryData(myDeathReportsQuery())]);
   },
   component: VerifyPage,
 });

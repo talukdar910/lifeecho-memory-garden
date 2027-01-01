@@ -21,8 +21,7 @@ export const Route = createFileRoute("/_authenticated/archive/")({
     ],
   }),
   loader: async ({ context }) => {
-    await ensureCompleteProfile(context.queryClient);
-    await context.queryClient.ensureQueryData(archiveListQuery());
+    await Promise.all([ensureCompleteProfile(context.queryClient), context.queryClient.ensureQueryData(archiveListQuery())]);
   },
   component: ArchivePage,
 });

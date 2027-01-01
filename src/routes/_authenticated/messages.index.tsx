@@ -22,8 +22,7 @@ export const Route = createFileRoute("/_authenticated/messages/")({
     ],
   }),
   loader: async ({ context }) => {
-    await ensureCompleteProfile(context.queryClient);
-    await context.queryClient.ensureQueryData(conversationsQuery());
+    await Promise.all([ensureCompleteProfile(context.queryClient), context.queryClient.ensureQueryData(conversationsQuery())]);
   },
   errorComponent: MessagesError,
   notFoundComponent: () => <p className="mx-auto max-w-2xl px-5 py-16 text-muted-foreground">This page doesn't exist.</p>,

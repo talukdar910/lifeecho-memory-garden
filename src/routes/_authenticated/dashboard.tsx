@@ -34,8 +34,9 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
     ],
   }),
   loader: async ({ context }) => {
-    await ensureCompleteProfile(context.queryClient);
+    // Ask for the profile and the page's data together, so the first screen arrives one round trip sooner.
     await Promise.all([
+      ensureCompleteProfile(context.queryClient),
       context.queryClient.ensureQueryData(myMemoriesQuery()),
       context.queryClient.ensureQueryData(legacyContactsQuery()),
     ]);

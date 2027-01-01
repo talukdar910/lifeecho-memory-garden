@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import emblem from "@/assets/logo-emblem.png";
+import emblem from "@/assets/logo-emblem.webp";
 
 /** Gold "A" with ECG line on a white background. */
 export function LogoMark({ className = "size-8" }: { className?: string }) {
-  return <img src={emblem} alt="" aria-hidden="true" className={`${className} rounded-[22%] object-cover`} />;
+  return <img src={emblem} alt="" aria-hidden="true" width={192} height={192} decoding="async" className={`${className} rounded-[22%] object-cover`} />;
 }
 
 export function Logo() {

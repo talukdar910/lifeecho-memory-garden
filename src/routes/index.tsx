@@ -3,7 +3,7 @@ import { BookOpen, Image, Video, Mic, Lock, Globe2, Infinity as InfinityIcon, Ar
 import { Button } from "@/components/ui/button";
 import { Particles } from "@/components/lifeecho/particles";
 import { siteUrl } from "@/lib/site";
-import heroTree from "@/assets/hero-tree.jpg";
+import heroTree from "@/assets/hero-tree.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -49,6 +49,9 @@ function Index() {
         <img
           src={heroTree}
           alt="A glowing tree of life with points of light rising into the night sky"
+          width={1024}
+          height={1536}
+          fetchPriority="high"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom opacity-60 grayscale sepia-[0.35] md:object-[center_75%]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-background/50 to-background" />

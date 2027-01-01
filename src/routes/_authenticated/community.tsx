@@ -24,8 +24,9 @@ export const Route = createFileRoute("/_authenticated/community")({
     ],
   }),
   loader: async ({ context }) => {
-    await ensureCompleteProfile(context.queryClient);
+    // Ask for the profile and the page's data together, so the first screen arrives one round trip sooner.
     await Promise.all([
+      ensureCompleteProfile(context.queryClient),
       context.queryClient.ensureInfiniteQueryData(communityFeedQuery()),
       context.queryClient.ensureQueryData(archiveListQuery()),
     ]);
@@ -83,7 +84,7 @@ function CommunityPage() {
         <LivingStrip members={members.data ?? []} urls={urls} />
 
         <div className="mt-5 space-y-5 sm:mt-7 sm:space-y-7">
-          {visiblePosts.slice(0, 2).map((post) => <PostCard key={post.id} post={post} urls={urls} />)}
+          {visiblePosts.slice(0, 2).map((post, i) => <PostCard key={post.id} post={post} urls={urls} first={i === 0} />)}
           {FICTIONAL_LIVES.map((life, index) => {
             const post = visiblePosts[index + 2];
             return (
@@ -128,7 +129,7 @@ function LivingStrip({ members, urls }: { members: LivingMember[]; urls: Record<
   );
 }
 
-function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Record<string, string> }) {
+function PostCard({ post, urls, first = false }: { post: FeedPost | null | undefined; urls: Record<string, string>; /** The post seen first: its photo loads ahead of the rest. */ first?: boolean }) {
   const [translation, setTranslation] = useState<Translation | null>(null);
   if (!post) return null;
   const title = translation?.title ?? post.title;
@@ -150,7 +151,7 @@ function PostCard({ post, urls }: { post: FeedPost | null | undefined; urls: Rec
           </p>
         </div>
       </header>
-      {src && post.kind === "photo" && <img src={src} alt={title} loading="lazy" className="floating-media max-h-[32rem] w-full rounded-lg object-cover" />}
+      {src && post.kind === "photo" && <img src={src} alt={title} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : "auto"} className="floating-media max-h-[32rem] w-full rounded-lg object-cover" />}
       {src && post.kind === "video" && <video src={src} controls preload="none" className="floating-media max-h-[32rem] w-full rounded-lg bg-background" />}
       {src && post.kind === "audio" && <audio src={src} controls preload="none" className="floating-media mx-4 w-[calc(100%-2rem)]" />}
       <div className={src ? "pt-3" : "pt-1"}>

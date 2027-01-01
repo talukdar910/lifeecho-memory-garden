@@ -17,8 +17,7 @@ export const Route = createFileRoute("/_authenticated/videos")({
     { name: "twitter:card", content: "summary" },
   ] }),
   loader: async ({ context }) => {
-    await ensureCompleteProfile(context.queryClient);
-    await context.queryClient.ensureInfiniteQueryData(communityFeedQuery());
+    await Promise.all([ensureCompleteProfile(context.queryClient), context.queryClient.ensureInfiniteQueryData(communityFeedQuery())]);
   },
   component: VideosPage,
 });
