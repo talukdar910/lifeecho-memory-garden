@@ -225,12 +225,18 @@
             "type": "string",
             "enum": [
               "memory",
-              "avatar"
+              "avatar",
+              "message"
             ]
           },
           "extension": {
             "type": "string",
             "pattern": "^[a-z0-9]{1,8}$"
+          },
+          "conversationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
           }
         },
         "required": [
@@ -1270,6 +1276,30 @@
                 "body": {
                   "type": "string"
                 },
+                "attachmentUrl": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "attachmentKind": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "image",
+                        "audio"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "createdAt": {
                   "type": "string"
                 },
@@ -1283,6 +1313,8 @@
                 "senderName",
                 "senderAvatarUrl",
                 "body",
+                "attachmentUrl",
+                "attachmentKind",
                 "createdAt",
                 "mine"
               ],
@@ -2069,8 +2101,18 @@
           },
           "body": {
             "type": "string",
-            "minLength": 1,
             "maxLength": 2000
+          },
+          "attachmentPath": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "attachmentKind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "audio"
+            ]
           }
         },
         "required": [
@@ -2447,16 +2489,16 @@
     "src/assets/sample-chapel.mp4.asset.json": "sha256:6adc3e56facb3121dc08ced79b3ef755bb269920ec01bdb8a142207204e2a976",
     "src/assets/sample-faded.mp4.asset.json": "sha256:14bc7b5da9d2feadf5e5289020e6843338242c2cb15348daaabd5847cd939740",
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
-    "src/lib/account-deletion.server.ts": "sha256:9c9ef8015790e62e26d9a20400ed20811df903451c4c0ef28261503f488d9bef",
+    "src/lib/account-deletion.server.ts": "sha256:9d6d4129340e2e95ddf737b32ce1355bd8b5b0d0ea17ffe767a9fefac521688f",
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/memory.ts": "sha256:ea0b548cf88fdf6e282bede4aded61932d909c95832b3efd277a289ed5c7560b",
-    "src/lib/api-schemas/message.ts": "sha256:41ad2d182def03c05b3622b83ddc6594e93d5f8075fe688be08597389c7b372b",
+    "src/lib/api-schemas/message.ts": "sha256:847046a505299a8858decbfea9de3ad2dec1e2f10caae3a2ef15f3e516e9acc4",
     "src/lib/locales.ts": "sha256:0622be58b43663dfb4e99415367d30af36aa455393dccda7dd15e1d2f9a6dddd",
     "src/lib/media-links.ts": "sha256:faf31cf7d5888b9fa4f4071bc43bb1a90357e266df6b243b40afc94b9aa94a90",
     "src/lib/memory-rules.ts": "sha256:a06865084eb4ec4cec72b2c779325f801107c3d1f0bc13e2c3bf4e12245c6048",
     "src/lib/message-push.server.ts": "sha256:97ce0084482d161f5ca5095df7ce6d4f0db27b66790c5f9e82bc411c7e519448",
-    "src/lib/message-rules.ts": "sha256:1fb9f0d70005d850c1a45da920142fc1f484a0f96d1f7b58b082481a312322d1",
+    "src/lib/message-rules.ts": "sha256:ffc01f591e385b149bf72192634df941748e96810c2237892ef7f465c056818f",
     "src/lib/sample-videos.ts": "sha256:479445efbbbd334da519e6cd9136b08b23ef77f31424d252abe542ee62761981",
     "src/lib/site.ts": "sha256:2d429c28294facb9ab9b171ce3cd3bc7f065cb29d36e5ca18dff75a6eddaa728",
     "src/lib/supabase-auth-api.server.ts": "sha256:ef4eb2aba0cab401a98c3f07bc1e8b3a748971547d926c8e2f48db452efbd640",
@@ -2465,14 +2507,14 @@
     "src/routes/api/public/archive-profile.ts": "sha256:f60fe288cde4dbcd2658c77b695bf481531cd5c813a093ab86642d0c88efb23c",
     "src/routes/api/public/archive-profiles.ts": "sha256:c79af0c746408aad392dd6c209942b07383003451cada0cb5c014a8ce3a591bd",
     "src/routes/api/public/community-feed.ts": "sha256:2655f79a88fc95d5939fb1ca1bcd99e5795c6269187f0571cc392fa03643aa8a",
-    "src/routes/api/public/conversation-messages.ts": "sha256:d1e3e9fbdd79b28459cc20ac7db09fb885a67f255178d2a3630c8b29981fbbe0",
+    "src/routes/api/public/conversation-messages.ts": "sha256:b271897bdbf0bb2736fff5041602f3a095a207836ef3f2391ad4307acfe33af6",
     "src/routes/api/public/conversation-read.ts": "sha256:31c42d8583e7b4167dd6f9d52c57dec788a82eb0d1b5aa26078321cb9fc27326",
     "src/routes/api/public/conversations.$id.ts": "sha256:fda439c70f0c3fd4053d53d3e58464a14bb436c42784aea63c528d04dc22bc48",
     "src/routes/api/public/conversations.ts": "sha256:8be94c5e568e2bc07d4a576b92ed7b6f8674e8b19585c083c99107c3903f6755",
     "src/routes/api/public/legacy-contacts.ts": "sha256:5d8dee882a5746193241d52808d4767b57de61de79493be246ae2f23a12ab71d",
     "src/routes/api/public/living-videos.ts": "sha256:b4b56bc2d6e33477254972f92e5cfd220dcdd9b1f5b3a3b6de53abfc87b9ecd5",
     "src/routes/api/public/me.ts": "sha256:150f53c5d44a4a159c1030993798306d4a03a8ff5427d921437a9fb6dfd1c221",
-    "src/routes/api/public/media-uploads.ts": "sha256:c8f71dfbd8cca2fab33409123ae4e7b16f7979eb31f18bd7e07e0a9091a3fb78",
+    "src/routes/api/public/media-uploads.ts": "sha256:07d5a18bd2503088983893cb6c49cb1d4d77ba9f3594bbbd963295daee20597a",
     "src/routes/api/public/member-blocks.ts": "sha256:cfbe7b19258964a851b1d327704dafa81aefab8a48899206502cdea05e3cea39",
     "src/routes/api/public/memory-comments.ts": "sha256:18fdacbafd43cb75cb042525dada8776a3f5253d856eaf364cb50491a8a073c8",
     "src/routes/api/public/memory-likes.ts": "sha256:e49f259a131340d65434093c6b3c07c1d1b17ce3758c3fb43cd09fd2f7a0081d",

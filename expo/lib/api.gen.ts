@@ -92,8 +92,9 @@ export function blockMember(input: BlockMemberInput): Promise<BlockMemberOutput>
 }
 
 export interface CreateMediaUploadInput {
-  purpose: "memory" | "avatar";
+  purpose: "memory" | "avatar" | "message";
   extension: string;
+  conversationId?: string;
 }
 export interface CreateMediaUploadOutput {
   path: string;
@@ -304,13 +305,15 @@ export interface ListConversationMessagesOutput {
     senderName: string;
     senderAvatarUrl: string | null;
     body: string;
+    attachmentUrl: string | null;
+    attachmentKind: ("image" | "audio" | "__unknown__") | null;
     createdAt: string;
     mine: boolean;
   }[];
   nextBefore: string | null;
 }
 export function listConversationMessages(input: ListConversationMessagesInput): Promise<ListConversationMessagesOutput> {
-  return api.get<ListConversationMessagesOutput>(`/api/public/conversation-messages` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+  return api.get<ListConversationMessagesOutput>(`/api/public/conversation-messages` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"messages":{"items":{"props":{"attachmentKind":{"anyOf":{"string":{"enum":["image","audio"]}}}}}}}}) as ListConversationMessagesOutput);
 }
 
 export interface ListConversationsOutput {
@@ -482,6 +485,8 @@ export function reportMessage(input: ReportMessageInput): Promise<ReportMessageO
 export interface SendConversationMessageInput {
   conversationId: string;
   body: string;
+  attachmentPath?: string;
+  attachmentKind?: "image" | "audio";
 }
 export interface SendConversationMessageOutput {
   messageId: string;

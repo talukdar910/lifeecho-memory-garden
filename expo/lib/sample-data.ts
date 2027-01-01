@@ -167,6 +167,8 @@ const message = (id: string, sender: { id: string; name: string }, avatar: strin
   senderName: sender.name,
   senderAvatarUrl: avatar,
   body,
+  attachmentUrl: null,
+  attachmentKind: null,
   createdAt: ago(minutes),
   mine: sender.id === me.id,
 });

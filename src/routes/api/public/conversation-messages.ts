@@ -25,7 +25,7 @@ export const Route = createFileRoute("/api/public/conversation-messages")({
           });
           if (error) throw error;
           const rows = data ?? [];
-          const link = await signMediaPaths(supabase, rows.map((row) => row.sender_avatar));
+          const link = await signMediaPaths(supabase, rows.flatMap((row) => [row.sender_avatar, row.attachment_path]));
           return {
             messages: rows.map((row) => ({
               id: row.id,
@@ -33,6 +33,8 @@ export const Route = createFileRoute("/api/public/conversation-messages")({
               senderName: row.sender_name ?? "Former member",
               senderAvatarUrl: link(row.sender_avatar),
               body: row.body,
+              attachmentUrl: link(row.attachment_path),
+              attachmentKind: row.attachment_kind === "image" ? ("image" as const) : row.attachment_kind === "audio" ? ("audio" as const) : null,
               createdAt: row.created_at,
               mine: row.sender_id === userId,
             })),
@@ -42,11 +44,22 @@ export const Route = createFileRoute("/api/public/conversation-messages")({
       }),
       apiPost({
         name: "sendConversationMessage",
-        input: z.object({ conversationId: z.uuid(), body: z.string().trim().min(1).max(MAX_MESSAGE_LENGTH) }),
+        // Text, or a photo or voice message already sent to the place `createMediaUpload` gave, or both.
+        input: z.object({
+          conversationId: z.uuid(),
+          body: z.string().trim().max(MAX_MESSAGE_LENGTH),
+          attachmentPath: z.string().max(300).optional(),
+          attachmentKind: z.enum(["image", "audio"]).optional(),
+        }),
         output: z.object({ messageId: z.uuid() }),
         handler: async ({ input, supabase, userId }) => {
-          const { data, error } = await supabase.rpc("send_message", { _conversation: input.conversationId, _body: input.body });
+          const attachment = input.attachmentPath && input.attachmentKind
+            ? { _attachment_path: input.attachmentPath, _attachment_kind: input.attachmentKind }
+            : {};
+          if (!input.body && !("_attachment_path" in attachment)) throw apiError(400, "Write a message first");
+          const { data, error } = await supabase.rpc("send_message", { _conversation: input.conversationId, _body: input.body, ...attachment });
           if (error?.code === "42501") throw apiError(403, "This member can no longer receive messages");
+          if (error?.code === "22023") throw apiError(400, "Attachments are photos or voice messages up to 10 MB");
           if (error) throw error;
           if (userId) await pushNewMessage(data, userId);
           return { messageId: data };

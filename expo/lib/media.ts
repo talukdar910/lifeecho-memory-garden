@@ -17,6 +17,8 @@ export const canPickPhotos = picker !== null;
 
 /** Largest single file a member can add, the same as on the website. */
 const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
+/** Largest photo a member can send in a chat, the same as on the website. */
+const MAX_MESSAGE_PHOTO_BYTES = 10 * 1024 * 1024;
 
 const EXTENSION: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "image/gif": "gif" };
 
@@ -44,11 +46,14 @@ export async function pickPhoto(options: { square?: boolean } = {}): Promise<Pic
 }
 
 /** Sends the photo to the member's own private folder and returns where it is kept. */
-export async function uploadPhoto(photo: PickedPhoto, purpose: "memory" | "avatar"): Promise<string> {
-  const { path, token } = await createMediaUpload({ purpose, extension: photo.extension });
+export async function uploadPhoto(photo: PickedPhoto, purpose: "memory" | "avatar"): Promise<string>;
+/** A photo for a chat goes to the member's folder for that chat; chat photos are 10 MB at most. */
+export async function uploadPhoto(photo: PickedPhoto, purpose: "message", conversationId: string): Promise<string>;
+export async function uploadPhoto(photo: PickedPhoto, purpose: "memory" | "avatar" | "message", conversationId?: string): Promise<string> {
   const file = await fetch(photo.uri);
   const body = await file.arrayBuffer();
-  if (body.byteLength > MAX_UPLOAD_BYTES) throw new PhotoTooLargeError();
+  if (body.byteLength > (purpose === "message" ? MAX_MESSAGE_PHOTO_BYTES : MAX_UPLOAD_BYTES)) throw new PhotoTooLargeError();
+  const { path, token } = await createMediaUpload({ purpose, extension: photo.extension, ...(conversationId ? { conversationId } : {}) });
   const { error } = await supabase.storage.from("memories").uploadToSignedUrl(path, token, body, { contentType: photo.mimeType });
   if (error) throw error;
   return path;

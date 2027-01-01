@@ -4,7 +4,10 @@ import { useCallback, useRef, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Image } from "expo-image";
+
 import { Avatar } from "@/components/avatar";
+import { MemoryMedia } from "@/components/memory-media";
 import { ListMessage, ListSkeleton } from "@/components/list-states";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
@@ -13,6 +16,7 @@ import { ApiError, leaveConversation, markConversationRead, sendConversationMess
 import { listConversationMembers, listConversationMessages } from "@/lib/sample-data";
 import { readable } from "@/lib/layout";
 import { useHeaderOptions } from "@/lib/screen";
+import { canPickPhotos, pickPhoto, PhotoTooLargeError, uploadPhoto, type PickedPhoto } from "@/lib/media";
 import { symbolProps } from "@/lib/symbols";
 import { fonts, space, useThemeColors } from "@/lib/theme";
 
@@ -53,6 +57,7 @@ export default function ChatScreen() {
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
+  const [photo, setPhoto] = useState<PickedPhoto | null>(null);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const loadingEarlier = useRef(false);
   const firstLoad = useRef(true);
@@ -109,20 +114,38 @@ export default function ChatScreen() {
     }
   };
 
+  const choosePhoto = async () => {
+    setProblem("");
+    try {
+      const picked = await pickPhoto();
+      if (picked) setPhoto(picked);
+    } catch (error) {
+      setProblem(error instanceof PhotoTooLargeError ? "Photos must be 10 MB or smaller." : "That photo couldn't be opened. Try another one.");
+    }
+  };
+
   const send = async () => {
     const body = draft.trim();
-    if (!body) return;
+    if (!body && !photo) return;
     setBusy(true);
     setProblem("");
     try {
-      await sendConversationMessage({ conversationId, body });
+      const attachmentPath = photo ? await uploadPhoto(photo, "message", conversationId) : null;
+      await sendConversationMessage({
+        conversationId,
+        body,
+        ...(attachmentPath ? { attachmentPath, attachmentKind: "image" as const } : {}),
+      });
       setDraft("");
+      setPhoto(null);
       await refresh();
     } catch (error) {
       setProblem(
-        error instanceof ApiError && error.status === 403
-          ? "This member can no longer receive messages."
-          : "Your message wasn't sent. Check your connection and try again.",
+        error instanceof PhotoTooLargeError || (error instanceof ApiError && error.status === 400)
+          ? "Photos must be 10 MB or smaller."
+          : error instanceof ApiError && error.status === 403
+            ? "This member can no longer receive messages."
+            : "Your message wasn't sent. Check your connection and try again.",
       );
     } finally {
       setBusy(false);
@@ -213,7 +236,22 @@ export default function ChatScreen() {
                     {item.senderName}
                   </Text>
                 ) : null}
-                <Text className="text-foreground">{item.body}</Text>
+                {item.attachmentKind === "image" && item.attachmentUrl ? (
+                  <Image
+                    source={{ uri: item.attachmentUrl, cacheKey: item.id }}
+                    style={{ width: 220, height: 220, borderRadius: 4, marginVertical: 4 }}
+                    contentFit="cover"
+                    transition={200}
+                    accessibilityLabel={`Photo from ${item.mine ? "you" : item.senderName}`}
+                  />
+                ) : item.attachmentKind === "audio" ? (
+                  <View style={{ width: 220, marginVertical: 4 }}>
+                    <MemoryMedia kind="audio" url={item.attachmentUrl} title={`from ${item.mine ? "you" : item.senderName}`} voiceMessage />
+                  </View>
+                ) : item.attachmentKind ? (
+                  <Text variant="caption">Update Atternis Life to open this attachment.</Text>
+                ) : null}
+                {item.body ? <Text className="text-foreground">{item.body}</Text> : null}
               </View>
               <Text variant="caption">{timeLabel(item.createdAt)}</Text>
             </View>
@@ -239,6 +277,22 @@ export default function ChatScreen() {
               {problem}
             </Text>
           ) : null}
+          {photo ? (
+            <View className="flex-row items-center gap-stack rounded-[8px] border border-primary bg-card p-2">
+              <Image source={{ uri: photo.uri }} style={{ width: 64, height: 64, borderRadius: 4 }} contentFit="cover" accessibilityLabel="Photo to send" />
+              <Text variant="caption" className="flex-1">
+                Photo ready to send
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Remove photo"
+                className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full active:bg-secondary"
+                onPress={() => setPhoto(null)}
+              >
+                <SymbolView {...symbolProps("xmark")} size={20} tintColor={colors.primary} />
+              </Pressable>
+            </View>
+          ) : null}
           <View className="flex-row items-end gap-stack rounded-[28px] border border-primary bg-card p-1 pl-4">
             <TextInput
               accessibilityLabel="Your message"
@@ -251,12 +305,23 @@ export default function ChatScreen() {
               className="max-h-[120px] min-h-[44px] flex-1 py-2 text-[17px] text-foreground"
               style={{ fontFamily: fonts.regular }}
             />
+            {canPickPhotos ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Attach a photo"
+                disabled={busy}
+                className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full active:bg-secondary"
+                onPress={() => void choosePhoto()}
+              >
+                <SymbolView {...symbolProps("paperclip")} size={22} tintColor={colors.primary} />
+              </Pressable>
+            ) : null}
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Send message"
-              accessibilityState={{ disabled: busy || !draft.trim() }}
-              disabled={busy || !draft.trim()}
-              className={`min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-primary active:opacity-80 ${busy || !draft.trim() ? "opacity-50" : ""}`}
+              accessibilityState={{ disabled: busy || (!draft.trim() && !photo) }}
+              disabled={busy || (!draft.trim() && !photo)}
+              className={`min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-primary active:opacity-80 ${busy || (!draft.trim() && !photo) ? "opacity-50" : ""}`}
               onPress={() => void send()}
             >
               <SymbolView {...symbolProps("arrow.up")} size={22} tintColor={colors.primaryForeground} />

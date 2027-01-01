@@ -88,6 +88,7 @@ export function AdminReports() {
 function MessageReports() {
   const qc = useQueryClient();
   const { data: reports = [], isLoading } = useQuery(adminMessageReportsQuery());
+  const { data: urls } = useMediaUrls(reports.map((r) => r.attachment_path));
   const [busy, setBusy] = useState<string | null>(null);
 
   async function resolve(id: string, remove: boolean) {

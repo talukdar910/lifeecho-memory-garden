@@ -20,6 +20,9 @@ export const ChatMessage = z.object({
   senderName: z.string(),
   senderAvatarUrl: z.string().nullable(),
   body: z.string(),
+  // A photo or voice message sent with, or instead of, the text; the link lasts an hour.
+  attachmentUrl: z.string().nullable(),
+  attachmentKind: z.enum(["image", "audio"]).nullable(),
   createdAt: z.string(),
   mine: z.boolean(),
 });

@@ -54,4 +54,5 @@
 - [x] Google Play listing: store icon and banner made, messaging added to the store description
 - [x] Google Play listing: 7 phone screenshots with made-up members and memories (taken in Quick view; the sample mode opens with ?lovable-sample-data=1)
 - [ ] Google Play: owner starts the build from Publish → Play Store (Android) and finishes the release in Play Console
-- [ ] Chat attachments: photos and voice messages (website done in progress; phone app photos + playback; phone voice recording later)
+- [x] Chat attachments: photos and voice messages on the website; phone app sends photos and opens both
+- [ ] Phone app: record voice messages (needs a microphone package and a new Android build; waits on the owner asking for it)

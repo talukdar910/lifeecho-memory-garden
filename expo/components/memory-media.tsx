@@ -17,7 +17,7 @@ const Player =
     : null;
 
 /** The photo, video or voice recording kept with a memory. */
-export function MemoryMedia({ kind, url, title }: { kind: string; url: string | null; title: string }) {
+export function MemoryMedia({ kind, url, title, voiceMessage = false }: { kind: string; url: string | null; title: string; voiceMessage?: boolean }) {
   if (kind === "photo") {
     if (!url) return null;
     return (
@@ -31,15 +31,16 @@ export function MemoryMedia({ kind, url, title }: { kind: string; url: string | 
     );
   }
   if (kind !== "video" && kind !== "audio") return null;
-  return <Playable audio={kind === "audio"} url={url} title={title} />;
+  return <Playable audio={kind === "audio"} url={url} title={title} voiceMessage={voiceMessage} />;
 }
 
-function Playable({ audio, url, title }: { audio: boolean; url: string | null; title: string }) {
+function Playable({ audio, url, title, voiceMessage }: { audio: boolean; url: string | null; title: string; voiceMessage: boolean }) {
   const colors = useThemeColors();
-  const [playing, setPlaying] = useState(false);
-  const name = audio ? "voice memory" : "video";
-  if (!url) return <Text variant="caption">{audio ? "Voice memory" : "Video memory"}</Text>;
-  if (playing && Player) return <Player url={url} audio={audio} />;
+  // The link in use once Play is pressed: a refreshed link must not restart what is playing.
+  const [playing, setPlaying] = useState<string | null>(null);
+  const name = audio ? (voiceMessage ? "voice message" : "voice memory") : "video";
+  if (!url) return <Text variant="caption">{audio ? (voiceMessage ? "Voice message" : "Voice memory") : "Video memory"}</Text>;
+  if (playing && Player) return <Player url={playing} audio={audio} />;
   if (playing) return <Text variant="caption">{`Update Atternis Life to play this ${name}.`}</Text>;
   return (
     <Pressable
@@ -47,10 +48,10 @@ function Playable({ audio, url, title }: { audio: boolean; url: string | null; t
       accessibilityLabel={`Play ${name}: ${title}`}
       className="min-h-[64px] flex-row items-center justify-center gap-stack bg-card active:opacity-80"
       style={{ borderRadius: radius.card, aspectRatio: audio ? 4 : 16 / 9 }}
-      onPress={() => setPlaying(true)}
+      onPress={() => setPlaying(url)}
     >
       <SymbolView {...symbolProps("play.circle")} size={audio ? 32 : 52} tintColor={colors.primary} />
-      <Text className="text-primary">{audio ? "Play voice memory" : "Play video"}</Text>
+      <Text className="text-primary">{audio ? (voiceMessage ? "Play voice message" : "Play voice memory") : "Play video"}</Text>
     </Pressable>
   );
 }
