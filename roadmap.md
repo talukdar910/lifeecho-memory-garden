@@ -55,4 +55,6 @@
 - [x] Google Play listing: 7 phone screenshots with made-up members and memories (taken in Quick view; the sample mode opens with ?lovable-sample-data=1)
 - [ ] Google Play: owner starts the build from Publish → Play Store (Android) and finishes the release in Play Console
 - [x] Chat attachments: photos and voice messages on the website; phone app sends photos and opens both
-- [ ] Phone app: record voice messages (needs a microphone package and a new Android build; waits on the owner asking for it)
+- [x] Phone app: record voice messages
+- [x] Phone profile matches the website: world map cover, gold name, About and Memories
+- [x] Phone bottom bar: Messages takes the place of Memories; memories open from Profile

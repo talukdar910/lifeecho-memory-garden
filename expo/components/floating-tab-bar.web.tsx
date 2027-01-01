@@ -79,7 +79,7 @@ export function FloatingTabBar({
           right: 0,
           bottom: BAR_GAP + insets.bottom,
           alignItems: "center",
-          paddingHorizontal: 20,
+          paddingHorizontal: 12,
         }}
       >
         <View

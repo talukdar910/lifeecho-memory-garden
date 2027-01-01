@@ -1,8 +1,7 @@
-import { router, Stack, useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useState } from "react";
 import { FlatList, Pressable, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Avatar } from "@/components/avatar";
 import { ListMessage, ListSkeleton } from "@/components/list-states";
@@ -12,8 +11,7 @@ import { type ListConversationsOutput } from "@/lib/api.gen";
 import { listConversations } from "@/lib/sample-data";
 import { useNotificationPermission } from "@/lib/os/notifications";
 import { prepareMessageChannel, pushSupported } from "@/lib/push";
-import { readable } from "@/lib/layout";
-import { useHeaderOptions } from "@/lib/screen";
+import { useTabContentStyle } from "@/lib/screen";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
 
@@ -32,8 +30,7 @@ function whenLabel(iso: string): string {
 }
 
 export default function MessagesScreen() {
-  const header = useHeaderOptions("Messages");
-  const insets = useSafeAreaInsets();
+  const contentStyle = useTabContentStyle();
   const colors = useThemeColors();
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
@@ -56,35 +53,17 @@ export default function MessagesScreen() {
   );
 
   return (
-    <View className="flex-1 bg-background">
-      <Stack.Screen options={header} />
-      <FlatList
-        className="flex-1"
-        data={conversations}
-        keyExtractor={(c) => c.id}
-        contentContainerStyle={{ ...readable, padding: space.margin, gap: space.stack }}
-        ListHeaderComponent={status === "ready" ? <NotificationsPrompt /> : undefined}
-        ListEmptyComponent={
-          status === "loading" ? (
-            <ListSkeleton rows={4} />
-          ) : status === "error" ? (
-            <ListMessage
-              title="Your messages didn't load"
-              detail="Check your connection and try again."
-              action={{ label: "Try again", onPress: () => { setStatus("loading"); void load(); } }}
-            />
-          ) : (
-            <ListMessage
-              title="No chats yet"
-              detail="Chats with other members appear here."
-              action={{ label: "Start a chat", onPress: () => router.push("/new-chat") }}
-            />
-          )
-        }
-        renderItem={({ item }) => <ConversationRow conversation={item} />}
-      />
-      <View className="border-t-hairline border-border bg-background" style={{ paddingTop: space.stack, paddingBottom: insets.bottom + space.stack }}>
-        <View style={{ ...readable, paddingHorizontal: space.margin }}>
+    <FlatList
+      className="flex-1 bg-background"
+      contentInsetAdjustmentBehavior="automatic"
+      data={conversations}
+      keyExtractor={(c) => c.id}
+      contentContainerStyle={{ ...contentStyle, gap: space.stack }}
+      ListHeaderComponent={
+        <View className="gap-inset pb-stack">
+          <Text variant="title" accessibilityRole="header">
+            Messages
+          </Text>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="New chat"
@@ -92,13 +71,40 @@ export default function MessagesScreen() {
             className="min-h-[48px] flex-row items-center justify-center gap-3 rounded-[6px] border border-primary bg-card px-4 py-3 active:bg-primary/15"
           >
             <SymbolView {...symbolProps("plus.bubble")} size={20} tintColor={colors.primary} />
-            <Text className="text-[15px] leading-[20px] text-primary" style={{ letterSpacing: 2.4 }}>
+            <Text
+              className="text-[15px] leading-[20px] text-primary"
+              style={{ letterSpacing: 2.4 }}
+            >
               NEW CHAT
             </Text>
           </Pressable>
+          {status === "ready" ? <NotificationsPrompt /> : null}
         </View>
-      </View>
-    </View>
+      }
+      ListEmptyComponent={
+        status === "loading" ? (
+          <ListSkeleton rows={4} />
+        ) : status === "error" ? (
+          <ListMessage
+            title="Your messages didn't load"
+            detail="Check your connection and try again."
+            action={{
+              label: "Try again",
+              onPress: () => {
+                setStatus("loading");
+                void load();
+              },
+            }}
+          />
+        ) : (
+          <ListMessage
+            title="No chats yet"
+            detail="Chats with other members appear here. Start one with New chat above."
+          />
+        )
+      }
+      renderItem={({ item }) => <ConversationRow conversation={item} />}
+    />
   );
 }
 
@@ -117,7 +123,13 @@ function NotificationsPrompt() {
       </Text>
       <Button
         variant="tinted"
-        onPress={() => (denied ? void openSettings() : void prepareMessageChannel().then(ask).catch(() => undefined))}
+        onPress={() =>
+          denied
+            ? void openSettings()
+            : void prepareMessageChannel()
+                .then(ask)
+                .catch(() => undefined)
+        }
       >
         {denied ? "Open settings" : "Turn on notifications"}
       </Button>
@@ -140,7 +152,12 @@ function ConversationRow({ conversation: c }: { conversation: Conversation }) {
       onPress={() =>
         router.push({
           pathname: "/chat",
-          params: { conversationId: c.id, name: c.name, group: c.isGroup ? "1" : "0", otherMemberId: c.otherMemberId ?? "" },
+          params: {
+            conversationId: c.id,
+            name: c.name,
+            group: c.isGroup ? "1" : "0",
+            otherMemberId: c.otherMemberId ?? "",
+          },
         })
       }
     >
@@ -155,7 +172,10 @@ function ConversationRow({ conversation: c }: { conversation: Conversation }) {
         <Text face="display" numberOfLines={1}>
           {c.name}
         </Text>
-        <Text numberOfLines={1} className={c.unreadCount ? "text-foreground" : "text-muted-foreground"}>
+        <Text
+          numberOfLines={1}
+          className={c.unreadCount ? "text-foreground" : "text-muted-foreground"}
+        >
           {preview}
         </Text>
       </View>
