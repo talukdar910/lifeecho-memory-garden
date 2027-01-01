@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Clock, MapPin, Pause, Play } from "lucide-react";
 import { useMediaUrls, ensureCompleteProfile, archiveListQuery } from "@/lib/archive";
 import { communityFeedQuery } from "@/lib/community";
@@ -43,12 +43,8 @@ function VideosPage() {
         const m = v.memorialNumber ? memorials.get(v.memorialNumber) : undefined;
         const avatar = m?.avatar_path ? avatars?.[m.avatar_path] : undefined;
         return (
-          <article key={v.id} className="flex h-dvh w-screen snap-start snap-always flex-col gap-3 px-2 pt-[calc(4.25rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-2">
-            <div className="floating-media relative min-h-0 flex-1 overflow-hidden rounded-lg bg-memorial">
-              {v.url ? <FeedVideo src={v.url} />
-                : <div className="absolute inset-0 animate-pulse bg-muted" />}
-            </div>
-            <div className="shrink-0 px-3 pb-1">
+          <article key={v.id} className="flex h-dvh w-screen snap-start snap-always flex-col px-2 pt-[calc(4.25rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-2">
+            <VideoSlide src={v.url}>
               <p className="space-y-1 font-display text-base text-memorial-foreground">
                 <span className="flex items-center gap-2"><Clock className="size-4 shrink-0 text-memorial-gold" />{new Date(v.date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} • {new Date(v.date).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}</span>
                 {v.location && <span className="flex items-center gap-2"><MapPin className="size-4 shrink-0 text-memorial-gold" />{v.location}</span>}
@@ -68,7 +64,7 @@ function VideosPage() {
                   </Link>
                 )}
               </div>
-            </div>
+            </VideoSlide>
           </article>
         );
       })}
@@ -76,13 +72,53 @@ function VideosPage() {
   );
 }
 
-function FeedVideo({ src }: { src: string }) {
+const SLIDE_GAP = 12;
+
+/** The largest box of the video's own shape that fits the room left above its details, so nothing is cut off. */
+function fitWithin(width: number, height: number, ratio: number | null) {
+  const h = Math.max(height, 0);
+  if (!ratio || width <= 0 || h <= 0) return { width: Math.max(width, 0), height: h };
+  const w = Math.min(width, h * ratio);
+  return { width: Math.round(w), height: Math.round(w / ratio) };
+}
+
+/** One video with its details directly below; the player takes the video's own shape, as large as the screen allows. */
+function VideoSlide({ src, children }: { src: string | undefined; children: ReactNode }) {
+  const area = useRef<HTMLDivElement>(null);
+  const details = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState<{ width: number; height: number } | null>(null);
+  const [ratio, setRatio] = useState<number | null>(null);
+  useEffect(() => {
+    const a = area.current, d = details.current;
+    if (!a || !d) return;
+    const measure = () => setRoom({ width: a.clientWidth, height: a.clientHeight - d.offsetHeight - SLIDE_GAP });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(a);
+    observer.observe(d);
+    return () => observer.disconnect();
+  }, []);
+  const size = room ? fitWithin(room.width, room.height, ratio) : null;
+  return (
+    <div ref={area} className="flex min-h-0 flex-1 flex-col items-center justify-center" style={{ gap: SLIDE_GAP }}>
+      <div data-testid="video-frame" className={`floating-media relative shrink-0 overflow-hidden rounded-lg bg-memorial ${size ? "" : "min-h-0 w-full flex-1"}`} style={size ?? undefined}>
+        {src ? <FeedVideo src={src} onRatio={setRatio} />
+          : <div className="absolute inset-0 animate-pulse bg-muted" />}
+      </div>
+      <div ref={details} data-testid="video-details" className="w-full shrink-0 px-3 pb-1">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function FeedVideo({ src, onRatio }: { src: string; onRatio: (ratio: number) => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const toggle = () => { const el = ref.current; if (!el) return; if (el.paused) void el.play(); else el.pause(); };
   return (
     <>
-      <video ref={ref} src={src} playsInline loop preload="metadata" onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="absolute inset-0 size-full object-cover" />
+      <video ref={ref} src={src} playsInline loop preload="metadata" onClick={toggle} onLoadedMetadata={(e) => { const el = e.currentTarget; if (el.videoWidth > 0 && el.videoHeight > 0) onRatio(el.videoWidth / el.videoHeight); }} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="absolute inset-0 size-full object-contain" />
       <button type="button" onClick={toggle} aria-label={playing ? "Pause video" : "Play video"} className="absolute bottom-4 left-1/2 z-30 -translate-x-1/2 rounded-full p-2 text-memorial-gold">
         {playing ? <Pause className="size-6" /> : <Play className="size-6" />}
       </button>

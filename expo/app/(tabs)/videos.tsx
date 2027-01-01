@@ -1,7 +1,7 @@
 import { requireOptionalNativeModule } from "expo";
 import { router, useFocusEffect } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useCallback, useRef, useState } from "react";
+import { type ReactNode, useCallback, useRef, useState } from "react";
 import { FlatList, Platform, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -10,7 +10,7 @@ import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { ListMessage, ListSkeleton } from "@/components/list-states";
 import { Text } from "@/components/ui/Text";
 import { type ListLivingVideosOutput } from "@/lib/api.gen";
-import { readable } from "@/lib/layout";
+import { fitWithin, readable } from "@/lib/layout";
 import { listLivingVideos } from "@/lib/sample-data";
 import { symbolProps } from "@/lib/symbols";
 import { alpha, radius, space, useThemeColors } from "@/lib/theme";
@@ -26,6 +26,42 @@ const FeedVideo =
 
 const BRAND_HEIGHT = 60;
 const EDGE = 8;
+
+// A video's shape, kept for the visit so a video scrolled back to opens at its size straight away.
+const shapes = new Map<string, number>();
+
+/** One video with its details directly below; the frame takes the video's own shape, as large as the screen allows. */
+function Slide({ id, url, active, children }: { id: string; url: string; active: boolean; children: ReactNode }) {
+  const [room, setRoom] = useState<{ width: number; height: number } | null>(null);
+  const [wordsHeight, setWordsHeight] = useState(0);
+  const [ratio, setRatio] = useState<number | null>(shapes.get(id) ?? null);
+  const onRatio = useCallback(
+    (value: number) => {
+      shapes.set(id, value);
+      setRatio(value);
+    },
+    [id],
+  );
+  const size = room && wordsHeight > 0 ? fitWithin(room.width, room.height - wordsHeight - space.item, ratio) : null;
+  return (
+    <View
+      style={{ ...readable, flex: 1, justifyContent: "center", gap: space.item }}
+      onLayout={(event) => setRoom({ width: event.nativeEvent.layout.width, height: event.nativeEvent.layout.height })}
+    >
+      <View
+        testID="video-frame"
+        style={[{ overflow: "hidden", borderRadius: radius.card }, size ? { ...size, alignSelf: "center" } : { flex: 1 }]}
+        className="bg-card"
+      >
+        {/* Only the video on screen is loaded, so a long feed stays light. */}
+        {FeedVideo && active ? <FeedVideo url={url} onRatio={onRatio} /> : null}
+      </View>
+      <View testID="video-details" onLayout={(event) => setWordsHeight(event.nativeEvent.layout.height)}>
+        {children}
+      </View>
+    </View>
+  );
+}
 
 const when = (iso: string) => {
   const date = new Date(iso);
@@ -155,13 +191,9 @@ export default function VideosScreen() {
           );
           return (
             <View style={{ height, paddingTop: top + EDGE, paddingBottom: clearance, paddingHorizontal: EDGE }}>
-              <View style={{ ...readable, flex: 1, gap: space.item }}>
-                <View testID="video-frame" style={{ flex: 1, overflow: "hidden", borderRadius: radius.card }} className="bg-card">
-                  {/* Only the video on screen is loaded, so a long feed stays light. */}
-                  {FeedVideo && index === current ? <FeedVideo url={item.videoUrl} /> : null}
-                </View>
-                <View testID="video-details">{words}</View>
-              </View>
+              <Slide id={item.id} url={item.videoUrl} active={index === current}>
+                {words}
+              </Slide>
             </View>
           );
         }}

@@ -22,3 +22,11 @@ export function useColumns(minWidth: number, gap: number = space.item, margin: n
   const columns = Math.max(1, Math.floor((inner + gap) / (minWidth + gap)));
   return { columns, width: (inner - gap * (columns - 1)) / columns };
 }
+
+/** The largest box of a video's own shape (width / height) that fits a space, so the picture is never cut off. */
+export function fitWithin(width: number, height: number, ratio: number | null) {
+  const h = Math.max(height, 0);
+  if (!ratio || width <= 0 || h <= 0) return { width: Math.max(width, 0), height: h };
+  const w = Math.min(width, h * ratio);
+  return { width: Math.round(w), height: Math.round(w / ratio) };
+}
