@@ -34,6 +34,7 @@ function whenLabel(iso: string): string {
 export default function MessagesScreen() {
   const header = useHeaderOptions("Messages");
   const insets = useSafeAreaInsets();
+  const colors = useThemeColors();
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
 
@@ -84,7 +85,17 @@ export default function MessagesScreen() {
       />
       <View className="border-t-hairline border-border bg-background" style={{ paddingTop: space.stack, paddingBottom: insets.bottom + space.stack }}>
         <View style={{ ...readable, paddingHorizontal: space.margin }}>
-          <Button onPress={() => router.push("/new-chat")}>New chat</Button>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="New chat"
+            onPress={() => router.push("/new-chat")}
+            className="min-h-[48px] flex-row items-center justify-center gap-3 rounded-[6px] border border-primary bg-card px-4 py-3 active:bg-primary/15"
+          >
+            <SymbolView {...symbolProps("plus.bubble")} size={20} tintColor={colors.primary} />
+            <Text className="text-[15px] leading-[20px] text-primary" style={{ letterSpacing: 2.4 }}>
+              NEW CHAT
+            </Text>
+          </Pressable>
         </View>
       </View>
     </View>

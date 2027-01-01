@@ -249,6 +249,37 @@
   border: 1px solid color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
+/* New chat: a dark plate with a thin champagne gold line, icon and lettering. */
+@utility chat-plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.4rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 85%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--card) 92%, var(--primary)), var(--background));
+  box-shadow: 0 10px 24px -14px oklch(0 0 0 / 90%), inset 0 1px 0 color-mix(in oklab, var(--primary-glow) 12%, transparent);
+  color: var(--primary);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  &:hover {
+    box-shadow: 0 0 16px -4px color-mix(in oklab, var(--primary) 55%, transparent), inset 0 1px 0 color-mix(in oklab, var(--primary-glow) 12%, transparent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (width < 360px) {
+    gap: 0.4rem;
+    padding-inline: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+}
+
 @utility glass-panel {
   background: var(--gradient-card);
   border: 1px solid var(--color-border);

@@ -51,7 +51,7 @@ function MessagesPage() {
   return (
     <div className="mx-auto max-w-2xl px-5 py-8 pb-28 lg:pb-12">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-        <h1 className="truncate font-display text-4xl font-semibold">Messages</h1>
+        <h1 className="truncate font-display text-3xl font-semibold min-[360px]:text-4xl">Messages</h1>
         <NewChatDialog />
       </div>
       {conversations.length === 0 ? (

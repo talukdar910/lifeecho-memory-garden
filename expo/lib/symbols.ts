@@ -67,6 +67,7 @@ const material: Partial<Record<string, AndroidSymbol>> = {
   phone: "call",
   message: "chat_bubble",
   bubble: "chat_bubble",
+  "plus.bubble": "add_comment",
   "paperplane": "send",
   link: "link",
   tag: "sell",
