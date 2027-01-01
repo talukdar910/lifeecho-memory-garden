@@ -43,30 +43,30 @@ function VideosPage() {
         const m = v.memorialNumber ? memorials.get(v.memorialNumber) : undefined;
         const avatar = m?.avatar_path ? avatars?.[m.avatar_path] : undefined;
         return (
-          <article key={v.id} className="relative h-dvh w-screen snap-start snap-always px-2 pt-[calc(4.25rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-2">
-            <div className="floating-media relative h-full overflow-hidden rounded-lg bg-memorial">
+          <article key={v.id} className="flex h-dvh w-screen snap-start snap-always flex-col gap-3 px-2 pt-[calc(4.25rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-2">
+            <div className="floating-media relative min-h-0 flex-1 overflow-hidden rounded-lg bg-memorial">
               {v.url ? <FeedVideo src={v.url} />
                 : <div className="absolute inset-0 animate-pulse bg-muted" />}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-memorial via-memorial/85 to-transparent z-20 px-5 pt-32 pb-16 [text-shadow:0_1px_3px_var(--color-memorial)]">
-                <p className="space-y-2 font-display text-lg text-memorial-foreground">
-                  <span className="flex items-center gap-2"><Clock className="size-4 shrink-0 text-memorial-gold" />{new Date(v.date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} • {new Date(v.date).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}</span>
-                  {v.location && <span className="flex items-center gap-2"><MapPin className="size-4 shrink-0 text-memorial-gold" />{v.location}</span>}
-                </p>
-                <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
-                  <div className="min-w-0">
-                    <h2 className="text-3xl leading-tight tracking-wide text-memorial-foreground uppercase">{v.title}</h2>
-                    <p className="mt-1 text-lg text-memorial-foreground/85">
-                      {m ? <>Honoring {m.full_name}{m.date_of_birth && m.date_of_death ? ` (${m.date_of_birth.slice(0, 4)}–${m.date_of_death.slice(0, 4)})` : ""}</> : v.name}
-                      {v.fictional && <span className="post-metadata ml-3 text-post-category">Fictional story</span>}
-                    </p>
-                  </div>
-                  {m && (
-                    <Link to="/archive/$number" params={{ number: profileSlug(m.profile_number) }} aria-label={`Open memorial of ${m.full_name}`}
-                      className="pointer-events-auto flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-[3px] border-memorial-gold shadow-[0_0_18px_var(--color-memorial-gold)]">
-                      {avatar ? <img src={avatar} alt="" className="size-full object-cover" /> : <span className="text-2xl text-memorial-gold">{m.full_name[0]}</span>}
-                    </Link>
-                  )}
+            </div>
+            <div className="shrink-0 px-3 pb-1">
+              <p className="space-y-1 font-display text-base text-memorial-foreground">
+                <span className="flex items-center gap-2"><Clock className="size-4 shrink-0 text-memorial-gold" />{new Date(v.date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} • {new Date(v.date).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}</span>
+                {v.location && <span className="flex items-center gap-2"><MapPin className="size-4 shrink-0 text-memorial-gold" />{v.location}</span>}
+              </p>
+              <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+                <div className="min-w-0">
+                  <h2 className="line-clamp-2 text-2xl leading-tight tracking-wide text-memorial-foreground uppercase">{v.title}</h2>
+                  <p className="mt-1 text-base text-memorial-foreground/85">
+                    {m ? <>Honoring {m.full_name}{m.date_of_birth && m.date_of_death ? ` (${m.date_of_birth.slice(0, 4)}–${m.date_of_death.slice(0, 4)})` : ""}</> : v.name}
+                    {v.fictional && <span className="post-metadata ml-3 text-post-category">Fictional story</span>}
+                  </p>
                 </div>
+                {m && (
+                  <Link to="/archive/$number" params={{ number: profileSlug(m.profile_number) }} aria-label={`Open memorial of ${m.full_name}`}
+                    className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-memorial-gold shadow-[0_0_12px_var(--color-memorial-gold)]">
+                    {avatar ? <img src={avatar} alt="" className="size-full object-cover" /> : <span className="text-xl text-memorial-gold">{m.full_name[0]}</span>}
+                  </Link>
+                )}
               </div>
             </div>
           </article>

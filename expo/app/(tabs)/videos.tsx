@@ -1,9 +1,8 @@
 import { requireOptionalNativeModule } from "expo";
-import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useRef, useState } from "react";
-import { FlatList, Platform, Pressable, StyleSheet, View } from "react-native";
+import { FlatList, Platform, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppBrand } from "@/components/app-brand";
@@ -33,7 +32,7 @@ const when = (iso: string) => {
   return `${date.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} • ${date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}`;
 };
 
-/** Living Videos, as on the website: one video fills the screen at a time, with its date, place, title and author over it. */
+/** Living Videos, as on the website: one video fills the screen at a time, with its date, time, place, title and author below the picture, never over it. */
 export default function VideosScreen() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
@@ -64,7 +63,6 @@ export default function VideosScreen() {
   );
 
   const top = insets.top + BRAND_HEIGHT;
-  const shadow = { textShadowColor: colors.background, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 };
 
   return (
     <View className="flex-1 bg-background" onLayout={(event) => setHeight(event.nativeEvent.layout.height)}>
@@ -111,67 +109,58 @@ export default function VideosScreen() {
         renderItem={({ item, index }) => {
           const memorial = item.memorialNumber;
           const words = (
-            <View pointerEvents="box-none" style={{ position: "absolute", left: 0, right: 0, bottom: 0 }}>
-              <LinearGradient
-                pointerEvents="none"
-                colors={[alpha(colors.background, 0), alpha(colors.background, 0.85), colors.background]}
-                style={StyleSheet.absoluteFill}
-              />
-              <View pointerEvents="box-none" style={{ paddingHorizontal: space.margin, paddingTop: space.hero, paddingBottom: 64 }}>
-                <View pointerEvents="none" className="gap-stack">
+            <View style={{ paddingHorizontal: space.item, paddingBottom: space.inline }}>
+              <View className="gap-inline">
+                <View className="flex-row items-center gap-stack">
+                  <SymbolView {...symbolProps("clock")} size={16} tintColor={colors.primary} />
+                  <Text className="flex-1">{when(item.date)}</Text>
+                </View>
+                {item.location ? (
                   <View className="flex-row items-center gap-stack">
-                    <SymbolView {...symbolProps("clock")} size={16} tintColor={colors.primary} />
-                    <Text className="flex-1" style={shadow}>
-                      {when(item.date)}
-                    </Text>
+                    <SymbolView {...symbolProps("mappin")} size={16} tintColor={colors.primary} />
+                    <Text className="flex-1">{item.location}</Text>
                   </View>
-                  {item.location ? (
-                    <View className="flex-row items-center gap-stack">
-                      <SymbolView {...symbolProps("mappin")} size={16} tintColor={colors.primary} />
-                      <Text className="flex-1" style={shadow}>
-                        {item.location}
-                      </Text>
-                    </View>
+                ) : null}
+              </View>
+              <View className="mt-stack flex-row items-center gap-inset">
+                <View className="flex-1">
+                  <Text
+                    face="regular"
+                    accessibilityRole="header"
+                    numberOfLines={2}
+                    className="text-[24px] uppercase leading-[30px]"
+                    style={{ letterSpacing: 0.6 }}
+                  >
+                    {item.title}
+                  </Text>
+                  <Text className="mt-inline opacity-85">{item.authorName}</Text>
+                  {item.fictional ? (
+                    <Text variant="caption" className="text-primary">
+                      Fictional story
+                    </Text>
                   ) : null}
                 </View>
-                <View pointerEvents="box-none" className="mt-[24px] flex-row items-end gap-inset">
-                  <View pointerEvents="none" className="flex-1">
-                    <Text
-                      face="regular"
-                      accessibilityRole="header"
-                      className="text-[30px] uppercase leading-[38px]"
-                      style={{ ...shadow, letterSpacing: 0.75 }}
-                    >
-                      {item.title}
-                    </Text>
-                    <Text className="mt-inline opacity-85" style={shadow}>
-                      {item.authorName}
-                    </Text>
-                    {item.fictional ? (
-                      <Text variant="caption" className="text-primary">
-                        Fictional story
-                      </Text>
-                    ) : null}
-                  </View>
-                  {memorial ? (
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel="Visit the memorial"
-                      className="h-[64px] w-[64px] items-center justify-center rounded-full border-2 border-primary bg-background/60 active:opacity-70"
-                      onPress={() => router.push({ pathname: "/memorial/[number]", params: { number: String(memorial) } })}
-                    >
-                      <SymbolView {...symbolProps("building.columns")} size={26} tintColor={colors.primary} />
-                    </Pressable>
-                  ) : null}
-                </View>
+                {memorial ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Visit the memorial"
+                    className="h-[56px] w-[56px] items-center justify-center rounded-full border-2 border-primary active:opacity-70"
+                    onPress={() => router.push({ pathname: "/memorial/[number]", params: { number: String(memorial) } })}
+                  >
+                    <SymbolView {...symbolProps("building.columns")} size={24} tintColor={colors.primary} />
+                  </Pressable>
+                ) : null}
               </View>
             </View>
           );
           return (
             <View style={{ height, paddingTop: top + EDGE, paddingBottom: clearance, paddingHorizontal: EDGE }}>
-              <View style={{ ...readable, flex: 1, overflow: "hidden", borderRadius: radius.card }} className="bg-card">
-                {/* Only the video on screen is loaded, so a long feed stays light. */}
-                {FeedVideo && index === current ? <FeedVideo url={item.videoUrl}>{words}</FeedVideo> : words}
+              <View style={{ ...readable, flex: 1, gap: space.item }}>
+                <View testID="video-frame" style={{ flex: 1, overflow: "hidden", borderRadius: radius.card }} className="bg-card">
+                  {/* Only the video on screen is loaded, so a long feed stays light. */}
+                  {FeedVideo && index === current ? <FeedVideo url={item.videoUrl} /> : null}
+                </View>
+                <View testID="video-details">{words}</View>
               </View>
             </View>
           );
