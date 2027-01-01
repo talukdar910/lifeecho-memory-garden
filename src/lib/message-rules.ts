@@ -4,11 +4,34 @@ export const MAX_GROUP_NAME_LENGTH = 80;
 /** A group holds its creator plus up to 49 others. */
 export const MAX_GROUP_MEMBERS = 50;
 
-export function validateMessage(body: string): string | null {
+/** Largest photo or voice message a member can send in a chat (the database checks the same size). */
+export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+/** Voice messages stop recording at two minutes. */
+export const MAX_VOICE_SECONDS = 120;
+export type AttachmentKind = "image" | "audio";
+
+/** A photo or voice message can be sent on its own; otherwise a message needs text. */
+export function validateMessage(body: string, hasAttachment = false): string | null {
   const text = body.trim();
-  if (!text) return "Write a message first.";
+  if (!text && !hasAttachment) return "Write a message first.";
   if (text.length > MAX_MESSAGE_LENGTH) return `Messages can be up to ${MAX_MESSAGE_LENGTH} characters.`;
   return null;
+}
+
+/** Chat attachments are photos or voice messages of up to 10 MB. */
+export function validateAttachment(kind: AttachmentKind, file: { type: string; size: number }): string | null {
+  if (!file.type.startsWith(kind === "image" ? "image/" : "audio/")) {
+    return kind === "image" ? "That file isn't a photo." : "That file isn't a voice message.";
+  }
+  if (file.size < 1) return "That file is empty.";
+  if (file.size > MAX_ATTACHMENT_BYTES) return kind === "image" ? "Photos must be 10 MB or smaller." : "Voice messages must be 10 MB or smaller.";
+  return null;
+}
+
+/** "0:07", "1:30". */
+export function voiceLength(seconds: number): string {
+  const s = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
 /** `othersChosen` counts the members picked, not the person creating the chat. */

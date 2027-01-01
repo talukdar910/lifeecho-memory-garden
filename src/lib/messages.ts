@@ -3,6 +3,7 @@ import { infiniteQueryOptions, queryOptions, useQueryClient } from "@tanstack/re
 import { supabase } from "@/integrations/supabase/client";
 import { notifyNewMessage } from "@/lib/message-push.functions";
 import type { Database } from "@/integrations/supabase/types";
+import type { AttachmentKind } from "@/lib/message-rules";
 
 type Fn = Database["public"]["Functions"];
 export type Conversation = Fn["conversation_list"]["Returns"][number];
@@ -73,9 +74,35 @@ export async function startConversation(memberIds: string[], title: string | nul
   return data;
 }
 
-export async function sendMessage(conversationId: string, body: string) {
-  const { data, error } = await supabase.rpc("send_message", { _conversation: conversationId, _body: body });
-  if (error) throw error;
+export interface OutgoingAttachment {
+  kind: AttachmentKind;
+  blob: Blob;
+  contentType: string;
+  extension: string;
+}
+
+/** Sends text, a photo or a voice message. The file goes to the sender's own folder for this chat first. */
+export async function sendMessage(conversationId: string, body: string, attachment?: OutgoingAttachment) {
+  let path: string | undefined;
+  if (attachment) {
+    const { data: auth } = await supabase.auth.getSession();
+    const me = auth.session?.user.id;
+    if (!me) throw new Error("Not signed in");
+    path = `${me}/messages/${conversationId}/${crypto.randomUUID()}.${attachment.extension}`;
+    const { error: uploadError } = await supabase.storage
+      .from("memories")
+      .upload(path, attachment.blob, { contentType: attachment.contentType });
+    if (uploadError) throw uploadError;
+  }
+  const { data, error } = await supabase.rpc("send_message", {
+    _conversation: conversationId,
+    _body: body,
+    ...(path && attachment ? { _attachment_path: path, _attachment_kind: attachment.kind } : {}),
+  });
+  if (error) {
+    if (path) void supabase.storage.from("memories").remove([path]);
+    throw error;
+  }
   // Phone notifications for the others in the chat; the message is sent either way.
   void notifyNewMessage({ data: { messageId: data } }).catch(() => undefined);
 }

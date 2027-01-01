@@ -58,6 +58,20 @@ export async function deleteMemberAccount(userId: string): Promise<{ keptLegacyM
   // Messages: the member's own messages and reports go; chats left with nobody in them go too.
   const { data: chats, error: chatsError } = await supabaseAdmin.from("conversation_members").select("conversation_id").eq("user_id", userId);
   if (chatsError) throw chatsError;
+  // Photos and voice messages the member sent, in batches, before their messages go.
+  for (;;) {
+    const { data: sent, error } = await supabaseAdmin
+      .from("messages")
+      .select("id, attachment_path")
+      .eq("sender_id", userId)
+      .not("attachment_path", "is", null)
+      .limit(BATCH);
+    if (error) throw error;
+    if (!sent.length) break;
+    await removeFiles(sent.map((row) => row.attachment_path));
+    const { error: gone } = await supabaseAdmin.from("messages").delete().in("id", sent.map((row) => row.id));
+    if (gone) throw gone;
+  }
   for (const step of [
     supabaseAdmin.from("message_reports").delete().eq("reporter_id", userId),
     supabaseAdmin.from("messages").delete().eq("sender_id", userId),

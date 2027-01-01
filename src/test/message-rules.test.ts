@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conversationName, isGroupChat, messageAlertText, newMessageAlerts, validateAddMembers, validateMessage, validateNewChat } from "@/lib/message-rules";
+import { conversationName, isGroupChat, messageAlertText, newMessageAlerts, validateAddMembers, validateAttachment, validateMessage, validateNewChat, voiceLength } from "@/lib/message-rules";
 
 describe("messaging rules", () => {
   it("accepts messages of 1 to 2000 characters after trimming", () => {
@@ -7,6 +7,22 @@ describe("messaging rules", () => {
     expect(validateMessage("Hello")).toBeNull();
     expect(validateMessage("a".repeat(2000))).toBeNull();
     expect(validateMessage("a".repeat(2001))).not.toBeNull();
+  });
+
+  it("lets a photo or voice message go without text", () => {
+    expect(validateMessage("", true)).toBeNull();
+    expect(validateMessage("a".repeat(2001), true)).not.toBeNull();
+  });
+
+  it("accepts photos and voice messages of up to 10 MB only", () => {
+    const mb = 1024 * 1024;
+    expect(validateAttachment("image", { type: "image/jpeg", size: 10 * mb })).toBeNull();
+    expect(validateAttachment("image", { type: "image/jpeg", size: 10 * mb + 1 })).not.toBeNull();
+    expect(validateAttachment("image", { type: "video/mp4", size: mb })).not.toBeNull();
+    expect(validateAttachment("audio", { type: "audio/webm", size: mb })).toBeNull();
+    expect(validateAttachment("audio", { type: "image/png", size: mb })).not.toBeNull();
+    expect(validateAttachment("audio", { type: "audio/webm", size: 0 })).not.toBeNull();
+    expect(voiceLength(90)).toBe("1:30");
   });
 
   it("makes a private chat with one member and a named group with two or more", () => {

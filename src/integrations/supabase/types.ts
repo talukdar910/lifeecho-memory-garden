@@ -689,6 +689,8 @@ export type Database = {
       }
       messages: {
         Row: {
+          attachment_kind: string | null
+          attachment_path: string | null
           body: string
           conversation_id: string
           created_at: string
@@ -697,6 +699,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          attachment_kind?: string | null
+          attachment_path?: string | null
           body: string
           conversation_id: string
           created_at?: string
@@ -704,6 +708,8 @@ export type Database = {
           sender_id?: string
         }
         Update: {
+          attachment_kind?: string | null
+          attachment_path?: string | null
           body?: string
           conversation_id?: string
           created_at?: string
@@ -831,6 +837,8 @@ export type Database = {
       admin_message_reports: {
         Args: Record<PropertyKey, never>
         Returns: {
+          attachment_kind: string
+          attachment_path: string
           created_at: string
           id: string
           message_body: string
@@ -910,6 +918,8 @@ export type Database = {
       conversation_messages: {
         Args: { _before?: string; _conversation: string; _limit?: number }
         Returns: {
+          attachment_kind: string
+          attachment_path: string
           body: string
           created_at: string
           id: string
@@ -969,6 +979,10 @@ export type Database = {
           id: string
         }[]
       }
+      message_preview: {
+        Args: { _body: string; _kind: string }
+        Returns: string
+      }
       messageable_members: {
         Args: { _limit?: number; _search?: string }
         Returns: {
@@ -1027,7 +1041,12 @@ export type Database = {
         Returns: undefined
       }
       send_message: {
-        Args: { _body: string; _conversation: string }
+        Args: {
+          _attachment_kind?: string
+          _attachment_path?: string
+          _body: string
+          _conversation: string
+        }
         Returns: string
       }
       set_archive_published: {

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { adminContentReportsQuery, adminMessageReportsQuery } from "@/lib/admin";
+import { useMediaUrls } from "@/lib/archive";
 import { PRIVACY_LABEL, type Privacy } from "@/lib/memory-rules";
 
 const STATUS_LABEL: Record<string, string> = { open: "Open", actioned: "Memory hidden", dismissed: "Dismissed" };
@@ -109,7 +110,13 @@ function MessageReports() {
             {r.status === "open" ? "Open" : "Dismissed"} · {format(new Date(r.created_at), "d MMM yyyy, HH:mm")}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">Message from {r.sender_name ?? "Former member"}</p>
-          <p className="mt-2 text-lg whitespace-pre-line">{r.message_body}</p>
+          {r.message_body && <p className="mt-2 text-lg whitespace-pre-line">{r.message_body}</p>}
+          {r.attachment_path && r.attachment_kind === "image" && urls?.[r.attachment_path] && (
+            <img src={urls[r.attachment_path]} alt="Reported photo" loading="lazy" className="mt-2 max-h-80 rounded-xl object-contain" />
+          )}
+          {r.attachment_path && r.attachment_kind === "audio" && urls?.[r.attachment_path] && (
+            <audio controls preload="none" src={urls[r.attachment_path]} className="mt-2 w-full max-w-sm" />
+          )}
           <p className="mt-3 rounded-xl bg-secondary px-4 py-3 text-sm">
             <span className="font-medium">{r.reporter_name ?? "Member"}:</span> {r.reason}
           </p>
