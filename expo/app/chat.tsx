@@ -1,3 +1,4 @@
+import { requireOptionalNativeModule } from "expo";
 import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useCallback, useRef, useState } from "react";
@@ -16,9 +17,19 @@ import { ApiError, leaveConversation, markConversationRead, sendConversationMess
 import { listConversationMembers, listConversationMessages } from "@/lib/sample-data";
 import { readable } from "@/lib/layout";
 import { useHeaderOptions } from "@/lib/screen";
-import { canPickPhotos, pickPhoto, PhotoTooLargeError, uploadPhoto, type PickedPhoto } from "@/lib/media";
+import { canPickPhotos, pickPhoto, PhotoTooLargeError, uploadPhoto, uploadVoice, VoiceTooLargeError, type PickedPhoto } from "@/lib/media";
 import { symbolProps } from "@/lib/symbols";
 import { fonts, space, useThemeColors } from "@/lib/theme";
+import { voiceLength } from "@/lib/voice-rules";
+
+type RecorderModule = typeof import("@/components/voice-recorder");
+type RecordedVoice = import("@/components/voice-recorder").RecordedVoice;
+
+// Installed copies of the app from before voice recording was added don't carry the recorder.
+const Recorder =
+  Platform.OS === "web" || requireOptionalNativeModule("ExpoAudio")
+    ? (require("@/components/voice-recorder") as RecorderModule).VoiceRecorder
+    : null;
 
 type Message = ListConversationMessagesOutput["messages"][number];
 
@@ -58,6 +69,8 @@ export default function ChatScreen() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const [photo, setPhoto] = useState<PickedPhoto | null>(null);
+  const [voice, setVoice] = useState<RecordedVoice | null>(null);
+  const [recording, setRecording] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const loadingEarlier = useRef(false);
   const firstLoad = useRef(true);
@@ -118,7 +131,10 @@ export default function ChatScreen() {
     setProblem("");
     try {
       const picked = await pickPhoto();
-      if (picked) setPhoto(picked);
+      if (picked) {
+        setPhoto(picked);
+        setVoice(null);
+      }
     } catch (error) {
       setProblem(error instanceof PhotoTooLargeError ? "Photos must be 10 MB or smaller." : "That photo couldn't be opened. Try another one.");
     }
@@ -126,22 +142,29 @@ export default function ChatScreen() {
 
   const send = async () => {
     const body = draft.trim();
-    if (!body && !photo) return;
+    if (!body && !photo && !voice) return;
     setBusy(true);
     setProblem("");
     try {
-      const attachmentPath = photo ? await uploadPhoto(photo, "message", conversationId) : null;
+      const attachmentPath = voice
+        ? await uploadVoice(voice.uri, conversationId)
+        : photo
+          ? await uploadPhoto(photo, "message", conversationId)
+          : null;
       await sendConversationMessage({
         conversationId,
         body,
-        ...(attachmentPath ? { attachmentPath, attachmentKind: "image" as const } : {}),
+        ...(attachmentPath ? { attachmentPath, attachmentKind: voice ? ("audio" as const) : ("image" as const) } : {}),
       });
       setDraft("");
       setPhoto(null);
+      setVoice(null);
       await refresh();
     } catch (error) {
       setProblem(
-        error instanceof PhotoTooLargeError || (error instanceof ApiError && error.status === 400)
+        error instanceof VoiceTooLargeError || (voice && error instanceof ApiError && error.status === 400)
+          ? "Voice messages must be 10 MB or smaller."
+          : error instanceof PhotoTooLargeError || (error instanceof ApiError && error.status === 400)
           ? "Photos must be 10 MB or smaller."
           : error instanceof ApiError && error.status === 403
             ? "This member can no longer receive messages."
@@ -293,6 +316,34 @@ export default function ChatScreen() {
               </Pressable>
             </View>
           ) : null}
+          {voice ? (
+            <View className="flex-row items-center gap-stack rounded-[8px] border border-primary bg-card p-2 pl-4">
+              <SymbolView {...symbolProps("waveform")} size={22} tintColor={colors.primary} />
+              <Text className="flex-1 text-foreground">{`Voice message · ${voiceLength(voice.seconds)}`}</Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Remove voice message"
+                className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full active:bg-secondary"
+                onPress={() => setVoice(null)}
+              >
+                <SymbolView {...symbolProps("xmark")} size={20} tintColor={colors.primary} />
+              </Pressable>
+            </View>
+          ) : null}
+          {recording && Recorder ? (
+            <Recorder
+              onDone={(recorded) => {
+                setRecording(false);
+                setVoice(recorded);
+                setPhoto(null);
+              }}
+              onCancel={() => setRecording(false)}
+              onProblem={(message) => {
+                setRecording(false);
+                setProblem(message);
+              }}
+            />
+          ) : (
           <View className="flex-row items-end gap-stack rounded-[28px] border border-primary bg-card p-1 pl-4">
             <TextInput
               accessibilityLabel="Your message"
@@ -305,6 +356,19 @@ export default function ChatScreen() {
               className="max-h-[120px] min-h-[44px] flex-1 py-2 text-[17px] text-foreground"
               style={{ fontFamily: fonts.regular }}
             />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Record a voice message"
+              disabled={busy}
+              className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full active:bg-secondary"
+              onPress={() => {
+                setProblem("");
+                if (Recorder) setRecording(true);
+                else setProblem("Update Atternis Life to record voice messages.");
+              }}
+            >
+              <SymbolView {...symbolProps("mic")} size={22} tintColor={colors.primary} />
+            </Pressable>
             {canPickPhotos ? (
               <Pressable
                 accessibilityRole="button"
@@ -319,14 +383,15 @@ export default function ChatScreen() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Send message"
-              accessibilityState={{ disabled: busy || (!draft.trim() && !photo) }}
-              disabled={busy || (!draft.trim() && !photo)}
-              className={`min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-primary active:opacity-80 ${busy || (!draft.trim() && !photo) ? "opacity-50" : ""}`}
+              accessibilityState={{ disabled: busy || (!draft.trim() && !photo && !voice) }}
+              disabled={busy || (!draft.trim() && !photo && !voice)}
+              className={`min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-primary active:opacity-80 ${busy || (!draft.trim() && !photo && !voice) ? "opacity-50" : ""}`}
               onPress={() => void send()}
             >
               <SymbolView {...symbolProps("arrow.up")} size={22} tintColor={colors.primaryForeground} />
             </Pressable>
           </View>
+          )}
         </View>
       </View>
     </KeyboardAvoidingView>
