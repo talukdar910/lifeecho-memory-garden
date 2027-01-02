@@ -5,6 +5,7 @@ const URL = siteUrl("/privacy");
 const TITLE = "Privacy Policy — Atternis Life";
 const DESC = "What Atternis Life keeps, who can see your memories and messages, and how to delete your account and data on the website and in the phone app.";
 const CONTACT = "mustofaaazeenfr@gmail.com";
+const UPDATED = "January 2, 2027";
 
 const sections: { title: string; body: string[] }[] = [
   {
@@ -13,7 +14,7 @@ const sections: { title: string; body: string[] }[] = [
       "Your account details: full name, email address, date of birth, country and profile picture.",
       "The memories you add: their text, photos, videos and audio, with the visibility you choose for each one.",
       "What you do with other members' public memories: likes, comments, reports, and the members you block.",
-      "Your private messages: the text you send in private and group chats, who is in each chat, when messages were sent and whether you have read them.",
+      "Your private messages: the text, photos and voice messages you send in private and group chats, who is in each chat, when messages were sent and whether you have read them.",
       "In the phone app, if you turn on notifications: a notification identifier for your phone, so that new-message notifications can reach it. It is removed when you sign out or delete your account.",
     ],
   },
@@ -38,6 +39,8 @@ const sections: { title: string; body: string[] }[] = [
     body: [
       "Your information is used to run Atternis Life: to sign you in, show your memories to the people you chose, and keep the community safe.",
       "It is not sold, and it is not used for advertising.",
+      "It is kept for as long as you have an account, and removed as described under Deleting your account and data.",
+      "The phone app uses your microphone only while you record a voice message, and reads only the photos and videos you pick yourself.",
       "When you ask for a translation of a memory, its text is sent to an AI translation service to produce the translation.",
     ],
   },
@@ -45,7 +48,7 @@ const sections: { title: string; body: string[] }[] = [
     title: "Other services and visit statistics",
     body: [
       "If you sign in with Google or Apple, that service confirms who you are and shares your name and email address with Atternis Life.",
-      "The website loads its typeface from Google Fonts, so your browser contacts Google when a page opens.",
+      "Account emails, such as a password reset link, are sent to your email address from noreply@atternislife.com.",
       "We use Lovable's analytics to see how the website is used. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify visitors. Lovable collects this data for us. Lovable's privacy policy at lovable.dev/privacy explains how it handles it.",
       "It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year.",
       "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.",
@@ -84,8 +87,10 @@ function Privacy() {
       <p className="eyebrow">Privacy</p>
       <h1 className="mt-4 text-5xl font-semibold">Privacy Policy</h1>
       <p className="mt-6 text-xl leading-relaxed text-muted-foreground">
-        This policy covers the Atternis Life website and the Atternis Life phone app.
+        This policy covers the Atternis Life website and the Atternis Life phone app. Atternis Life is run by its
+        founder, Talukdar Mustofa Aazeen.
       </p>
+      <p className="post-metadata mt-4 text-muted-foreground">Last updated {UPDATED}</p>
       {sections.map((section) => (
         <section key={section.title} className="mt-12 border-t border-border pt-8">
           <h2 className="text-3xl font-semibold">{section.title}</h2>
