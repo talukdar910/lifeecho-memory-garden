@@ -53,6 +53,7 @@
 - [ ] Later for messaging: photos in messages
 - [x] Google Play listing: store icon and banner made, messaging added to the store description
 - [x] Google Play listing: 8 phone screenshots of the current screens with made-up members and memories (taken in Quick view; the sample mode opens with ?lovable-sample-data=1)
+- [x] Google Play listing: 6 foldable screenshots (square, 4:3 and 10:16) in expo/assets/play/foldable and in Files
 - [ ] Google Play: owner starts the build from Publish → Play Store (Android) and finishes the release in Play Console
 - [x] Chat attachments: photos and voice messages on the website; phone app sends photos and opens both
 - [x] Phone app: record voice messages
