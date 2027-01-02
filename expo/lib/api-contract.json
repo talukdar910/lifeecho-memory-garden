@@ -2580,6 +2580,6 @@
     "src/routes/api/public/my-memories.ts": "sha256:888a43cfb200926648796a953add0b058680c8bc7359b801711adfa9e33682af",
     "src/routes/api/public/push-devices.ts": "sha256:f6c9276fa59188f1cf40f569cc29fd7b91f5a645ea39e99d4b56be7abdde32f6",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
-    "src/start.ts": "sha256:f3679c32558fb8ae503ed1d14393d10d7b8f13124769fe6cd00a862a18414679"
+    "src/start.ts": "sha256:c656af26af033cd220f5ff75cee6a34641ee85611989e9f26b64d001780e5954"
   }
 }
