@@ -51,6 +51,8 @@ import { Route as ApiPublicPushDevicesRouteImport } from './routes/api/public/pu
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
 import { Route as ApiPublicMyMemoriesIdRouteImport } from './routes/api/public/my-memories.$id'
+import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
+import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -271,6 +273,16 @@ const ApiPublicMyMemoriesIdRoute = ApiPublicMyMemoriesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicMyMemoriesRoute,
 } as any)
+const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
+  id: '/lovable/email/auth/preview',
+  path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
+  id: '/lovable/email/auth/webhook',
+  path: '/lovable/email/auth/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -320,6 +332,8 @@ export interface FileRoutesByFullPath {
   '/messages/': typeof AuthenticatedMessagesIndexRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
   '/api/public/my-memories/$id': typeof ApiPublicMyMemoriesIdRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -364,6 +378,8 @@ export interface FileRoutesByTo {
   '/messages': typeof AuthenticatedMessagesIndexRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
   '/api/public/my-memories/$id': typeof ApiPublicMyMemoriesIdRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -410,6 +426,8 @@ export interface FileRoutesById {
   '/_authenticated/messages/': typeof AuthenticatedMessagesIndexRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
   '/api/public/my-memories/$id': typeof ApiPublicMyMemoriesIdRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -456,6 +474,8 @@ export interface FileRouteTypes {
     | '/messages/'
     | '/api/public/conversations/$id'
     | '/api/public/my-memories/$id'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -500,6 +520,8 @@ export interface FileRouteTypes {
     | '/messages'
     | '/api/public/conversations/$id'
     | '/api/public/my-memories/$id'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -545,6 +567,8 @@ export interface FileRouteTypes {
     | '/_authenticated/messages/'
     | '/api/public/conversations/$id'
     | '/api/public/my-memories/$id'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -579,6 +603,8 @@ export interface RootRouteChildren {
   ApiPublicMyMemoriesRoute: typeof ApiPublicMyMemoriesRouteWithChildren
   ApiPublicPushDevicesRoute: typeof ApiPublicPushDevicesRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -878,6 +904,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMyMemoriesIdRouteImport
       parentRoute: typeof ApiPublicMyMemoriesRoute
     }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -974,6 +1014,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMyMemoriesRoute: ApiPublicMyMemoriesRouteWithChildren,
   ApiPublicPushDevicesRoute: ApiPublicPushDevicesRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
