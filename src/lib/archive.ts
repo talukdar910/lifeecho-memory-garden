@@ -3,6 +3,7 @@ import { redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { fileExtension, missingProfileFields } from "./memory-rules";
+import { localSession } from "./session-guard";
 
 export type Profile = Tables<"profiles">;
 export type LifeMemory = Tables<"life_memories">;
@@ -23,17 +24,17 @@ export const MEDIA_BUCKET = "memories";
 export const PROOF_BUCKET = "verification";
 
 export async function requireUserId(): Promise<string> {
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) throw new Error("Please sign in again.");
-  return data.user.id;
+  // The member area confirms the session once; here the stored one is enough, and RLS decides access.
+  const session = await localSession();
+  if (!session) throw new Error("Please sign in again.");
+  return session.user.id;
 }
 
 export const profileQuery = () =>
   queryOptions({
     queryKey: ["profile"],
     queryFn: async () => {
-      const { data: auth } = await supabase.auth.getUser();
-      const user = auth.user;
+      const user = (await localSession())?.user;
       if (!user) throw new Error("Please sign in again.");
       const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
       if (error) throw error;
@@ -45,9 +46,9 @@ export const isAdminQuery = () =>
   queryOptions({
     queryKey: ["is-admin"],
     queryFn: async () => {
-      const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) return false;
-      const { data } = await supabase.rpc("has_role", { _user_id: auth.user.id, _role: "admin" });
+      const user = (await localSession())?.user;
+      if (!user) return false;
+      const { data } = await supabase.rpc("has_role", { _user_id: user.id, _role: "admin" });
       return data === true;
     },
   });

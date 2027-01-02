@@ -30,6 +30,8 @@ export const Route = createFileRoute("/_authenticated/profile")({
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
+    // The page itself starts in the browser; this lets the cover load meanwhile.
+    links: [{ rel: "preload", as: "image", href: cover.url, fetchPriority: "high" }],
   }),
   loader: ({ context }) =>
     Promise.all([

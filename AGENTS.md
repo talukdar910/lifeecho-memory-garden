@@ -36,6 +36,7 @@ use the editor.
 - Media lives in the private `memories` bucket at `{owner_id}/{memories|avatar}/{file}` and is shown only via short-lived signed URLs (`useMediaUrls`); why: storage policies key off those folder segments.
 - Public member pages (`/echo/$memberId`) load through `getPublicEcho` (publishable server client) and only return Public memories plus `public_member` basics; why: SSR head tags for shared links without exposing private data.
 - A single auth listener lives in `AuthProvider` (`src/lib/auth-context.tsx`); why: avoids competing subscribers.
+- Member queries use `localSession`, not `getUser()`; why: faster first paint.
 - Every page under `src/routes/_authenticated/` is a child of the pathless layout; never leave that folder without child routes, because a childless layout claims "/" and breaks the build.
 - Member pages call `ensureCompleteProfile` in their loader so incomplete registrations are sent to `/profile?setup=true`; why: profile picture and other required fields are collected after first sign-in (including Google/Lovable sign-ins).
 
@@ -71,6 +72,6 @@ use the editor.
 - New-message alerts compare chat-list unread counts (`newMessageAlerts`; phone mirror in `expo/lib/message-alerts.ts`, 15-second check); why: no alert for the open chat or old unread.
 - Chat reads (`conversation_messages`, `conversation_list`, `messages` policy) filter by `joined_at`; why: later-added members never see earlier messages.
 - Message push goes through `pushNewMessage` (`message-push.server.ts`): the sender's own request triggers it after `send_message`, `claim_message_push` (service role only) claims each message once and returns the phones, and `push_devices` is unreadable by members; why: device addresses stay private and no message notifies twice. Android channel `messages` and data keys are fixed.
-- Store screenshots read through sample mode (`expo/lib/sample-data.ts`); why: never show real members.
+- Store screenshots use sample mode (`sample-data.ts`); why: no real members.
 - Chat attachments: `{sender_id}/messages/{conversation_id}/{file}`; `send_message` validates, `can_view_media` gates reads.
-- Phone bottom bar: `FloatingTabBar` on JS `Tabs` everywhere (`expo/lib/tabs.ts`); why: owner wants the website's bar, not native ones.
+- Phone bottom bar: `FloatingTabBar` on JS `Tabs`; why: owner wants the website's bar.

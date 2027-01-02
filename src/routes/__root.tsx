@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import fontUrl from "../assets/fonts/cormorant-garamond-latin-wght-normal.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth-context";
@@ -20,6 +21,10 @@ import { OpeningIntro } from "@/components/lifeecho/opening-intro";
 import { MobileTabBar, MobileTabBarSpacer } from "@/components/lifeecho/mobile-tab-bar";
 import { SITE_URL } from "@/lib/site";
 import { UpdateWatcher } from "@/components/lifeecho/update-watcher";
+
+const BACKEND_ORIGIN: string | undefined =
+  (import.meta.env["VITE_SUPABASE_URL"] as string | undefined) ||
+  (typeof process !== "undefined" ? process.env["SUPABASE_URL"] : undefined);
 
 function NotFoundComponent() {
   return (
@@ -110,12 +115,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap",
-      },
+      { rel: "preload", as: "font", type: "font/woff2", href: fontUrl, crossOrigin: "anonymous" },
+      // Member pages talk to the backend as soon as they start; open that connection early.
+      ...(BACKEND_ORIGIN ? [{ rel: "preconnect", href: BACKEND_ORIGIN, crossOrigin: "anonymous" as const }] : []),
       {
         rel: "stylesheet",
         href: appCss,

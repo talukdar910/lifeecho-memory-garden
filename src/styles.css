@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+/* The font ships with the site, so the first screen never waits on another server. */
+@import "./assets/fonts/cormorant-garamond.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -10,7 +12,7 @@
  */
 
 @theme inline {
-  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-sans: var(--font-display);
   --font-mono: var(--font-display);
 

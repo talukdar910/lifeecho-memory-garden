@@ -46,6 +46,8 @@ export const Route = createFileRoute("/auth")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    // The page itself starts in the browser; this lets the background picture load meanwhile.
+    links: [{ rel: "preload", as: "image", href: chapelAsset.url, fetchPriority: "high" }],
   }),
   component: AuthPage,
 });
@@ -156,6 +158,7 @@ function AuthPage() {
         src={chapelAsset.url}
         alt=""
         aria-hidden
+        fetchPriority="high"
         className="absolute inset-0 -z-20 size-full object-cover object-[70%_center]"
       />
       <span aria-hidden className="chapel-veil absolute inset-0 -z-10" />
